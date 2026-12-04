@@ -35,9 +35,9 @@ const baseGuides: IntegrationGuide[] = [
     integrationId: 'slack',
     kind: 'destination',
     name: 'Slack',
-    title: 'Webhook Slack : notifier un canal à chaque formulaire ou événement | Webhooky',
+    title: 'Webhook Slack : notifier un canal à chaque formulaire | Webhooky',
     description:
-      'Envoyez automatiquement une notification Slack à chaque soumission de formulaire ou événement applicatif, via un webhook entrant Slack. Configuration en 5 minutes, sans code.',
+      'Envoyez une notification Slack à chaque formulaire ou événement applicatif grâce à un webhook entrant Slack. Configuration en 5 minutes, sans code.',
     h1: 'Intégration Slack : notifiez un canal à chaque webhook reçu',
     intro: [
       'Recevez dans un canal Slack une alerte dès qu’un formulaire est envoyé, qu’une commande arrive ou qu’une application déclenche un événement. Webhooky reçoit le webhook, met en forme le message et le publie via un webhook entrant Slack.',
@@ -275,9 +275,9 @@ const baseGuides: IntegrationGuide[] = [
     slug: 'wordpress',
     kind: 'source',
     name: 'WordPress',
-    title: 'Webhook WordPress : envoyer un formulaire vers e-mail, Slack, SMS | Webhooky',
+    title: 'Webhook WordPress : formulaire vers e-mail, Slack, SMS | Webhooky',
     description:
-      'Connectez un formulaire WordPress à Webhooky par webhook (POST) et déclenchez e-mail Mailjet, Slack, Teams ou SMS. Fonctionne avec les extensions de formulaires qui gèrent les webhooks.',
+      'Connectez un formulaire WordPress à Webhooky par webhook (POST) et déclenchez un e-mail Mailjet, un message Slack ou Teams, ou un SMS, sans extension dédiée.',
     h1: 'WordPress + Webhooky : automatisez vos formulaires par webhook',
     intro: [
       'Webhooky ne fournit pas d’extension WordPress dédiée : la connexion se fait par webhook, c’est-à-dire une requête HTTP POST envoyée par votre formulaire vers l’URL Webhooky.',

@@ -66,9 +66,9 @@ export const comparisons: Comparison[] = [
     slug: 'alternative-zapier',
     competitor: 'Zapier',
     competitorUrl: 'https://zapier.com/pricing',
-    title: 'Alternative à Zapier pour les webhooks : prix comparés (octobre 2026) | Webhooky',
+    title: 'Alternative à Zapier pour les webhooks : prix comparés | Webhooky',
     description:
-      'Zapier vs Webhooky pour des webhooks de formulaires, e-mails et notifications : tarifs officiels relevés le 21/10/2026, coût calculé pour 1 000 formulaires par mois, forces et limites de chacun.',
+      'Zapier vs Webhooky pour vos webhooks de formulaires et notifications : tarifs relevés le 21/10/2026, coût pour 1 000 formulaires par mois, forces et limites.',
     h1: 'Alternative à Zapier pour vos webhooks : comparatif chiffré',
     competitorSummary:
       'Zapier est une plateforme d’automatisation sans code qui annonce plus de 9 000 applications connectées. Un scénario (« Zap ») part d’un déclencheur et enchaîne des actions. Les webhooks (« Webhooks by Zapier ») ne sont disponibles qu’à partir de l’offre Professional : l’offre Free ne les inclut pas et se limite à des Zaps en deux étapes.',
@@ -130,9 +130,9 @@ export const comparisons: Comparison[] = [
     slug: 'alternative-make',
     competitor: 'Make',
     competitorUrl: 'https://www.make.com/en/pricing',
-    title: 'Alternative à Make (Integromat) pour les webhooks : prix comparés | Webhooky',
+    title: 'Alternative à Make pour les webhooks : prix comparés | Webhooky',
     description:
-      'Make vs Webhooky pour des webhooks de formulaires, e-mails et notifications : tarifs officiels relevés le 21/10/2026, calcul des crédits pour 1 000 formulaires par mois, et quand Make reste le meilleur choix.',
+      'Make vs Webhooky pour vos webhooks de formulaires : tarifs relevés le 21/10/2026, crédits pour 1 000 formulaires par mois, et quand Make reste préférable.',
     h1: 'Alternative à Make pour vos webhooks : comparatif chiffré',
     competitorSummary:
       'Make (anciennement Integromat) est une plateforme d’automatisation visuelle : on construit des « scénarios » en reliant des modules sur un canevas, avec routeurs, filtres, itérations et transformations de données. Make annonce plus de 3 500 applications. Un module webhook permet de déclencher un scénario par requête HTTP, y compris sur l’offre Free.',
@@ -191,9 +191,9 @@ export const comparisons: Comparison[] = [
     slug: 'alternative-n8n',
     competitor: 'n8n',
     competitorUrl: 'https://n8n.io/pricing/',
-    title: 'Alternative à n8n pour les webhooks, sans serveur : prix comparés | Webhooky',
+    title: 'Alternative à n8n pour les webhooks, sans serveur | Webhooky',
     description:
-      'n8n vs Webhooky pour des webhooks de formulaires, e-mails et notifications : tarifs officiels relevés le 21/10/2026, coût calculé, auto-hébergement, et les cas où n8n revient moins cher.',
+      'n8n vs Webhooky pour vos webhooks de formulaires : tarifs relevés le 21/10/2026, coût calculé, auto-hébergement, et les cas où n8n revient moins cher.',
     h1: 'Alternative à n8n pour vos webhooks : comparatif chiffré',
     competitorSummary:
       'n8n est un outil d’automatisation de workflows disponible en version cloud (hébergée par n8n, en Allemagne) ou auto-hébergée. La Community Edition est gratuite et open source sur GitHub. L’éditeur de nœuds permet d’exécuter du code JavaScript ou Python, et un nœud Webhook déclenche un workflow par requête HTTP.',

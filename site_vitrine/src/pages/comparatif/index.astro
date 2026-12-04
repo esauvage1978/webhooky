@@ -1,0 +1,76 @@
+---
+/** Index des comparatifs (/comparatif/) : remplace l’ancien 403 d’Apache sur ce dossier. */
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import { comparisons, COMPARISON_CHECKED_AT } from '../../config/comparisons';
+
+const title = 'Comparatifs webhooks : Zapier, Make, n8n, Formspree | Webhooky';
+const description =
+  'Webhooky comparé à Zapier, Make, n8n, Hookdeck et Formspree : tarifs, coût selon votre volume, forces et limites de chaque outil.';
+
+const extra = [
+  {
+    href: '/comparatif/webhooky-vs-hookdeck-zapier-make/',
+    title: 'Webhooky vs Zapier, Make et Hookdeck : comparateur de coûts',
+    text: 'Ajustez votre volume mensuel et le nombre d’actions par webhook pour comparer un coût indicatif et le type d’architecture adapté.',
+  },
+  {
+    href: '/comparatif/formspree-alternative-france-rgpd/',
+    title: 'Alternative française à Formspree, Getform et Basin',
+    text: 'Comparatif pour les formulaires de sites statiques : hébergement, RGPD, quotas et prix.',
+  },
+];
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Comparatifs Webhooky',
+  url: 'https://webhooky.fr/comparatif/',
+  inLanguage: 'fr-FR',
+  hasPart: [
+    ...comparisons.map((c) => ({ '@type': 'WebPage', name: c.h1, url: `https://webhooky.fr/comparatif/${c.slug}/` })),
+    ...extra.map((e) => ({ '@type': 'WebPage', name: e.title, url: `https://webhooky.fr${e.href}` })),
+  ],
+};
+---
+
+<SiteLayout {title} {description} jsonLd={collectionJsonLd}>
+  <main id="main-content" class="page-main container">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Comparatifs' }]} />
+    <div class="page-hero">
+      <h1>Comparatifs : Webhooky face aux autres outils</h1>
+      <p>
+        Des comparaisons factuelles pour choisir le bon outil selon votre besoin. Les prix des concurrents sont relevés sur
+        leurs pages officielles (relevé du <time datetime={COMPARISON_CHECKED_AT.iso}>{COMPARISON_CHECKED_AT.label}</time>).
+      </p>
+    </div>
+
+    <section class="section" aria-label="Alternatives aux plateformes d’automatisation">
+      <h2>Alternatives aux plateformes d’automatisation</h2>
+      <div class="card-grid card-grid--2">
+        {comparisons.map((c) => (
+          <article class="feature-card">
+            <h3 style="font-size: 1.15rem;"><a href={`/comparatif/${c.slug}/`}>{c.h1}</a></h3>
+            <p>{c.description}</p>
+            <a href={`/comparatif/${c.slug}/`}>Lire le comparatif →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-label="Autres comparatifs">
+      <h2>Autres comparatifs</h2>
+      <div class="card-grid card-grid--2">
+        {extra.map((e) => (
+          <article class="feature-card">
+            <h3 style="font-size: 1.15rem;"><a href={e.href}>{e.title}</a></h3>
+            <p>{e.text}</p>
+            <a href={e.href}>Lire le comparatif →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <CallToAction placement="comparatif-index" />
+  </main>
+</SiteLayout>

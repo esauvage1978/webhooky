@@ -1,4 +1,4 @@
-# Apache (WAMP / hÃ©bergement mutualisÃ©) â€” dÃ©ployer Ã  la racine du dossier public du site
+# Apache (WAMP / hébergement mutualisé) — déployer à la racine du dossier public du site
 
 <IfModule mod_mime.c>
   AddCharset utf-8 .html .css .js .xml .json .svg .txt .webmanifest
@@ -31,7 +31,10 @@ Options -Indexes
 
   RewriteRule ^index\.html$ / [R=301,L]
 
-  # Anciennes URLs sans slash final â†’ avec slash
+  # Ancien sitemap unique → index généré par @astrojs/sitemap
+  RewriteRule ^sitemap\.xml$ /sitemap-index.xml [R=301,L]
+
+  # Anciennes URLs sans slash final → avec slash
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !/$
   RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$

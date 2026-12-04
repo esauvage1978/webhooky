@@ -1,0 +1,80 @@
+---
+/** Index des guides techniques (/guides/) : remplace l’ancien 403 d’Apache sur ce dossier. */
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import { blogPosts } from '../../config/blog';
+
+const title = 'Guides webhooks : signature HMAC, erreurs, formulaires | Webhooky';
+const description =
+  'Guides techniques pour fiabiliser vos webhooks : vérifier une signature HMAC, comprendre les codes d’erreur HTTP et brancher un formulaire sans backend.';
+
+const guides = [
+  {
+    href: '/guides/securiser-webhook-signature-hmac-sha256-php-nodejs-python/',
+    title: 'Vérifier la signature HMAC SHA-256 d’un webhook',
+    text: 'Exemples en PHP, Node.js, Python et Symfony, avec lecture du corps brut et comparaison à temps constant.',
+  },
+  {
+    href: '/documentation/codes-erreurs-http-webhooks/',
+    title: 'Codes erreurs HTTP des webhooks',
+    text: '400, 401, 403, 429, 5xx : la cause probable de chaque code et comment la corriger.',
+  },
+  {
+    href: '/cas-usage/formulaire-contact-site-statique-astro-nextjs-html-sans-backend/',
+    title: 'Formulaire de contact sur un site statique, sans backend',
+    text: 'Astro, Hugo, Next.js en export statique ou HTML pur : envoyez le formulaire vers un webhook.',
+  },
+  {
+    href: '/outils/',
+    title: 'Outils gratuits pour tester vos webhooks',
+    text: 'Calculateur HMAC, validateur JSON Schema et OpenAPI, payloads et templates prêts à copier.',
+  },
+];
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Guides techniques Webhooky',
+  url: 'https://webhooky.fr/guides/',
+  inLanguage: 'fr-FR',
+  hasPart: guides.map((g) => ({ '@type': 'WebPage', name: g.title, url: `https://webhooky.fr${g.href}` })),
+};
+---
+
+<SiteLayout {title} {description} jsonLd={collectionJsonLd}>
+  <main id="main-content" class="page-main container">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Guides' }]} />
+    <div class="page-hero">
+      <h1>Guides techniques sur les webhooks</h1>
+      <p>Sécuriser, déboguer et brancher vos webhooks : des guides concrets, avec exemples de code.</p>
+    </div>
+
+    <section class="section" aria-label="Guides techniques">
+      <h2>Guides techniques</h2>
+      <div class="card-grid card-grid--2">
+        {guides.map((g) => (
+          <article class="feature-card">
+            <h3 style="font-size: 1.15rem;"><a href={g.href}>{g.title}</a></h3>
+            <p>{g.text}</p>
+            <a href={g.href}>Lire le guide →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-label="Tutoriels du blog">
+      <h2>Tutoriels du blog</h2>
+      <div class="card-grid card-grid--2">
+        {blogPosts.map((p) => (
+          <article class="feature-card">
+            <h3 style="font-size: 1.15rem;"><a href={`/blog/${p.slug}/`}>{p.title}</a></h3>
+            <p>{p.description}</p>
+            <a href={`/blog/${p.slug}/`}>Lire le guide →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <CallToAction placement="guides-index" />
+  </main>
+</SiteLayout>
