@@ -1,0 +1,138 @@
+---
+/**
+ * Pages détaillées des intégrations (/integrations/<slug>/), générées depuis src/config/integrationGuides.ts.
+ * Mailjet garde sa page dédiée (src/pages/integrations/mailjet/).
+ * Structure alignée sur les pages en ligne, avec en plus le bloc « En bref » (DirectAnswer).
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import Alert from '../../../components/Alert.astro';
+import Faq from '../../../components/Faq.astro';
+import CodeExample from '../../../components/CodeExample.astro';
+import CallToAction from '../../../components/CallToAction.astro';
+import DirectAnswer from '../../../components/DirectAnswer.astro';
+import { PRIMARY_CTA_LABEL, signupUrl } from '../../../config/site';
+import {
+  integrationGuides,
+  integrationDirectAnswers,
+  INTEGRATION_FREE_PLAN_ANSWER,
+  CONTENT_UPDATED_AT,
+  SAMPLE_INTEGRATION_PAYLOAD,
+  type IntegrationGuide,
+} from '../../../config/integrationGuides';
+
+export function getStaticPaths() {
+  return integrationGuides
+    .filter((g) => g.slug !== 'mailjet')
+    .map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+interface Props {
+  guide: IntegrationGuide;
+}
+
+const { guide } = Astro.props;
+const isSource = guide.kind === 'source';
+const directAnswer = integrationDirectAnswers[guide.slug]
+  ? `${integrationDirectAnswers[guide.slug]} ${INTEGRATION_FREE_PLAN_ANSWER}`
+  : undefined;
+const howItWorks = isSource
+  ? [
+      `${guide.name} envoie un POST (JSON ou formulaire) vers l’URL de votre webhook Webhooky.`,
+      'Webhooky exécute les actions configurées : e-mail, SMS, messagerie, HTTP…',
+      'Chaque exécution est visible dans les journaux.',
+    ]
+  : [
+      'Votre formulaire ou application envoie un POST vers l’URL de votre webhook Webhooky.',
+      'Webhooky journalise la réception et prépare le message à partir des variables.',
+      `L’action ${guide.name} est exécutée ; le résultat apparaît dans le journal d’exécution.`,
+    ];
+---
+
+<SiteLayout title={guide.title} description={guide.description}>
+  <main id="main-content" class="page-main container container--narrow legal-prose">
+    <Breadcrumbs
+      items={[
+        { label: 'Accueil', href: '/' },
+        { label: 'Intégrations', href: '/integrations/' },
+        { label: guide.name },
+      ]}
+    />
+    <div class="page-hero">
+      {!isSource && <p><StatusBadge status="available" /></p>}
+      <h1>{guide.h1}</h1>
+      {directAnswer && (
+        <DirectAnswer answer={directAnswer} updatedIso={CONTENT_UPDATED_AT.iso} updatedLabel={CONTENT_UPDATED_AT.label} />
+      )}
+      {guide.intro.map((p) => <p>{p}</p>)}
+      <div class="inline-actions">
+        <a class="btn btn--primary" href={signupUrl(`integration-${guide.slug}`)} data-cta={`integration-${guide.slug}`}>{PRIMARY_CTA_LABEL}</a>
+        <a class="btn btn--secondary" href="/tarifs/">Voir les tarifs (Free sans carte bancaire)</a>
+      </div>
+    </div>
+
+    <h2>Comment ça marche</h2>
+    <ol>
+      {howItWorks.map((item) => <li>{item}</li>)}
+    </ol>
+
+    <h2>Configurer {guide.name} pas à pas</h2>
+    {
+      guide.steps.map((step, i) => (
+        <>
+          <h3>{i + 1}. {step.title}</h3>
+          {step.body.map((p) => <p>{p}</p>)}
+        </>
+      ))
+    }
+
+    {
+      guide.fields && guide.fields.length > 0 && (
+        <>
+          <h2>Champs de la connexion</h2>
+          <ul>
+            {guide.fields.map((f) => (
+              <li>
+                <code>{f.name}</code> — {f.help}
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    {guide.example && <CodeExample label={guide.example.label} language={guide.example.language} code={guide.example.code} />}
+
+    <h2>Exemple de payload reçu</h2>
+    <CodeExample label="JSON (fictif)" language="json" code={SAMPLE_INTEGRATION_PAYLOAD} />
+
+    <h2>Cas d’usage</h2>
+    <ul>{guide.useCases.map((u) => <li>{u}</li>)}</ul>
+
+    <Alert variant="warning" title="Sécurité :">
+      Ne placez jamais de jeton, d’URL secrète ou de clé API dans le code front de vos sites. Les identifiants des
+      connecteurs restent côté serveur, dans votre organisation Webhooky.
+    </Alert>
+
+    <h2>Combien ça coûte ?</h2>
+    <p>
+      Chaque action exécutée compte pour un événement. Le forfait Free inclut 100 événements sans carte bancaire ;
+      Starter (9 € HT/mois) en inclut 5 000. Détails sur la <a href="/tarifs/">page Tarifs</a>.
+    </p>
+
+    <h2>Questions fréquentes</h2>
+    <Faq items={guide.faq} />
+
+    <h2>À lire aussi</h2>
+    <ul>
+      {guide.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
+      <li><a href="/integrations/">Toutes les intégrations</a></li>
+      <li><a href="/tarifs/">Tarifs Webhooky</a></li>
+    </ul>
+
+    <div class="section">
+      <CallToAction title={`Connectez ${guide.name} en quelques minutes`} placement={`integration-${guide.slug}-bottom`} />
+    </div>
+  </main>
+</SiteLayout>

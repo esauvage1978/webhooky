@@ -1,0 +1,67 @@
+<main id="main-content" class="page-main container" data-astro-cid-sxwminbv> <nav class="breadcrumbs" aria-label="Fil d’Ariane"> <ol> <li> <a href="/">Accueil</a> </li><li> <span aria-current="page">Outils gratuits</span> </li> </ol> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://webhooky.fr/"},{"@type":"ListItem","position":2,"name":"Outils gratuits"}]}</script> <div class="page-hero" data-astro-cid-sxwminbv> <h1 data-astro-cid-sxwminbv>Outils gratuits &amp; configurateurs webhook</h1> <p data-astro-cid-sxwminbv>
+Tous les outils ci-dessous s’exécutent dans votre navigateur — aucune donnée sensible n’est envoyée à nos
+        serveurs.
+</p> </div> <aside class="wh-cross-banner" data-variant="outil"> <p> <strong>Une panne ou un code erreur ?</strong> <a class="btn btn--secondary btn--small" href="/documentation/codes-erreurs-http-webhooks/">Ouvrir le diagnostic HTTP</a> </p> </aside> <div class="wh-outils-hub" data-astro-cid-sxwminbv> <div class="wh-quick-search wh-quick-search--compact" data-wh-quick-search="outils-hub"> <label class="wh-quick-search__label" for="outils-hub-input">Filtrer les outils</label> <input type="search" id="outils-hub-input" class="wh-quick-search__input" placeholder="HMAC, JSON, curl, Stripe…" autocomplete="off" spellcheck="false" data-wh-quick-input> <ul class="wh-quick-search__results" data-wh-quick-results hidden role="listbox" aria-label="Résultats"></ul> </div> <script>(function(){const itemsJson = "[{\"id\":\"hub-outils\",\"label\":\"Tous les outils gratuits\",\"href\":\"/outils/\",\"keywords\":[\"outils\",\"configurateur\",\"calculateur\",\"gratuit\"],\"kind\":\"hub\"},{\"id\":\"hub-codes\",\"label\":\"Répertoire codes erreurs HTTP webhooks\",\"href\":\"/documentation/codes-erreurs-http-webhooks/\",\"keywords\":[\"codes\",\"erreur\",\"erreurs\",\"depannage\",\"diagnostic\",\"http\",\"webhook\"],\"kind\":\"hub\"},{\"id\":\"outil-hmac\",\"label\":\"Testeur HMAC webhook\",\"href\":\"/outils/comparateur-signature-webhook-hmac-en-ligne/\",\"keywords\":[\"hmac\",\"signature\",\"stripe\",\"shopify\",\"github\",\"sha256\",\"testeur\"],\"kind\":\"outil\"},{\"id\":\"outil-json\",\"label\":\"Inspecteur JSON / validateur Schema\",\"href\":\"/outils/validateur-webhook-openapi-schema/\",\"keywords\":[\"json\",\"inspecteur\",\"schema\",\"openapi\",\"valider\",\"payload\"],\"kind\":\"outil\"},{\"id\":\"outil-curl\",\"label\":\"Convertisseur cURL & générateur payload\",\"href\":\"/outils/generateur-testeur-payload-webhook-json/\",\"keywords\":[\"curl\",\"convertisseur\",\"generateur\",\"payload\",\"testeur\",\"post\"],\"kind\":\"outil\"},{\"id\":\"outil-mapping\",\"label\":\"Générateur mapping formulaire webhook\",\"href\":\"/outils/generateur-mapping-json-formulaire-webhook/\",\"keywords\":[\"formulaire\",\"html\",\"mapping\",\"champs\",\"contact\"],\"kind\":\"outil\"},{\"id\":\"outil-templates\",\"label\":\"Galerie templates webhook JSON\",\"href\":\"/outils/galerie-templates-webhooks-json-curl/\",\"keywords\":[\"template\",\"modele\",\"galerie\",\"mailjet\",\"slack\"],\"kind\":\"outil\"},{\"id\":\"outil-stripe\",\"label\":\"Payloads test Stripe & Shopify\",\"href\":\"/outils/galerie-payloads-test-stripe-shopify-webhook/\",\"keywords\":[\"stripe\",\"shopify\",\"test\",\"payload\",\"exemple\"],\"kind\":\"outil\"},{\"id\":\"guide-hmac\",\"label\":\"Guide signature HMAC (PHP, Node, Python)\",\"href\":\"/guides/securiser-webhook-signature-hmac-sha256-php-nodejs-python/\",\"keywords\":[\"guide\",\"php\",\"node\",\"python\",\"symfony\",\"securiser\"],\"kind\":\"guide\"},{\"id\":\"cmp-cout\",\"label\":\"Calculateur de coût & SLA indicatif\",\"href\":\"/comparatif/webhooky-vs-hookdeck-zapier-make/\",\"keywords\":[\"sla\",\"calculateur\",\"cout\",\"tarif\",\"comparateur\",\"zapier\",\"make\"],\"kind\":\"guide\"},{\"id\":\"doc-spf\",\"label\":\"Sécurité e-mail & DNS (SPF, DKIM, DMARC)\",\"href\":\"/securite/\",\"keywords\":[\"spf\",\"dkim\",\"dmarc\",\"dns\",\"email\",\"mailjet\"],\"kind\":\"guide\"},{\"id\":\"doc-retry\",\"label\":\"Backoff & retries webhook (429, 5xx)\",\"href\":\"/documentation/codes-erreurs-http-webhooks/#429-too-many-requests\",\"keywords\":[\"backoff\",\"retry\",\"rejeu\",\"simulateur\",\"429\",\"cron\",\"planification\"],\"kind\":\"guide\"},{\"id\":\"code-400\",\"label\":\"400 Bad Request — diagnostic webhook\",\"href\":\"/documentation/codes-erreurs-http-webhooks/#400-bad-request\",\"keywords\":[\"400\",\"400 bad request\",\"http\",\"erreur\",\"webhook\"],\"kind\":\"code\"},{\"id\":\"code-401\",\"label\":\"401 Unauthorized — diagnostic webhook\",\"href\":\"/documentation/codes-erreurs-http-webhooks/#401-unauthorized\",\"keywords\":[\"401\",\"401 unauthorized\",\"http\",\"erreur\",\"webhook\"],\"kind\":\"code\"},{\"id\":\"code-403\",\"label\":\"403 Forbidden — diagnostic webhook\",\"href\":\"/documentation/codes-erreurs-http-webhooks/#403-forbidden\",\"keywords\":[\"403\",\"403 forbidden\",\"http\",\"erreur\",\"webhook\"],\"kind\":\"code\"},{\"id\":\"code-429\",\"label\":\"429 Too Many Requests — diagnostic webhook\",\"href\":\"/documentation/codes-erreurs-http-webhooks/#429-too-many-requests\",\"keywords\":[\"429\",\"429 too many requests\",\"http\",\"erreur\",\"webhook\"],\"kind\":\"code\"},{\"id\":\"code-500\",\"label\":\"500 Internal Server Error — diagnostic webhook\",\"href\":\"/documentation/codes-erreurs-http-webhooks/#500-internal-server-error\",\"keywords\":[\"500\",\"500 internal server error\",\"http\",\"erreur\",\"webhook\"],\"kind\":\"code\"},{\"id\":\"code-502\",\"label\":\"502 Bad Gateway — diagnostic webhook\",\"href\":\"/documentation/codes-erreurs-http-webhooks/#502-bad-gateway\",\"keywords\":[\"502\",\"502 bad gateway\",\"http\",\"erreur\",\"webhook\"],\"kind\":\"code\"},{\"id\":\"code-504\",\"label\":\"504 Gateway Timeout — diagnostic webhook\",\"href\":\"/documentation/codes-erreurs-http-webhooks/#504-gateway-timeout\",\"keywords\":[\"504\",\"504 gateway timeout\",\"http\",\"erreur\",\"webhook\"],\"kind\":\"code\"}]";
+const searchId = "outils-hub";
+
+  function normalize(s) {
+    return s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .trim();
+  }
+
+  const items = JSON.parse(itemsJson);
+  const root = document.querySelector(`[data-wh-quick-search="${searchId}"]`);
+  if (!root) return;
+
+  const input = root.querySelector('[data-wh-quick-input]');
+  const list = root.querySelector('[data-wh-quick-results]');
+  if (!input || !list) return;
+
+  const kindLabel = { outil: 'Outil', code: 'Code HTTP', guide: 'Guide', hub: 'Accès direct' };
+
+  function render(q) {
+    const nq = normalize(q);
+    const filtered = nq
+      ? items.filter((item) => {
+          const hay = normalize(`${item.label} ${item.keywords.join(' ')}`);
+          return hay.includes(nq) || item.keywords.some((k) => normalize(k).includes(nq) || nq.includes(normalize(k)));
+        })
+      : items.slice(0, 12);
+
+    list.innerHTML = '';
+    if (!filtered.length) {
+      list.hidden = true;
+      return;
+    }
+
+    filtered.slice(0, 14).forEach((item) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = item.href;
+      a.setAttribute('role', 'option');
+      a.innerHTML = `<span class="wh-quick-search__kind">${kindLabel[item.kind] ?? ''}</span><span class="wh-quick-search__title">${item.label}</span>`;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    list.hidden = false;
+  }
+
+  input.addEventListener('input', () => render(input.value));
+  input.addEventListener('focus', () => {
+    if (input.value) render(input.value);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!root.contains(e.target)) list.hidden = true;
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      list.hidden = true;
+      input.blur();
+    }
+  });
+})();</script> <ul class="wh-outils-hub__grid" data-astro-cid-sxwminbv> <li data-astro-cid-sxwminbv> <a class="wh-outils-hub__card" href="/outils/comparateur-signature-webhook-hmac-en-ligne/" data-astro-cid-sxwminbv> <h2 data-astro-cid-sxwminbv>Testeur &amp; vérificateur HMAC</h2> <p class="muted" data-astro-cid-sxwminbv>Stripe, GitHub, Shopify — signatures webhook</p> <span class="wh-outils-hub__cta" data-astro-cid-sxwminbv>Ouvrir en 1 clic →</span> </a> </li><li data-astro-cid-sxwminbv> <a class="wh-outils-hub__card" href="/outils/validateur-webhook-openapi-schema/" data-astro-cid-sxwminbv> <h2 data-astro-cid-sxwminbv>Inspecteur JSON Schema</h2> <p class="muted" data-astro-cid-sxwminbv>Valider un payload contre un schéma OpenAPI</p> <span class="wh-outils-hub__cta" data-astro-cid-sxwminbv>Ouvrir en 1 clic →</span> </a> </li><li data-astro-cid-sxwminbv> <a class="wh-outils-hub__card" href="/outils/generateur-testeur-payload-webhook-json/" data-astro-cid-sxwminbv> <h2 data-astro-cid-sxwminbv>Générateur payload &amp; convertisseur cURL</h2> <p class="muted" data-astro-cid-sxwminbv>Construire, signer et copier une commande curl</p> <span class="wh-outils-hub__cta" data-astro-cid-sxwminbv>Ouvrir en 1 clic →</span> </a> </li><li data-astro-cid-sxwminbv> <a class="wh-outils-hub__card" href="/outils/generateur-mapping-json-formulaire-webhook/" data-astro-cid-sxwminbv> <h2 data-astro-cid-sxwminbv>Mapping formulaire → JSON</h2> <p class="muted" data-astro-cid-sxwminbv>Champs HTML vers payload webhook</p> <span class="wh-outils-hub__cta" data-astro-cid-sxwminbv>Ouvrir en 1 clic →</span> </a> </li><li data-astro-cid-sxwminbv> <a class="wh-outils-hub__card" href="/outils/galerie-templates-webhooks-json-curl/" data-astro-cid-sxwminbv> <h2 data-astro-cid-sxwminbv>Galerie templates JSON &amp; cURL</h2> <p class="muted" data-astro-cid-sxwminbv>Modèles Mailjet, Slack, Stripe, formulaire</p> <span class="wh-outils-hub__cta" data-astro-cid-sxwminbv>Ouvrir en 1 clic →</span> </a> </li><li data-astro-cid-sxwminbv> <a class="wh-outils-hub__card" href="/outils/galerie-payloads-test-stripe-shopify-webhook/" data-astro-cid-sxwminbv> <h2 data-astro-cid-sxwminbv>Payloads test Stripe &amp; Shopify</h2> <p class="muted" data-astro-cid-sxwminbv>Exemples signés prêts à envoyer</p> <span class="wh-outils-hub__cta" data-astro-cid-sxwminbv>Ouvrir en 1 clic →</span> </a> </li> </ul> </div> </main>

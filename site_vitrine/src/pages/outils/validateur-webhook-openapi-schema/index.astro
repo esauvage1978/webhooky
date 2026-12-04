@@ -1,0 +1,21 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/outils__validateur-webhook-openapi-schema.html?raw';
+import '../../../legacy/styles/outils__validateur-webhook-openapi-schema.css';
+
+const title = "Validateur de payload webhook JSON Schema & OpenAPI 3.x | Webhooky";
+const description =
+  "Vérifiez un payload JSON de webhook par rapport à un schéma JSON Schema ou OpenAPI 3.x : types, champs obligatoires et erreurs détaillées — 100 % dans le navigateur.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>
+<script>
+  import '../../../legacy/scripts/outils__validateur-webhook-openapi-schema.js';
+</script>

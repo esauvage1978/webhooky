@@ -1,0 +1,21 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/outils__comparateur-signature-webhook-hmac-en-ligne.html?raw';
+import '../../../legacy/styles/outils__comparateur-signature-webhook-hmac-en-ligne.css';
+
+const title = "Calculateur et vérificateur de signature webhook HMAC-SHA256 / HMAC-SHA512 en ligne | Webhooky";
+const description =
+  "Calculez et vérifiez une signature HMAC sur un payload JSON : formats Stripe (t=…,v1=…), GitHub (sha256=…), Shopify (base64). 100 % navigateur via Web Crypto API.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>
+<script>
+  import '../../../legacy/scripts/outils__comparateur-signature-webhook-hmac-en-ligne.js';
+</script>

@@ -1,0 +1,32 @@
+<main id="main-content" class="page-main container container--narrow legal-prose" data-astro-cid-fkrtkb5a> <nav class="breadcrumbs" aria-label="Fil d’Ariane"> <ol> <li> <a href="/">Accueil</a> </li><li> <a href="/outils/">Outils</a> </li><li> <span aria-current="page">Vérificateur HMAC</span> </li> </ol> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://webhooky.fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://webhooky.fr/outils/"},{"@type":"ListItem","position":3,"name":"Vérificateur HMAC"}]}</script> <div class="page-hero" data-astro-cid-fkrtkb5a> <h1 data-astro-cid-fkrtkb5a>Calculer &amp; vérifier une signature webhook HMAC</h1> <p data-astro-cid-fkrtkb5a>
+Outil <strong data-astro-cid-fkrtkb5a>100 % côté client</strong> (Web Crypto API) : saisissez le corps JSON, le secret et comparez avec
+        l’en-tête reçu — <strong data-astro-cid-fkrtkb5a>Stripe</strong> (<code data-astro-cid-fkrtkb5a>t=…,v1=…</code>), <strong data-astro-cid-fkrtkb5a>GitHub</strong>
+(<code data-astro-cid-fkrtkb5a>sha256=…</code>) ou <strong data-astro-cid-fkrtkb5a>Shopify</strong> (HMAC base64).
+</p> </div> <aside class="wh-cross-banner" data-variant="outil"> <p> <strong>Une panne ou un code erreur ?</strong> <a class="btn btn--secondary btn--small" href="/documentation/codes-erreurs-http-webhooks/">Ouvrir le diagnostic HTTP</a> </p> </aside> <div class="wh-tool" id="wh-hmac-tool" data-astro-cid-fkrtkb5a> <label data-astro-cid-fkrtkb5a>
+Fournisseur / format de signature
+<select id="wh-provider" data-astro-cid-fkrtkb5a> <option value="generic-hex" data-astro-cid-fkrtkb5a>Générique — HMAC hex (en-tête brut)</option> <option value="stripe" data-astro-cid-fkrtkb5a>Stripe — Stripe-Signature (t=…,v1=…)</option> <option value="github" data-astro-cid-fkrtkb5a>GitHub — X-Hub-Signature-256 (sha256=…)</option> <option value="shopify" data-astro-cid-fkrtkb5a>Shopify — X-Shopify-Hmac-SHA256 (base64)</option> </select> </label> <label data-astro-cid-fkrtkb5a>
+Algorithme HMAC
+<select id="wh-algo" data-astro-cid-fkrtkb5a> <option value="SHA-256" data-astro-cid-fkrtkb5a>HMAC-SHA256</option> <option value="SHA-512" data-astro-cid-fkrtkb5a>HMAC-SHA512</option> </select> </label> <p id="wh-algo-hint" class="muted wh-hint" role="note" data-astro-cid-fkrtkb5a></p> <label data-astro-cid-fkrtkb5a>
+Secret partagé
+<input type="password" id="wh-secret" autocomplete="off" placeholder="whsec_… ou secret webhook" data-astro-cid-fkrtkb5a> </label> <label data-astro-cid-fkrtkb5a> <input type="checkbox" id="wh-show-secret" data-astro-cid-fkrtkb5a>
+Afficher le secret
+</label> <label data-astro-cid-fkrtkb5a>
+Payload (corps brut JSON)
+<textarea id="wh-payload" rows="12" spellcheck="false" data-astro-cid-fkrtkb5a></textarea> </label> <p id="wh-json-status" role="status" aria-live="polite" data-astro-cid-fkrtkb5a></p> <p data-astro-cid-fkrtkb5a> <strong data-astro-cid-fkrtkb5a>Corps canonique utilisé :</strong> <code id="wh-compact" class="wh-compact" data-astro-cid-fkrtkb5a>—</code> </p> <h2 data-astro-cid-fkrtkb5a>Calculer une signature</h2> <label id="wh-ts-wrap" data-astro-cid-fkrtkb5a>
+Timestamp Unix (secondes) — Stripe
+<input type="number" id="wh-timestamp" min="0" step="1" data-astro-cid-fkrtkb5a> </label> <p data-astro-cid-fkrtkb5a><strong data-astro-cid-fkrtkb5a>Signature calculée :</strong> <code id="wh-computed" data-astro-cid-fkrtkb5a>—</code></p> <p id="wh-stripe-header-wrap" hidden data-astro-cid-fkrtkb5a> <strong data-astro-cid-fkrtkb5a>En-tête Stripe-Signature suggéré :</strong> <code id="wh-stripe-header" data-astro-cid-fkrtkb5a>—</code> </p> <button type="button" class="btn btn--secondary" id="wh-copy-computed" data-astro-cid-fkrtkb5a>Copier la signature</button> <h2 data-astro-cid-fkrtkb5a>Vérifier une signature reçue</h2> <label data-astro-cid-fkrtkb5a>
+Valeur de l’en-tête (ou signature attendue)
+<input type="text" id="wh-received" placeholder="t=1492774577,v1=5257a869… ou sha256=ab12… ou base64…" autocomplete="off" data-astro-cid-fkrtkb5a> </label> <p id="wh-verify" class="wh-verify" role="status" aria-live="polite" data-astro-cid-fkrtkb5a>—</p> <label data-astro-cid-fkrtkb5a>
+Tolérance horaire Stripe (secondes)
+<input type="number" id="wh-tolerance" value="300" min="0" step="1" data-astro-cid-fkrtkb5a> </label> </div> <h2 data-astro-cid-fkrtkb5a>Rappels par format</h2> <ul data-astro-cid-fkrtkb5a> <li data-astro-cid-fkrtkb5a> <strong data-astro-cid-fkrtkb5a>Stripe</strong> : HMAC-SHA256 sur <code data-astro-cid-fkrtkb5a>{timestamp}.{corps}</code> ; plusieurs versions
+        (<code data-astro-cid-fkrtkb5a>v1</code>) peuvent coexister dans <code data-astro-cid-fkrtkb5a>Stripe-Signature</code>.
+</li> <li data-astro-cid-fkrtkb5a> <strong data-astro-cid-fkrtkb5a>GitHub</strong> : HMAC-SHA256 du corps brut, préfixe <code data-astro-cid-fkrtkb5a>sha256=</code> en hexadécimal (minuscules).
+</li> <li data-astro-cid-fkrtkb5a> <strong data-astro-cid-fkrtkb5a>Shopify</strong> : HMAC-SHA256 du corps brut, encodé en <strong data-astro-cid-fkrtkb5a>base64</strong> (pas d’hex).
+</li> <li data-astro-cid-fkrtkb5a>
+Toujours calculer sur les <strong data-astro-cid-fkrtkb5a>octets exacts</strong> reçus : un JSON reformaté peut invalider la signature.
+</li> </ul> <p data-astro-cid-fkrtkb5a>
+Guide serveur (PHP, Node, Python) :
+<a href="/guides/securiser-webhook-signature-hmac-sha256-php-nodejs-python/" data-astro-cid-fkrtkb5a>sécuriser un webhook HMAC</a>.
+      Pour générer un <code data-astro-cid-fkrtkb5a>curl</code> de test :
+<a href="/outils/generateur-testeur-payload-webhook-json/" data-astro-cid-fkrtkb5a>générateur JSON &amp; curl</a>.
+</p> <section class="cta-band" aria-labelledby="cta-final-title"> <h2 id="cta-final-title">Passez de l’idée au premier webhook en quelques minutes</h2> <p>Créez un compte gratuit, générez une URL et connectez votre première action.</p> <div class="cta-band__actions"> <a class="btn btn--primary btn--large" href="https://webhooky.builders/inscription?utm_source=webhooky.fr&amp;utm_medium=website&amp;utm_campaign=site_vitrine&amp;utm_content=outil-hmac-verifier" data-cta="outil-hmac-verifier">Créer mon premier webhook gratuitement</a> <a class="btn btn--secondary btn--large" href="/tarifs/">Voir les tarifs</a> </div> <p class="cta-band__note" style="margin-top: 0.75rem; font-size: var(--text-sm); opacity: 0.85;"> Forfait Free · sans carte bancaire · 100 événements inclus </p> </section> </main>

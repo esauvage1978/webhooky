@@ -1,0 +1,21 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/guides__securiser-webhook-signature-hmac-sha256-php-nodejs-python.html?raw';
+import '../../../legacy/styles/guides__securiser-webhook-signature-hmac-sha256-php-nodejs-python.css';
+
+const title = "Sécuriser un webhook : vérifier la signature HMAC SHA-256 (PHP, Node, Python, Symfony) | Webhooky";
+const description =
+  "Sécuriser un webhook : vérifier la signature HMAC SHA. Lorsqu’un service tiers envoie un webhook, il peut signer le corps avec un secret partagé et un";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>
+<script>
+  import '../../../legacy/scripts/guides__securiser-webhook-signature-hmac-sha256-php-nodejs-python.js';
+</script>

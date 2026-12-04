@@ -1,0 +1,18 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/outils__galerie-templates-webhooks-json-curl.html?raw';
+import '../../../legacy/styles/outils__galerie-templates-webhooks-json-curl.css';
+
+const title = "Galerie de templates webhooks : JSON, curl, Mailjet, Slack, Discord | Webhooky";
+const description =
+  "Galerie de templates webhooks : JSON, curl, Mailjet, Slack, Discord. Galerie 100 % côté client : JSON d’exemple, commande curl et pistes de configuration pour";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>

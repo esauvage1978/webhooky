@@ -1,0 +1,21 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/outils__generateur-testeur-payload-webhook-json.html?raw';
+import '../../../legacy/styles/outils__generateur-testeur-payload-webhook-json.css';
+
+const title = "Générateur et testeur de payload webhook JSON (curl, HMAC) | Webhooky";
+const description =
+  "Générateur et testeur de payload webhook JSON (curl, HMAC). Outil 100 % côté client : éditez un JSON, vérifiez la syntaxe, calculez une signature HMAC SHA-256";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>
+<script>
+  import '../../../legacy/scripts/outils__generateur-testeur-payload-webhook-json.js';
+</script>

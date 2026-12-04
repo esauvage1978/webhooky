@@ -1,0 +1,154 @@
+---
+/**
+ * Pages « alternative à … » (/comparatif/<slug>/), générées depuis src/config/comparisons.ts.
+ * Données réelles, sourcées et datées (voir l’en-tête de comparisons.ts).
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Faq from '../../../components/Faq.astro';
+import CallToAction from '../../../components/CallToAction.astro';
+import DirectAnswer from '../../../components/DirectAnswer.astro';
+import { PRIMARY_CTA_LABEL, signupUrl } from '../../../config/site';
+import {
+  comparisons,
+  comparisonDirectAnswers,
+  COMPARISON_CHECKED_AT,
+  WEBHOOKY_PRICING_ROWS,
+  WEBHOOKY_FACTS,
+  type Comparison,
+} from '../../../config/comparisons';
+
+export function getStaticPaths() {
+  return comparisons.map((comparison) => ({ params: { slug: comparison.slug }, props: { comparison } }));
+}
+
+interface Props {
+  comparison: Comparison;
+}
+
+const { comparison: c } = Astro.props;
+const others = comparisons.filter((o) => o.slug !== c.slug);
+const directAnswer = comparisonDirectAnswers[c.slug];
+---
+
+<SiteLayout title={c.title} description={c.description}>
+  <main id="main-content" class="page-main container container--narrow legal-prose">
+    <Breadcrumbs
+      items={[
+        { label: 'Accueil', href: '/' },
+        { label: 'Comparatifs', href: '/blog/' },
+        { label: `Alternative à ${c.competitor}` },
+      ]}
+    />
+    <div class="page-hero">
+      <h1>{c.h1}</h1>
+      {directAnswer && (
+        <DirectAnswer answer={directAnswer} updatedIso={COMPARISON_CHECKED_AT.iso} updatedLabel={COMPARISON_CHECKED_AT.label} />
+      )}
+      <div class="inline-actions">
+        <a class="btn btn--primary" href={signupUrl(`comparatif-${c.slug}`)} data-cta={`comparatif-${c.slug}`}>{PRIMARY_CTA_LABEL}</a>
+        <a class="btn btn--secondary" href="/tarifs/">Voir les tarifs</a>
+      </div>
+    </div>
+
+    <h2>{c.competitor} en bref</h2>
+    <p>{c.competitorSummary}</p>
+    <p>{c.billingUnit}</p>
+
+    <h2>Webhooky en bref</h2>
+    <p>
+      Webhooky est une plateforme française spécialisée dans les webhooks : une URL reçoit vos événements (formulaires,
+      applications), plusieurs actions s’exécutent (<a href="/integrations/mailjet/">Mailjet</a>,
+      <a href="/integrations/slack/">Slack</a>, <a href="/integrations/microsoft-teams/">Teams</a>,
+      <a href="/integrations/twilio-sms/">SMS</a>, <a href="/integrations/http/">HTTP</a>…) et chaque exécution est
+      journalisée.
+    </p>
+    <p>{WEBHOOKY_FACTS.unit} {WEBHOOKY_FACTS.billing}</p>
+
+    <h2>{c.competitor} vs Webhooky</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label={`Comparatif ${c.competitor} et Webhooky`}>
+      <table class="pricing-table">
+        <thead><tr><th scope="col">Critère</th><th scope="col">{c.competitor}</th><th scope="col">Webhooky</th></tr></thead>
+        <tbody>
+          {c.rows.map((r) => (
+            <tr><th scope="row">{r.label}</th><td>{r.competitor}</td><td>{r.webhooky}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Tarifs {c.competitor}</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label={`Tarifs ${c.competitor}`}>
+      <table class="pricing-table">
+        <thead><tr><th scope="col">Offre</th><th scope="col">Prix</th><th scope="col">Volume</th><th scope="col">À noter</th></tr></thead>
+        <tbody>
+          {c.pricingRows.map((r) => (
+            <tr><th scope="row">{r.plan}</th><td>{r.price}</td><td>{r.volume}</td><td>{r.notes}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">{c.pricingNote}</p>
+
+    <h2>Tarifs Webhooky</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tarifs Webhooky">
+      <table class="pricing-table">
+        <thead><tr><th scope="col">Offre</th><th scope="col">Prix</th><th scope="col">Volume</th><th scope="col">À noter</th></tr></thead>
+        <tbody>
+          {WEBHOOKY_PRICING_ROWS.map((r) => (
+            <tr><th scope="row">{r.plan}</th><td>{r.price}</td><td>{r.volume}</td><td>{r.notes}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Exemple chiffré</h2>
+    <p>{c.scenario.intro}</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label={`Exemple chiffré ${c.competitor} et Webhooky`}>
+      <table class="pricing-table">
+        <thead><tr><th scope="col"></th><th scope="col">{c.competitor}</th><th scope="col">Webhooky</th></tr></thead>
+        <tbody>
+          {c.scenario.lines.map((l) => (
+            <tr><th scope="row">{l.label}</th><td>{l.competitor}</td><td>{l.webhooky}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>{c.scenario.conclusion}</p>
+
+    <h2>Les points forts de {c.competitor}</h2>
+    <ul>{c.competitorBetter.map((x) => <li>{x}</li>)}</ul>
+
+    <h2>Les points forts de Webhooky</h2>
+    <ul>{c.webhookyBetter.map((x) => <li>{x}</li>)}</ul>
+
+    <h2>Choisissez {c.competitor} si…</h2>
+    <ul>{c.chooseCompetitor.map((x) => <li>{x}</li>)}</ul>
+
+    <h2>Choisissez Webhooky si…</h2>
+    <ul>{c.chooseWebhooky.map((x) => <li>{x}</li>)}</ul>
+
+    <h2>Questions fréquentes</h2>
+    <Faq items={c.faq} />
+
+    <h2>Méthode et sources</h2>
+    <p class="muted">
+      Données relevées le <time datetime={COMPARISON_CHECKED_AT.iso}>{COMPARISON_CHECKED_AT.label}</time>. Les marques
+      citées appartiennent à leurs propriétaires.
+    </p>
+    <ul>
+      {c.sources.map((s) => <li><a href={s.url} rel="noopener nofollow">{s.label}</a></li>)}
+    </ul>
+
+    <h2>À lire aussi</h2>
+    <ul>
+      {others.map((o) => <li><a href={`/comparatif/${o.slug}/`}>Alternative à {o.competitor} pour vos webhooks</a></li>)}
+      <li><a href="/comparatif/formspree-alternative-france-rgpd/">Formspree, Getform, Basin : alternatives françaises RGPD pour formulaires web</a></li>
+      <li><a href="/comparatif/webhooky-vs-hookdeck-zapier-make/">Webhooky vs Zapier vs Make vs Hookdeck : comparateur de coûts</a></li>
+      <li><a href="/blog/webhook-vs-zapier/">Webhook ou Zapier : que choisir ?</a></li>
+      <li><a href="/tarifs/">Tarifs Webhooky</a></li>
+    </ul>
+
+    <CallToAction placement={`comparatif-${c.slug}-bottom`} />
+  </main>
+</SiteLayout>

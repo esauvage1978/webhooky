@@ -1,0 +1,21 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/comparatif__webhooky-vs-hookdeck-zapier-make.html?raw';
+import '../../../legacy/styles/comparatif__webhooky-vs-hookdeck-zapier-make.css';
+
+const title = "Webhooky vs Zapier vs Make vs Hookdeck : comparateur de coûts et d’architecture | Webhooky";
+const description =
+  "Comparez le coût mensuel indicatif de Webhooky, Zapier, Make et Hookdeck selon votre volume de webhooks et le nombre d’actions par événement.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>
+<script>
+  import '../../../legacy/scripts/comparatif__webhooky-vs-hookdeck-zapier-make.js';
+</script>

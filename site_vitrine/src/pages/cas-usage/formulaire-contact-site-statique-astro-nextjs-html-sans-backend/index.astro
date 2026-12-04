@@ -1,0 +1,17 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/cas-usage__formulaire-contact-site-statique-astro-nextjs-html-sans-backend.html?raw';
+
+const title = "Formulaire de contact sur site statique (Astro, Next.js, HTML) sans backend | Webhooky";
+const description =
+  "Formulaire de contact sur site statique (Astro, Next.js, HTML) sans backend. Vous livrez un site Astro , Hugo , Next.js en export statique ou du HTML pur ?";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>
