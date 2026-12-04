@@ -1,14 +1,15 @@
 ---
 import type { PricingPlan } from '../config/types';
 import { formatPriceEur, formatWebhooks } from '../config/pricing';
-import { BUILDER_REGISTER_URL, BUILDER_BILLING_URL } from '../config/site';
+import { BUILDER_BILLING_URL, signupUrl } from '../config/site';
 
 interface Props {
   plan: PricingPlan;
 }
 
 const { plan } = Astro.props;
-const href = plan.id === 'free' ? BUILDER_REGISTER_URL : BUILDER_BILLING_URL;
+const isFree = plan.id === 'free';
+const href = isFree ? signupUrl('pricing-free') : BUILDER_BILLING_URL;
 ---
 
 <article class:list={['pricing-card', { 'pricing-card--highlight': plan.highlighted }]}>
@@ -25,7 +26,8 @@ const href = plan.id === 'free' ? BUILDER_REGISTER_URL : BUILDER_BILLING_URL;
   <ul>
     {plan.highlights.map((item) => <li>{item}</li>)}
   </ul>
-  <a class:list={['btn', 'btn--large', plan.highlighted ? 'btn--primary' : 'btn--secondary']} href={href}>
+  <a class:list={['btn', 'btn--large', plan.highlighted ? 'btn--primary' : 'btn--secondary']} href={href} data-cta={isFree ? 'pricing-free' : undefined}>
     {plan.ctaLabel}
   </a>
+  {isFree ? <p class="muted" style="font-size: var(--text-sm); margin-top: 0.5rem;">Sans carte bancaire · e-mail + mot de passe</p> : null}
 </article>

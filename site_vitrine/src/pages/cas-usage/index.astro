@@ -6,9 +6,9 @@ import FlowDiagram from '../../components/FlowDiagram.astro';
 import CallToAction from '../../components/CallToAction.astro';
 import { useCases } from '../../config/useCases';
 
-const title = 'Cas d’usage — Webhooky';
+const title = 'Cas d’usage webhooks : formulaires, devis, agences, SaaS | Webhooky';
 const description =
-  'Scénarios concrets : formulaires, devis, agences multi-sites, fan-out SaaS, remplacement de fournisseur e-mail et journaux centralisés.';
+  'Exemples concrets d’automatisation par webhook : formulaire de contact vers e-mail, devis, agences multi-sites, fan-out SaaS, journaux centralisés.';
 ---
 
 <SiteLayout {title} {description}>
@@ -31,7 +31,7 @@ const description =
     </div>
 
     <div class="section">
-      <CallToAction />
+      <CallToAction placement="cas-usage" />
     </div>
   </main>
 </SiteLayout>

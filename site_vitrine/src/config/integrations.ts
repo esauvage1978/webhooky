@@ -26,7 +26,8 @@ export const integrations: Integration[] = [
     description: 'Appelez une URL ou une API tierce pour transmettre ou enrichir un événement.',
     actions: ['POST / requête HTTP sortante', 'Transfert de payload'],
     prerequisites: ['URL HTTPS de destination', 'Éventuels en-têtes d’authentification'],
-    documentationUrl: '/documentation/',
+    documentationUrl: '/integrations/http/',
+    detailUrl: '/integrations/http/',
     vendorUrl: undefined,
   },
   {
@@ -37,7 +38,8 @@ export const integrations: Integration[] = [
     description: 'Publiez une notification dans un canal Slack via un webhook entrant.',
     actions: ['Notification canal'],
     prerequisites: ['Webhook entrant Slack'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/slack/',
+    detailUrl: '/integrations/slack/',
     vendorUrl: 'https://slack.com/',
   },
   {
@@ -48,7 +50,8 @@ export const integrations: Integration[] = [
     description: 'Envoyez une alerte vers un canal Teams via un connecteur entrant.',
     actions: ['Notification canal'],
     prerequisites: ['Connecteur entrant Teams'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/microsoft-teams/',
+    detailUrl: '/integrations/microsoft-teams/',
     vendorUrl: 'https://www.microsoft.com/microsoft-teams',
   },
   {
@@ -59,7 +62,8 @@ export const integrations: Integration[] = [
     description: 'Notifiez un serveur Discord à partir d’un événement webhook.',
     actions: ['Message webhook Discord'],
     prerequisites: ['URL de webhook Discord'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/discord/',
+    detailUrl: '/integrations/discord/',
     vendorUrl: 'https://discord.com/',
   },
   {
@@ -70,7 +74,8 @@ export const integrations: Integration[] = [
     description: 'Poussez un message dans un espace Google Chat.',
     actions: ['Notification espace'],
     prerequisites: ['Webhook Google Chat'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/google-chat/',
+    detailUrl: '/integrations/google-chat/',
     vendorUrl: 'https://workspace.google.com/products/chat/',
   },
   {
@@ -81,7 +86,8 @@ export const integrations: Integration[] = [
     description: 'Intégrez Mattermost pour des notifications d’équipe auto-hébergées.',
     actions: ['Notification canal'],
     prerequisites: ['Webhook entrant Mattermost'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/mattermost/',
+    detailUrl: '/integrations/mattermost/',
     vendorUrl: 'https://mattermost.com/',
   },
   {
@@ -92,7 +98,8 @@ export const integrations: Integration[] = [
     description: 'Envoyez un message via un bot Telegram.',
     actions: ['Message bot'],
     prerequisites: ['Bot Telegram et jeton'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/telegram/',
+    detailUrl: '/integrations/telegram/',
     vendorUrl: 'https://telegram.org/',
   },
   {
@@ -103,7 +110,8 @@ export const integrations: Integration[] = [
     description: 'Déclenchez l’envoi d’un SMS via Twilio.',
     actions: ['Envoi SMS'],
     prerequisites: ['Compte Twilio', 'Identifiants API'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/twilio-sms/',
+    detailUrl: '/integrations/twilio-sms/',
     vendorUrl: 'https://www.twilio.com/',
   },
   {
@@ -114,7 +122,8 @@ export const integrations: Integration[] = [
     description: 'Envoyez des SMS via l’API Vonage.',
     actions: ['Envoi SMS'],
     prerequisites: ['Compte Vonage', 'Identifiants API'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/vonage-sms/',
+    detailUrl: '/integrations/vonage-sms/',
     vendorUrl: 'https://www.vonage.com/',
   },
   {
@@ -125,7 +134,8 @@ export const integrations: Integration[] = [
     description: 'Envoyez des SMS via MessageBird.',
     actions: ['Envoi SMS'],
     prerequisites: ['Compte MessageBird', 'Clé API'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/messagebird-sms/',
+    detailUrl: '/integrations/messagebird-sms/',
     vendorUrl: 'https://bird.com/',
   },
   {
@@ -136,7 +146,8 @@ export const integrations: Integration[] = [
     description: 'Envoyez des SMS professionnels via l’API SMSFactor (made in France).',
     actions: ['Envoi SMS'],
     prerequisites: ['Compte SMSFactor', 'Jeton API', 'Crédits SMS'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/smsfactor/',
+    detailUrl: '/integrations/smsfactor/',
     vendorUrl: 'https://www.smsfactor.com/',
   },
   {
@@ -147,7 +158,8 @@ export const integrations: Integration[] = [
     description: 'Recevez des notifications push sur vos appareils via Pushover.',
     actions: ['Notification push'],
     prerequisites: ['Compte Pushover', 'Jetons utilisateur / application'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/pushover/',
+    detailUrl: '/integrations/pushover/',
     vendorUrl: 'https://pushover.net/',
   },
   {
@@ -158,7 +170,8 @@ export const integrations: Integration[] = [
     description: 'Connectez un flux Pacflow pour relayer des événements métier.',
     actions: ['Webhook entrant Pacflow'],
     prerequisites: ['Endpoint Pacflow configuré'],
-    documentationUrl: '/integrations/',
+    documentationUrl: '/integrations/pacflow/',
+    detailUrl: '/integrations/pacflow/',
     vendorUrl: 'https://api.pacflow.fr/',
   },
 ];

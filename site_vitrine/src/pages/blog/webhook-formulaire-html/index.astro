@@ -1,0 +1,110 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import CodeExample from '../../../components/CodeExample.astro';
+import Faq from '../../../components/Faq.astro';
+import type { FaqItem } from '../../../config/types';
+
+const simpleForm = `<form action="https://webhooky.builders/webhook/form/VOTRE_JETON" method="post">
+  <label>Nom <input name="name" required></label>
+  <label>E-mail <input type="email" name="email" required></label>
+  <label>Message <textarea name="message" required></textarea></label>
+  <button type="submit">Envoyer</button>
+</form>`;
+
+const fetchForm = `<form id="contact">
+  <label>Nom <input name="name" required></label>
+  <label>E-mail <input type="email" name="email" required></label>
+  <label>Message <textarea name="message" required></textarea></label>
+  <!-- Champ piège anti-robots : invisible pour les humains -->
+  <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
+  <button type="submit">Envoyer</button>
+  <p id="contact-status" role="status"></p>
+</form>
+
+<script>
+  const form = document.getElementById('contact');
+  const status = document.getElementById('contact-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data.website) return; // robot probable : on ignore
+    delete data.website;
+    status.textContent = 'Envoi…';
+    try {
+      const res = await fetch('https://webhooky.builders/webhook/form/VOTRE_JETON', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      status.textContent = 'Merci, votre message a bien été envoyé.';
+    } catch (err) {
+      status.textContent = 'Envoi impossible pour le moment, merci de réessayer.';
+    }
+  });
+</script>`;
+
+const faq: FaqItem[] = [
+  { id: 'fh-backend', question: 'Peut-on traiter un formulaire HTML sans PHP ni serveur ?', answer: 'Oui. Le formulaire envoie ses données à une URL de webhook externe qui se charge du traitement (e-mail, notification…). Votre site peut rester 100 % statique.' },
+  { id: 'fh-cors', question: 'Pourquoi ma requête fetch est-elle bloquée par CORS ?', answer: 'Le navigateur vérifie que le service autorise l’origine de votre site. Avec Webhooky, l’URL d’ingress gère les requêtes CORS ; si un blocage persiste, vérifiez l’URL, la méthode POST et les en-têtes envoyés.' },
+  { id: 'fh-spam', question: 'Comment limiter le spam ?', answer: 'Un champ piège (honeypot), une validation côté client et la limitation de débit réduisent fortement les envois automatisés. Webhooky place en quarantaine les soumissions suspectées de spam. Pour les sites très exposés, ajoutez un captcha respectueux de la vie privée.' },
+];
+---
+
+<ArticleLayout slug="webhook-formulaire-html">
+  <p>
+    Votre site est statique (HTML, Astro, Hugo, Jekyll…) ou vous ne voulez plus maintenir un script PHP
+    <code>mail()</code> ? Vous pouvez envoyer un <strong>formulaire HTML directement vers un webhook</strong>, qui se
+    charge d’envoyer l’e-mail, de prévenir votre équipe ou d’alimenter un CRM. Voici deux méthodes, de la plus simple à
+    la plus propre.
+  </p>
+
+  <h2>Prérequis : une URL de webhook</h2>
+  <p>
+    Il vous faut une URL qui reçoit la requête. Avec Webhooky, créez un webhook formulaire : vous obtenez une URL du type
+    <code>https://webhooky.builders/webhook/form/VOTRE_JETON</code>. Ajoutez ensuite une action, par exemple un e-mail via
+    <a href="/integrations/mailjet/">Mailjet</a> ou une alerte <a href="/integrations/slack/">Slack</a>.
+  </p>
+
+  <h2>Méthode 1 : formulaire HTML classique (POST)</h2>
+  <p>
+    La méthode la plus simple : l’attribut <code>action</code> pointe vers le webhook. Les champs sont envoyés en
+    <code>application/x-www-form-urlencoded</code> ; leurs attributs <code>name</code> deviennent les variables.
+  </p>
+  <CodeExample label="HTML — POST classique" language="html" code={simpleForm} />
+  <p>
+    Limite : après l’envoi, le navigateur quitte votre page et affiche la réponse du service. Pour une meilleure
+    expérience, préférez la méthode 2.
+  </p>
+
+  <h2>Méthode 2 : envoi en JSON avec fetch (recommandé)</h2>
+  <p>
+    Le JavaScript intercepte l’envoi, transmet les données en JSON et affiche un message de confirmation sans quitter la
+    page. L’exemple inclut un champ piège anti-robots.
+  </p>
+  <CodeExample label="HTML + JavaScript — fetch JSON" language="html" code={fetchForm} />
+
+  <h2>Tester et vérifier</h2>
+  <ol>
+    <li>Envoyez le formulaire avec des données de test.</li>
+    <li>Ouvrez les journaux d’exécution de votre webhook : vous voyez le payload reçu et le statut de chaque action.</li>
+    <li>Corrigez le mapping des variables si un champ est vide (vérifiez les attributs <code>name</code>).</li>
+  </ol>
+
+  <h2>Bonnes pratiques</h2>
+  <ul>
+    <li>Ne mettez <strong>aucun secret</strong> dans le HTML (clé API, mot de passe) : seul le jeton de l’URL de webhook est exposé, et il ne donne accès qu’à l’envoi.</li>
+    <li>Collectez uniquement les données nécessaires et mentionnez-les dans votre politique de confidentialité.</li>
+    <li>Gérez les erreurs côté client (code 402 = quota atteint, 429 = trop de requêtes).</li>
+    <li>Ajoutez l’attribut <code>required</code> et le bon <code>type</code> (email, tel) pour une première validation.</li>
+  </ul>
+
+  <h2>Questions fréquentes</h2>
+  <Faq items={faq} />
+
+  <p>
+    Vous utilisez WordPress ? Lisez <a href="/blog/webhook-wordpress/">webhook WordPress</a>. Une application Symfony ?
+    Voir <a href="/blog/webhook-symfony/">webhook Symfony</a>.
+  </p>
+</ArticleLayout>

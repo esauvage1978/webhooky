@@ -1,0 +1,84 @@
+<main id="main-content" class="page-main container container--narrow legal-prose" data-astro-cid-vjdtlpkh> <nav class="breadcrumbs" aria-label="Fil d’Ariane"> <ol> <li> <a href="/">Accueil</a> </li><li> <a href="/outils/">Outils</a> </li><li> <span aria-current="page">Galerie de templates</span> </li> </ol> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://webhooky.fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://webhooky.fr/outils/"},{"@type":"ListItem","position":3,"name":"Galerie de templates"}]}</script> <div class="page-hero" data-astro-cid-vjdtlpkh> <h1 data-astro-cid-vjdtlpkh>Templates de webhooks prêts à copier</h1> <p data-astro-cid-vjdtlpkh>
+Galerie <strong data-astro-cid-vjdtlpkh>100 % côté client</strong> : JSON d’exemple, commande <code data-astro-cid-vjdtlpkh>curl</code> et pistes de configuration
+        pour <a href="/integrations/mailjet/" data-astro-cid-vjdtlpkh>Mailjet</a>, <a href="/integrations/slack/" data-astro-cid-vjdtlpkh>Slack</a> et Discord via
+        Webhooky.
+</p> </div> <aside class="wh-cross-banner" data-variant="outil"> <p> <strong>Une panne ou un code erreur ?</strong> <a class="btn btn--secondary btn--small" href="/documentation/codes-erreurs-http-webhooks/">Ouvrir le diagnostic HTTP</a> </p> </aside> <div class="wh-gallery" id="wh-gallery" data-astro-cid-vjdtlpkh> <nav class="wh-gallery__tabs" aria-label="Modèles de webhooks" data-astro-cid-vjdtlpkh> <button type="button" class="wh-gallery__tab is-active" data-template="contact-form" aria-pressed="true" data-astro-cid-vjdtlpkh> Formulaire de contact </button><button type="button" class="wh-gallery__tab" data-template="stripe-checkout" aria-pressed="false" data-astro-cid-vjdtlpkh> Paiement Stripe — checkout.session.completed </button><button type="button" class="wh-gallery__tab" data-template="shopify-order" aria-pressed="false" data-astro-cid-vjdtlpkh> Commande Shopify — orders/create </button><button type="button" class="wh-gallery__tab" data-template="monitoring-alert" aria-pressed="false" data-astro-cid-vjdtlpkh> Alerte monitoring (uptime / erreur) </button><button type="button" class="wh-gallery__tab" data-template="typeform-lead" aria-pressed="false" data-astro-cid-vjdtlpkh> Lead Typeform / Tally </button> </nav> <div class="wh-gallery__panel" data-astro-cid-vjdtlpkh> <p id="wh-summary" class="wh-gallery__summary" data-astro-cid-vjdtlpkh></p> <p id="wh-hint" class="muted" style="font-size: var(--text-sm);" data-astro-cid-vjdtlpkh></p> <label data-astro-cid-vjdtlpkh>
+URL de votre webhook
+<input type="url" id="wh-url" placeholder="https://webhooky.builders/webhook/ingress/VOTRE_JETON" data-astro-cid-vjdtlpkh> </label> <label data-astro-cid-vjdtlpkh>
+Payload JSON
+<textarea id="wh-json" rows="16" spellcheck="false" readonly data-astro-cid-vjdtlpkh></textarea> </label> <button type="button" class="btn btn--secondary" id="wh-copy-json" data-astro-cid-vjdtlpkh>Copier le JSON</button> <label data-astro-cid-vjdtlpkh>
+Commande curl
+<textarea id="wh-curl" rows="7" readonly data-astro-cid-vjdtlpkh></textarea> </label> <button type="button" class="btn btn--primary" id="wh-copy-curl" data-astro-cid-vjdtlpkh>Copier curl</button> <h2 data-astro-cid-vjdtlpkh>Configuration des actions</h2> <div class="wh-gallery__integrations" data-astro-cid-vjdtlpkh> <details open data-astro-cid-vjdtlpkh> <summary data-astro-cid-vjdtlpkh>Mailjet</summary> <pre id="wh-mailjet" class="wh-gallery__config" data-astro-cid-vjdtlpkh></pre> <button type="button" class="btn btn--secondary wh-copy-config" data-target="wh-mailjet" data-astro-cid-vjdtlpkh>Copier</button> </details> <details data-astro-cid-vjdtlpkh> <summary data-astro-cid-vjdtlpkh>Slack</summary> <pre id="wh-slack" class="wh-gallery__config" data-astro-cid-vjdtlpkh></pre> <button type="button" class="btn btn--secondary wh-copy-config" data-target="wh-slack" data-astro-cid-vjdtlpkh>Copier</button> </details> <details data-astro-cid-vjdtlpkh> <summary data-astro-cid-vjdtlpkh>Discord</summary> <pre id="wh-discord" class="wh-gallery__config" data-astro-cid-vjdtlpkh></pre> <button type="button" class="btn btn--secondary wh-copy-config" data-target="wh-discord" data-astro-cid-vjdtlpkh>Copier</button> </details> </div> </div> </div> <h2 data-astro-cid-vjdtlpkh>Aller plus loin</h2> <ul data-astro-cid-vjdtlpkh> <li data-astro-cid-vjdtlpkh> <a href="/guides/securiser-webhook-signature-hmac-sha256-php-nodejs-python/" data-astro-cid-vjdtlpkh>Vérifier une signature HMAC SHA-256</a>
+(Stripe, Shopify, Typeform…)
+</li> <li data-astro-cid-vjdtlpkh> <a href="/outils/generateur-testeur-payload-webhook-json/" data-astro-cid-vjdtlpkh>Générateur et testeur de payload JSON</a> </li> <li data-astro-cid-vjdtlpkh><a href="/documentation/" data-astro-cid-vjdtlpkh>Documentation de démarrage Webhooky</a></li> </ul> <section class="cta-band" aria-labelledby="cta-final-title"> <h2 id="cta-final-title">Passez de l’idée au premier webhook en quelques minutes</h2> <p>Créez un compte gratuit, générez une URL et connectez votre première action.</p> <div class="cta-band__actions"> <a class="btn btn--primary btn--large" href="https://webhooky.builders/inscription?utm_source=webhooky.fr&amp;utm_medium=website&amp;utm_campaign=site_vitrine&amp;utm_content=outil-galerie-templates" data-cta="outil-galerie-templates">Créer mon premier webhook gratuitement</a> <a class="btn btn--secondary btn--large" href="/tarifs/">Voir les tarifs</a> </div> <p class="cta-band__note" style="margin-top: 0.75rem; font-size: var(--text-sm); opacity: 0.85;"> Forfait Free · sans carte bancaire · 100 événements inclus </p> </section> </main>
+<script>(function(){const templatesJson = "[{\"id\":\"contact-form\",\"title\":\"Formulaire de contact\",\"summary\":\"Soumission classique (nom, e-mail, message) depuis un site statique ou une landing.\",\"eventHint\":\"Stripe, Shopify et outils tiers n’envoient pas ce format : adaptez les champs à votre formulaire.\",\"payload\":{\"name\":\"Camille Durand\",\"email\":\"camille@exemple.fr\",\"subject\":\"Demande d’information\",\"message\":\"Bonjour, je souhaite en savoir plus sur vos services.\",\"source\":\"landing-principale\"},\"integrations\":{\"mailjet\":\"Action Mailjet : destinataire = votre boîte support.\\nVariables utiles : {{name}}, {{email}}, {{message}}\\nObjet suggéré : « Contact : {{name}} »\",\"slack\":\"Action Slack (webhook entrant) : message texte\\n« Nouveau contact de {{name}} ({{email}}) : {{message}} »\",\"discord\":\"Action Discord : contenu du message\\n« **Contact** — {{name}} · {{email}}\\n{{message}} »\"}},{\"id\":\"stripe-checkout\",\"title\":\"Paiement Stripe — checkout.session.completed\",\"summary\":\"Événement Stripe lorsqu’une session Checkout est payée avec succès.\",\"eventHint\":\"Stripe signe le corps brut avec HMAC SHA-256 (en-tête Stripe-Signature).\",\"signatureHeader\":\"Stripe-Signature\",\"payload\":{\"id\":\"evt_1Example\",\"object\":\"event\",\"type\":\"checkout.session.completed\",\"data\":{\"object\":{\"id\":\"cs_test_example\",\"mode\":\"payment\",\"payment_status\":\"paid\",\"customer_email\":\"client@exemple.fr\",\"amount_total\":4900,\"currency\":\"eur\",\"metadata\":{\"order_id\":\"CMD-2048\"}}}},\"integrations\":{\"mailjet\":\"E-mail de confirmation au client : {{data.object.customer_email}}\\nCorps : montant {{data.object.amount_total}} centimes, réf. {{data.object.metadata.order_id}}\",\"slack\":\"« Paiement Stripe OK — {{data.object.customer_email}} — {{data.object.amount_total}} {{data.object.currency}} »\",\"discord\":\"Embed titre « Paiement reçu », champs e-mail et montant depuis data.object\"}},{\"id\":\"shopify-order\",\"title\":\"Commande Shopify — orders/create\",\"summary\":\"Nouvelle commande boutique en ligne (webhook Admin API).\",\"eventHint\":\"Shopify envoie X-Shopify-Hmac-SHA256 sur le corps brut.\",\"signatureHeader\":\"X-Shopify-Hmac-SHA256\",\"payload\":{\"id\":5678901234,\"email\":\"acheteur@boutique.fr\",\"total_price\":\"89.90\",\"currency\":\"EUR\",\"financial_status\":\"paid\",\"line_items\":[{\"title\":\"Sac en toile\",\"quantity\":1,\"price\":\"59.90\"},{\"title\":\"Livraison express\",\"quantity\":1,\"price\":\"30.00\"}],\"shipping_address\":{\"city\":\"Lyon\",\"country\":\"France\"}},\"integrations\":{\"mailjet\":\"Notification interne : commande #{{id}} — {{total_price}} {{currency}} — {{email}}\",\"slack\":\"« Nouvelle commande Shopify {{id}} : {{total_price}} € — {{line_items.0.title}}… »\",\"discord\":\"Message avec total, e-mail client et première ligne de commande\"}},{\"id\":\"monitoring-alert\",\"title\":\"Alerte monitoring (uptime / erreur)\",\"summary\":\"Format générique pour Ping, UptimeRobot, Grafana ou sonde HTTP personnalisée.\",\"eventHint\":\"Souvent sans signature : sécurisez l’URL (jeton long, IP allowlist côté émetteur si possible).\",\"payload\":{\"alert\":\"down\",\"service\":\"api-facturation\",\"status\":\"critical\",\"message\":\"HTTP 503 sur /health depuis 3 minutes\",\"checked_at\":\"2026-03-24T14:05:00Z\",\"url\":\"https://api.exemple.fr/health\"},\"integrations\":{\"mailjet\":\"Objet : « [{{status}}] {{service}} » — corps {{message}} + lien {{url}}\",\"slack\":\"« :rotating_light: {{service}} — {{message}} ({{checked_at}}) »\",\"discord\":\"Mention @here optionnelle + statut {{status}} et URL de contrôle\"}},{\"id\":\"typeform-lead\",\"title\":\"Lead Typeform / Tally\",\"summary\":\"Réponse de formulaire no-code (champs en clé/valeur ou tableau answers).\",\"eventHint\":\"Typeform peut signer avec Typeform-Signature ; Tally propose un secret de webhook similaire.\",\"signatureHeader\":\"Typeform-Signature\",\"payload\":{\"event_id\":\"abc123\",\"event_type\":\"form_response\",\"form_response\":{\"form_id\":\"fExemple\",\"submitted_at\":\"2026-03-24T13:00:00Z\",\"answers\":[{\"field\":{\"ref\":\"email\"},\"type\":\"email\",\"email\":\"lead@exemple.fr\"},{\"field\":{\"ref\":\"company\"},\"type\":\"text\",\"text\":\"Startup SAS\"},{\"field\":{\"ref\":\"budget\"},\"type\":\"choice\",\"choice\":{\"label\":\"5 000 – 10 000 €\"}}]}},\"integrations\":{\"mailjet\":\"E-mail commercial : extraire l’e-mail depuis answers (ref email)\",\"slack\":\"« Lead {{form_response.form_id}} — Startup SAS — lead@exemple.fr »\",\"discord\":\"Résumé des réponses budget + société pour l’équipe sales\"}}]";
+
+  const templates = JSON.parse(templatesJson);
+  let activeId = templates[0]?.id ?? '';
+
+  const summaryEl = document.getElementById('wh-summary');
+  const hintEl = document.getElementById('wh-hint');
+  const jsonEl = document.getElementById('wh-json');
+  const curlEl = document.getElementById('wh-curl');
+  const urlEl = document.getElementById('wh-url');
+  const mailjetEl = document.getElementById('wh-mailjet');
+  const slackEl = document.getElementById('wh-slack');
+  const discordEl = document.getElementById('wh-discord');
+
+  function current() {
+    return templates.find((t) => t.id === activeId) ?? templates[0];
+  }
+
+  function buildCurl(url, compact, signatureHeader) {
+    const headers = ["-H 'Content-Type: application/json'", "-H 'Accept: application/json'"];
+    if (signatureHeader) {
+      headers.push(`-H '${signatureHeader}: SIGNATURE_CALCULEE_COTE_EMETTEUR'`);
+    }
+    return `curl -X POST '${url}' \\\n  ${headers.join(' \\\n  ')} \\\n  -d '${compact.replace(/'/g, "'\\''")}'`;
+  }
+
+  function render() {
+    const t = current();
+    if (!t || !summaryEl || !hintEl || !jsonEl || !curlEl) return;
+    summaryEl.textContent = t.summary;
+    hintEl.textContent = t.eventHint + (t.signatureHeader ? ` En-tête typique : ${t.signatureHeader}.` : '');
+    const compact = JSON.stringify(t.payload);
+    jsonEl.value = JSON.stringify(t.payload, null, 2);
+    const url = (urlEl?.value.trim() || 'https://webhooky.builders/webhook/ingress/VOTRE_JETON');
+    curlEl.value = buildCurl(url, compact, t.signatureHeader);
+    if (mailjetEl) mailjetEl.textContent = t.integrations.mailjet ?? '—';
+    if (slackEl) slackEl.textContent = t.integrations.slack ?? '—';
+    if (discordEl) discordEl.textContent = t.integrations.discord ?? '—';
+  }
+
+  document.querySelectorAll('.wh-gallery__tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeId = btn.getAttribute('data-template') ?? activeId;
+      document.querySelectorAll('.wh-gallery__tab').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  urlEl?.addEventListener('input', render);
+
+  document.getElementById('wh-copy-json')?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(jsonEl?.value ?? '');
+  });
+  document.getElementById('wh-copy-curl')?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(curlEl?.value ?? '');
+  });
+
+  document.querySelectorAll('.wh-copy-config').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-target');
+      const el = id ? document.getElementById(id) : null;
+      if (el) await navigator.clipboard.writeText(el.textContent ?? '');
+    });
+  });
+
+  render();
+})();</script>

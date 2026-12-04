@@ -1,0 +1,18 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/outils__galerie-payloads-test-stripe-shopify-webhook.html?raw';
+import '../../../legacy/styles/outils__galerie-payloads-test-stripe-shopify-webhook.css';
+
+const title = "Payloads de test webhook Stripe, Shopify, Mailjet, GitHub | Webhooky";
+const description =
+  "Payloads de test webhook Stripe, Shopify, Mailjet et GitHub : choisissez un fournisseur, copiez le JSON ou la commande curl et testez votre endpoint.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>

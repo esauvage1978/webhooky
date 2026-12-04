@@ -1,0 +1,18 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../legacy/styles/shared.css';
+import mainHtml from '../../legacy/html/outils.html?raw';
+import '../../legacy/styles/outils.css';
+
+const title = "Outils gratuits webhook : HMAC, JSON, cURL, templates | Webhooky";
+const description =
+  "Outils webhook gratuits (HMAC, JSON, cURL, templates) qui s’exécutent dans votre navigateur : aucune donnée sensible n’est envoyée à nos serveurs.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>

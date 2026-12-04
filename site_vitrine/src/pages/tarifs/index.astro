@@ -16,19 +16,26 @@ import {
 import { pricingFaq } from '../../config/faq';
 import { CONTACT_EMAIL } from '../../config/site';
 
-const title = 'Tarifs — Webhooky';
+const title = 'Tarifs Webhooky : webhooks gratuits puis dès 9 € HT/mois';
 const description =
-  'Forfaits Free (0 €), Starter (9 € HT/mois) et Pro (29 € HT/mois). Quotas d’événements, webhooks et packs catalogue.';
+  'Démarrez gratuitement sans carte bancaire (100 événements), puis Starter à 9 € HT/mois ou Pro à 29 € HT/mois. Sans engagement annuel, sans dépassement facturé.';
 ---
 
 <SiteLayout {title} {description}>
   <main id="main-content" class="page-main container">
     <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Tarifs' }]} />
     <div class="page-hero">
-      <h1>Tarifs</h1>
+      <h1>Tarifs Webhooky : commencez gratuitement</h1>
       <p>
-        Grille alignée sur le catalogue applicatif. {PRICING_NOTE_FR}
+        Le forfait Free s’active avec un simple e-mail, sans carte bancaire. Passez à Starter ou Pro quand votre
+        volume le demande : pas d’engagement annuel et aucun dépassement facturé automatiquement. {PRICING_NOTE_FR}
       </p>
+      <ul class="muted" style="font-size: var(--text-sm);">
+        <li>✓ Sans carte bancaire pour le forfait Free</li>
+        <li>✓ Facturation mensuelle, changement de forfait depuis l’application</li>
+        <li>✓ Nouvelles tentatives automatiques et journaux détaillés sur tous les forfaits</li>
+        <li>✓ Service et support en français</li>
+      </ul>
     </div>
 
     <div class="pricing-grid">
@@ -36,8 +43,12 @@ const description =
     </div>
 
     <section class="section">
-      <h2>Comparatif</h2>
+      <h2>Comparatif des forfaits</h2>
       <PricingComparison />
+      <p class="muted" style="font-size: var(--text-sm);">
+        Le rejeu d’événements depuis l’historique et une API publique documentée figurent sur la
+        <a href="/roadmap/">feuille de route</a>.
+      </p>
     </section>
 
     <section class="section section--alt" style="padding-inline: 0;">
@@ -88,7 +99,7 @@ const description =
           <li>Abonnement rattaché à l’organisation, paiement via Stripe lorsque configuré.</li>
           <li>Changement de forfait depuis l’espace facturation de l’application.</li>
           <li>Résiliation et factures : portail Stripe / CGV.</li>
-          <li>Aucune offre annuelle n’est commercialisée actuellement (pas de commutateur mensuel/annuel).</li>
+          <li>Facturation mensuelle uniquement, sans engagement : pas d’offre annuelle ni de période d’essai payante.</li>
         </ul>
       </div>
     </section>
@@ -100,6 +111,6 @@ const description =
       </div>
     </section>
 
-    <CallToAction title="Commencez gratuitement, évoluez quand le volume le demande" />
+    <CallToAction title="Commencez gratuitement, évoluez quand le volume le demande" placement="pricing-bottom" secondaryHref="/contact/" secondaryLabel="Une question ? Contactez-nous" />
   </main>
 </SiteLayout>

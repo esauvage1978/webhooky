@@ -81,7 +81,7 @@ function isProductActive(children?: { href: string }[]): boolean {
 
     <div class="header-actions">
       <a class="btn btn--ghost" href={headerActions.login.href}>{headerActions.login.label}</a>
-      <a class="btn btn--primary" href={headerActions.register.href}>{headerActions.register.label}</a>
+      <a class="btn btn--primary" href={headerActions.register.href} data-cta="header">{headerActions.register.label}</a>
     </div>
 
     <button
@@ -109,7 +109,7 @@ function isProductActive(children?: { href: string }[]): boolean {
       </nav>
       <div class="mobile-nav-actions">
         <a class="btn btn--ghost" href={headerActions.login.href}>{headerActions.login.label}</a>
-        <a class="btn btn--primary" href={headerActions.register.href}>{headerActions.register.label}</a>
+        <a class="btn btn--primary" href={headerActions.register.href} data-cta="header">{headerActions.register.label}</a>
       </div>
     </div>
   </div>

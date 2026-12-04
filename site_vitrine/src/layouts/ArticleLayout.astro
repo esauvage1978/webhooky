@@ -1,0 +1,66 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { blogPosts, BLOG_AUTHOR } from '../config/blog';
+import { PRIMARY_CTA_LABEL, SITE_NAME, SITE_URL, SOCIAL_OG_IMAGE, signupUrl } from '../config/site';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const post = blogPosts.find((p) => p.slug === slug);
+if (!post) throw new Error(`Article inconnu : ${slug}`);
+const url = `${SITE_URL}/blog/${post.slug}/`;
+const others = blogPosts.filter((p) => p.slug !== slug).slice(0, 4);
+const dateFr = new Date(post.datePublished).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  description: post.description,
+  inLanguage: 'fr-FR',
+  datePublished: post.datePublished,
+  dateModified: post.dateModified ?? post.datePublished,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  image: new URL(SOCIAL_OG_IMAGE, SITE_URL).href,
+  author: { '@type': 'Person', name: BLOG_AUTHOR },
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+};
+---
+
+<SiteLayout title={post.seoTitle} description={post.description} jsonLd={articleJsonLd}>
+  <main id="main-content" class="page-main container container--narrow legal-prose">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: post.title }]} />
+    <article>
+      <header class="page-hero">
+        <p class="muted" style="font-size: var(--text-sm);">{post.pillar} · Publié le <time datetime={post.datePublished}>{dateFr}</time> · {BLOG_AUTHOR}</p>
+        <h1>{post.title}</h1>
+      </header>
+      <slot />
+    </article>
+
+    <aside class="section" aria-label="Essayer Webhooky">
+      <p>
+        <strong>Webhooky</strong> vous donne une URL de webhook prête à l’emploi et déclenche e-mail Mailjet, SMS, Slack,
+        Teams ou appels HTTP, avec journaux d’exécution. Gratuit jusqu’à 100 événements, sans carte bancaire.
+      </p>
+      <p>
+        <a class="btn btn--primary" href={signupUrl(`blog-${post.slug}`)} data-cta={`blog-${post.slug}`}>{PRIMARY_CTA_LABEL}</a>
+        <a class="btn btn--secondary" href="/tarifs/">Voir les tarifs</a>
+      </p>
+    </aside>
+
+    <nav class="section" aria-label="Articles liés">
+      <h2>À lire aussi</h2>
+      <ul>
+        {others.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.title}</a></li>)}
+        <li><a href="/integrations/">Toutes les intégrations Webhooky</a></li>
+      </ul>
+    </nav>
+
+    <CallToAction placement={`blog-${post.slug}-bottom`} />
+  </main>
+</SiteLayout>

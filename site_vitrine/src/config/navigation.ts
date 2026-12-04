@@ -1,7 +1,7 @@
 import type { NavItem } from './types';
 import {
   BUILDER_LOGIN_URL,
-  BUILDER_REGISTER_URL,
+  signupUrl,
   CONTACT_EMAIL,
 } from './site';
 
@@ -39,17 +39,20 @@ export const mobileNav: NavItem[] = [
 
 export const headerActions = {
   login: { href: BUILDER_LOGIN_URL, label: 'Se connecter' },
-  register: { href: BUILDER_REGISTER_URL, label: 'Créer un compte' },
+  register: { href: signupUrl('header'), label: 'Créer mon premier webhook' },
 } as const;
 
 export const footerNav = {
   product: [
+    { href: '/tarifs/', label: 'Tarifs (dès 0 €)' },
     { href: '/fonctionnalites/', label: 'Fonctionnalités' },
     { href: '/cas-usage/', label: 'Cas d’usage' },
     { href: '/integrations/', label: 'Intégrations' },
-    { href: '/tarifs/', label: 'Tarifs' },
     { href: '/securite/', label: 'Sécurité' },
     { href: '/roadmap/', label: 'Feuille de route' },
+    { href: '/integrations/mailjet/', label: 'Webhook Mailjet' },
+    { href: '/integrations/slack/', label: 'Webhook Slack' },
+    { href: '/integrations/wordpress/', label: 'Webhook WordPress' },
   ],
   resources: [
     { href: '/documentation/', label: 'Documentation' },
@@ -57,6 +60,10 @@ export const footerNav = {
     { href: '/solutions/agences/', label: 'Agences' },
     { href: '/solutions/saas/', label: 'SaaS' },
     { href: '/blog/', label: 'Blog' },
+    { href: '/blog/qu-est-ce-qu-un-webhook/', label: 'Qu’est-ce qu’un webhook ?' },
+    { href: '/comparatif/alternative-zapier/', label: 'Alternative à Zapier' },
+    { href: '/comparatif/alternative-make/', label: 'Alternative à Make' },
+    { href: '/comparatif/alternative-n8n/', label: 'Alternative à n8n' },
     { href: '/a-propos/', label: 'À propos' },
     { href: '/contact/', label: 'Contact' },
   ],

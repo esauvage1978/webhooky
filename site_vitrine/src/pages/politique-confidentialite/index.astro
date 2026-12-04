@@ -2,19 +2,54 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Alert from '../../components/Alert.astro';
-import { LEGAL_DISCLAIMER, legalConfig, subprocessors, isLegalIdentityComplete } from '../../config/legal';
+import { LEGAL_DISCLAIMER, legalConfig, isLegalIdentityComplete } from '../../config/legal';
 import { CONTACT_EMAIL } from '../../config/site';
 
-const title = 'Politique de confidentialité — Webhooky';
+const title = 'Politique de confidentialité - Webhooky';
 const description =
-  'Traitement des données personnelles sur webhooky.fr et dans l’application Webhooky : finalités, bases légales, droits et cookies.';
+  'Données collectées sur webhooky.fr et dans l’application, durées de conservation, sous-traitants (Stripe, Mailjet, o2switch), cookies et droits RGPD.';
+
+/** Date propre à cette page (les autres pages légales gardent legalConfig.lastUpdated). */
+const lastUpdated = '19 octobre 2026';
+
+/** Durées appliquées par la purge automatique de l’application (MonitoringRetentionService). */
+const retentionByPlan = [
+  { plan: 'Free', payloadDays: 7, logDays: 30 },
+  { plan: 'Starter', payloadDays: 30, logDays: 90 },
+  { plan: 'Pro', payloadDays: 90, logDays: 365 },
+];
+
+const processors = [
+  {
+    name: 'o2switch',
+    purpose: 'Hébergement du site vitrine, de l’application et de sa base de données',
+    location: 'France (UE)',
+  },
+  {
+    name: 'Stripe',
+    purpose:
+      'Paiement des abonnements Starter et Pro, factures et portail client (moyen de paiement, résiliation, changement d’offre)',
+    location: 'UE, avec transferts possibles vers les États-Unis (voir « Transferts hors UE »)',
+  },
+  {
+    name: 'Mailjet',
+    purpose:
+      'Envoi des e-mails transactionnels de la plateforme (vérification d’adresse, invitations, notifications)',
+    location: 'Union européenne',
+  },
+  {
+    name: 'Google Analytics 4',
+    purpose: 'Mesure d’audience du site vitrine webhooky.fr, uniquement après votre consentement',
+    location: 'Transferts possibles vers les États-Unis (voir « Transferts hors UE »)',
+  },
+];
 ---
 
 <SiteLayout {title} {description}>
   <main id="main-content" class="page-main container legal-prose">
     <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Politique de confidentialité' }]} />
     <h1>Politique de confidentialité</h1>
-    <p class="legal-meta">Dernière mise à jour : {legalConfig.lastUpdated}</p>
+    <p class="legal-meta">Dernière mise à jour : {lastUpdated}</p>
     <p class="legal-meta">{LEGAL_DISCLAIMER}</p>
 
     {
@@ -25,35 +60,77 @@ const description =
         </Alert>
       ) : (
         <p>
-          <strong>Responsable de traitement :</strong> {legalConfig.publisherName} — {legalConfig.address} —{' '}
+          <strong>Responsable de traitement :</strong> {legalConfig.publisherName} - {legalConfig.address} -{' '}
           <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>
         </p>
       )
     }
 
+    <p>
+      Cette politique couvre le site vitrine <strong>webhooky.fr</strong> et l’application
+      <strong>webhooky.builders</strong>. Pour les données que vos webhooks font transiter (contenu de formulaires,
+      événements de vos outils), vous agissez en tant que responsable de traitement et Webhooky en tant que
+      sous-traitant au sens de l’article 28 du RGPD (voir « Données traitées pour votre compte »).
+    </p>
+
     <h2>Données collectées</h2>
-    <h3>Site vitrine</h3>
+    <h3>Site vitrine (webhooky.fr)</h3>
     <ul>
-      <li>Données du formulaire de contact (nom, e-mail, société, type de demande, objet, message, preuve d’acceptation)</li>
-      <li>Données techniques de journalisation serveur (adresse IP, horodatage, user-agent) selon l’hébergement</li>
-      <li>Mesure d’audience via Google Analytics uniquement après consentement</li>
+      <li>
+        Données du formulaire de contact : nom, e-mail, société, type de demande, objet, message et preuve
+        d’acceptation
+      </li>
+      <li>Données techniques de journalisation du serveur (adresse IP, horodatage, user-agent), selon l’hébergeur</li>
+      <li>Mesure d’audience via Google Analytics 4, uniquement après consentement</li>
     </ul>
     <h3>Application (webhooky.builders)</h3>
     <ul>
-      <li>Compte utilisateur (identité, e-mail, authentification)</li>
-      <li>Données d’organisation, facturation et abonnement</li>
-      <li>Payloads et métadonnées des webhooks que vous configurez</li>
-      <li>Identifiants de connecteurs nécessaires à l’exécution des actions</li>
-      <li>Journaux d’exécution et audits de sécurité / administration</li>
+      <li>
+        Compte utilisateur : adresse e-mail, nom affiché, mot de passe (stocké uniquement sous forme hachée), rôles,
+        date de création, date de dernière connexion, statut de vérification de l’adresse e-mail
+      </li>
+      <li>
+        Jetons temporaires de vérification d’e-mail, de réinitialisation de mot de passe et d’invitation, qui expirent
+        automatiquement
+      </li>
+      <li>
+        Organisation : nom, membres et rôles, adresse de facturation (adresse, code postal, ville, pays), offre
+        souscrite, statut de facturation, consommation d’événements
+      </li>
+      <li>
+        Abonnement : identifiants client et abonnement Stripe, références et montants des factures. Les données de
+        carte bancaire sont saisies et conservées par Stripe uniquement. Webhooky n’y a jamais accès.
+      </li>
+      <li>
+        Webhooks reçus : contenu brut et données analysées (payloads), adresse IP et user-agent de l’émetteur, type de
+        contenu, horodatage, statut et durée de traitement
+      </li>
+      <li>
+        Journaux d’exécution des actions : variables envoyées, destinataire (par exemple l’adresse e-mail visée),
+        statut et réponse du service tiers, nombre de tentatives
+      </li>
+      <li>
+        Paramètres des connecteurs que vous configurez (clés d’API, URL de webhooks Slack, Discord, Teams, etc.). Les
+        jetons d’accès OAuth (par exemple Google Search Console) sont stockés chiffrés.
+      </li>
+      <li>
+        Journaux de sécurité et d’administration : actions sur les comptes et les ressources (auteur, date, adresse
+        IP) et journaux d’erreurs techniques (adresse appelée, user-agent, adresse IP, utilisateur concerné)
+      </li>
     </ul>
 
     <h2>Finalités et bases légales</h2>
     <ul>
-      <li>Répondre aux demandes de contact — intérêt légitime / mesures précontractuelles</li>
-      <li>Fournir le service SaaS — exécution du contrat</li>
-      <li>Facturation et obligations comptables — obligation légale</li>
-      <li>Sécurité, prévention des abus — intérêt légitime</li>
-      <li>Mesure d’audience du site — consentement</li>
+      <li>Répondre aux demandes de contact : intérêt légitime / mesures précontractuelles</li>
+      <li>
+        Créer et gérer votre compte, exécuter vos scénarios et afficher l’historique d’exécution : exécution du contrat
+      </li>
+      <li>Gérer l’abonnement, la facturation et les obligations comptables : exécution du contrat / obligation légale</li>
+      <li>
+        Sécurité, prévention des abus (limitation des tentatives de connexion, quotas, journaux d’audit) et
+        supervision technique du service : intérêt légitime
+      </li>
+      <li>Mesure d’audience du site vitrine : consentement</li>
     </ul>
 
     <h2>Durées de conservation</h2>
@@ -62,52 +139,144 @@ const description =
       (protection contre les pannes de transmission, fichier non accessible au public) pendant 3 mois, puis supprimée
       automatiquement.
     </p>
+    <p>
+      Les données des webhooks sont purgées automatiquement selon l’offre de l’organisation. Le contenu des requêtes
+      (payload brut et données analysées) est effacé en premier. Le journal d’exécution (statut, horodatage, détail des
+      actions) est supprimé ensuite.
+    </p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Durées de conservation par offre">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Offre</th>
+            <th scope="col">Contenu des webhooks (payloads)</th>
+            <th scope="col">Journaux d’exécution</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            retentionByPlan.map((r) => (
+              <tr>
+                <th scope="row">{r.plan}</th>
+                <td>{r.payloadDays} jours</td>
+                <td>{r.logDays} jours</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
     <ul>
-      <li>Messages de contact : durée nécessaire au traitement de la demande, puis archivage limité si obligation légale</li>
-      <li>Comptes et données d’organisation : durée de la relation contractuelle, puis suppression ou anonymisation selon demandes et obligations</li>
-      <li>Journaux d’exécution : durée liée aux besoins de supervision et de diagnostic (politique produit)</li>
-      <li>Consentement cookies : jusqu’au retrait ou expiration de la version de consentement</li>
+      <li>
+        Métriques techniques agrégées de supervision : 40 jours pour le détail par minute et par heure, 400 jours pour
+        les agrégats journaliers. Alertes de supervision résolues : 90 jours.
+      </li>
+      <li>Messages de contact : durée nécessaire au traitement de la demande, puis archivage limité si une obligation légale l’impose</li>
+      <li>
+        Compte et données d’organisation : pendant toute la relation contractuelle, puis suppression ou anonymisation,
+        sous réserve des obligations légales
+      </li>
+      <li>Factures et pièces comptables : durée imposée par la réglementation comptable et fiscale</li>
+      <li>Jetons de vérification, de réinitialisation et d’invitation : jusqu’à leur utilisation ou leur expiration</li>
+      <li>Consentement cookies : jusqu’à son retrait ou au changement de version du bandeau de consentement</li>
     </ul>
 
     <h2>Destinataires et sous-traitants</h2>
+    <p>
+      Les données sont accessibles à l’éditeur de Webhooky et, pour leur mission uniquement, aux sous-traitants
+      suivants :
+    </p>
     <ul>
-      {subprocessors.map((s) => (
-        <li>
-          <strong>{s.name}</strong> — {s.purpose}
-        </li>
-      ))}
+      {
+        processors.map((s) => (
+          <li>
+            <strong>{s.name}</strong> : {s.purpose}. Localisation : {s.location}.
+          </li>
+        ))
+      }
     </ul>
     <p>
-      Les prestataires que vous connectez (Mailjet, Slack, SMS, etc.) reçoivent les données que vos scénarios leur
-      transmettent. Vous en êtes responsables.
+      Une supervision technique (disponibilité, erreurs et métriques de fonctionnement) est également en place pour
+      détecter les incidents. Elle reçoit des informations techniques et non le contenu de vos webhooks.
     </p>
+    <p>Webhooky ne vend pas vos données et ne les utilise pas à des fins publicitaires.</p>
+
+    <h2>Données traitées pour votre compte</h2>
+    <p>
+      Quand vous configurez un scénario, Webhooky reçoit les données que vos formulaires ou vos outils envoient, puis
+      les transmet aux destinations que vous avez choisies : Mailjet (e-mail), Slack, Microsoft Teams, Discord, Google
+      Chat, Mattermost, Telegram, Pushover, SMS (Twilio, Vonage, MessageBird, SMSFactor), appels HTTP vers vos propres
+      URL, Google Search Console ou un modèle d’IA dont vous indiquez l’adresse.
+    </p>
+    <ul>
+      <li>
+        Vous êtes responsable de traitement pour ces données (base légale, information des personnes concernées,
+        choix des destinations). Webhooky agit comme sous-traitant et ne les traite que pour exécuter vos scénarios.
+      </li>
+      <li>
+        Les services de destination appliquent leurs propres conditions et politiques de confidentialité. Leur
+        utilisation relève de votre relation avec eux.
+      </li>
+      <li>
+        Évitez d’envoyer des données sensibles (santé, données bancaires, etc.) dans vos webhooks si ce n’est pas
+        nécessaire.
+      </li>
+    </ul>
 
     <h2>Cookies</h2>
+    <h3>Site vitrine</h3>
     <p>
-      Les cookies nécessaires mémorisent vos préférences. La mesure d’audience (Google Analytics) n’est chargée qu’après
-      acceptation. Vous pouvez refuser aussi simplement qu’accepter, et rouvrir les préférences depuis le pied de page.
-      Google Analytics n’est pas présenté comme une anonymisation complète.
+      Les éléments nécessaires mémorisent vos préférences, dont votre choix sur le bandeau. La mesure d’audience
+      (Google Analytics 4) n’est chargée qu’après acceptation. Vous pouvez refuser aussi simplement qu’accepter, et
+      rouvrir les préférences depuis le pied de page. Retirer votre consentement arrête la mesure d’audience. Google
+      Analytics n’est pas présenté comme une anonymisation complète : des identifiants peuvent être utilisés.
+    </p>
+    <h3>Application</h3>
+    <p>
+      L’application utilise un cookie de session strictement nécessaire à l’authentification. Elle n’intègre aucun
+      outil de mesure d’audience ni de publicité.
+    </p>
+
+    <h2>Sécurité</h2>
+    <p>
+      Les échanges sont chiffrés (HTTPS), les mots de passe hachés, les jetons OAuth chiffrés, les tentatives de
+      connexion limitées et les données isolées par organisation. Voir la page <a href="/securite/">Sécurité</a>.
     </p>
 
     <h2>Vos droits</h2>
     <p>
       Conformément au RGPD, vous disposez de droits d’accès, de rectification, d’effacement, de limitation,
-      d’opposition et de portabilité lorsque applicables. Exercice :
-      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vous pouvez également saisir la CNIL.
+      d’opposition et de portabilité lorsque applicables, ainsi que du droit de retirer votre consentement à tout
+      moment. Exercice : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vous pouvez également introduire une
+      réclamation auprès de la <a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.
     </p>
 
     <h2>Suppression des données</h2>
     <p>
       Pour demander la suppression de votre compte ou de données associées, contactez-nous en précisant l’adresse
-      e-mail du compte et l’organisation concernée. Certaines données peuvent être conservées si une obligation légale
-      l’exige (facturation notamment).
+      e-mail du compte et l’organisation concernée. Pour un abonnement payant, résiliez-le d’abord depuis le portail de
+      facturation. Certaines données peuvent être conservées si une obligation légale l’exige (facturation
+      notamment).
     </p>
 
     <h2>Transferts hors UE</h2>
     <p>
-      Selon les outils activés (ex. Google Analytics, certains prestataires), des transferts hors UE peuvent intervenir
-      avec les garanties prévues par ces prestataires. Désactivez la mesure d’audience si vous ne souhaitez pas ce
-      traitement sur le site vitrine.
+      Les données de l’application sont hébergées en France. Deux prestataires peuvent transférer des données vers
+      les États-Unis :
+    </p>
+    <ul>
+      <li>
+        <strong>Stripe</strong>, pour les paiements : transferts encadrés par le Data Privacy Framework UE-États-Unis
+        et les clauses contractuelles types de la Commission européenne
+      </li>
+      <li>
+        <strong>Google Analytics</strong>, pour la mesure d’audience du site vitrine, uniquement si vous l’acceptez :
+        transferts encadrés par le Data Privacy Framework UE-États-Unis et les clauses contractuelles types
+      </li>
+    </ul>
+    <p>
+      Les destinations que vous choisissez dans vos scénarios (Slack, Discord, Twilio, etc.) peuvent elles aussi être
+      situées hors UE. Ces transferts relèvent de votre choix en tant que responsable de traitement.
     </p>
   </main>
 </SiteLayout>

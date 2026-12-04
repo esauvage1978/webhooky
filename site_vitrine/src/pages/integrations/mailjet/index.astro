@@ -3,12 +3,70 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
 import Alert from '../../../components/Alert.astro';
+import Faq from '../../../components/Faq.astro';
+import CodeExample from '../../../components/CodeExample.astro';
 import CallToAction from '../../../components/CallToAction.astro';
-import { BUILDER_REGISTER_URL } from '../../../config/site';
+import { PRIMARY_CTA_LABEL, signupUrl } from '../../../config/site';
+import type { FaqItem } from '../../../config/types';
+import DirectAnswer from '../../../components/DirectAnswer.astro';
+import { INTEGRATION_FREE_PLAN_ANSWER, CONTENT_UPDATED_AT } from '../../../config/integrationGuides';
 
-const title = 'Intégration Mailjet — Webhooky';
+const directAnswer = `Oui, Webhooky envoie des e-mails transactionnels via vos modèles Mailjet (Send API v3.1) à chaque formulaire ou événement reçu, avec vos propres clés API et sans coder l’appel. ${INTEGRATION_FREE_PLAN_ANSWER}`;
+
+const title = 'Intégration Mailjet par webhook, sans coder l’API | Webhooky';
 const description =
-  'Connectez Mailjet à Webhooky : clés API, modèles, variables, destinataires, tests et journaux d’erreurs.';
+  'Un webhook reçoit vos formulaires et envoie des e-mails transactionnels via vos modèles Mailjet (Send API v3.1), avec variables et journaux, sans développement.';
+
+const payload = `{
+  "name": "Jean Dupont",
+  "email": "jean.dupont@example.com",
+  "subject": "Demande de démonstration",
+  "message": "Je souhaite découvrir Webhooky."
+}`;
+
+const mailjetTemplate = `Bonjour {{var:name}},
+
+Nous avons bien reçu votre demande « {{var:subject}} ».
+Nous revenons vers vous rapidement.`;
+
+const faq: FaqItem[] = [
+  {
+    id: 'mj-what',
+    question: 'Que fait exactement l’intégration Mailjet de Webhooky ?',
+    answer:
+      'Webhooky reçoit un webhook (formulaire, application), associe les champs reçus aux variables de votre modèle Mailjet puis appelle l’API d’envoi Mailjet (Send API v3.1) avec vos propres clés. Le résultat et l’identifiant du message renvoyé par Mailjet sont journalisés.',
+  },
+  {
+    id: 'mj-custom',
+    question: 'Est-ce une alternative à une intégration API Mailjet développée sur mesure ?',
+    answer:
+      'Oui pour les e-mails transactionnels déclenchés par un événement : au lieu de coder l’appel API, la gestion des clés et des erreurs dans chaque site, vous configurez une action. Pour des besoins très spécifiques, l’action HTTP permet aussi d’appeler d’autres API.',
+  },
+  {
+    id: 'mj-event-webhooks',
+    question: 'Webhooky gère-t-il les webhooks d’événements Mailjet (ouvertures, clics, rebonds) ?',
+    answer:
+      'L’intégration est conçue pour l’envoi d’e-mails à partir de webhooks entrants. Le suivi des événements Mailjet (event API) n’est pas une fonctionnalité dédiée de Webhooky aujourd’hui.',
+  },
+  {
+    id: 'mj-account',
+    question: 'Faut-il un compte Mailjet payant ?',
+    answer:
+      'Non, un compte Mailjet avec des clés API et un modèle suffit. Les limites d’envoi dépendent de votre offre Mailjet ; Webhooky compte chaque envoi comme un événement de votre forfait.',
+  },
+  {
+    id: 'mj-replyto',
+    question: 'Puis-je répondre directement au visiteur ?',
+    answer:
+      'Oui. L’adresse de réponse (Reply-To) peut être prise dans un champ du formulaire, par exemple « email », ou définie par défaut.',
+  },
+  {
+    id: 'mj-keys',
+    question: 'Mes clés API Mailjet sont-elles en sécurité ?',
+    answer:
+      'Elles sont enregistrées côté serveur, au niveau de votre organisation, et masquées dans l’interface. Elles ne doivent jamais apparaître dans le code de vos sites.',
+  },
+];
 ---
 
 <SiteLayout {title} {description}>
@@ -22,12 +80,35 @@ const description =
     />
     <div class="page-hero">
       <p><StatusBadge status="available" /></p>
-      <h1>Intégration Mailjet</h1>
+      <h1>Intégration Mailjet par webhook : envoyez vos e-mails sans coder l’API</h1>
+      <DirectAnswer answer={directAnswer} updatedIso={CONTENT_UPDATED_AT.iso} updatedLabel={CONTENT_UPDATED_AT.label} />
       <p>
-        Utilisez Mailjet pour envoyer des e-mails transactionnels à partir d’un webhook Webhooky. Mailjet est un
-        connecteur parmi d’autres : il n’est pas obligatoire.
+        Connectez n’importe quel formulaire ou application à Mailjet via un webhook. Webhooky reçoit les données,
+        remplit les variables de votre modèle Mailjet et envoie l’e-mail transactionnel avec vos propres clés API. Vous
+        obtenez une intégration API Mailjet sur mesure, sans développement ni maintenance.
       </p>
+      <div class="inline-actions">
+        <a class="btn btn--primary" href={signupUrl('integration-mailjet')} data-cta="integration-mailjet">{PRIMARY_CTA_LABEL}</a>
+        <a class="btn btn--secondary" href="/tarifs/">Voir les tarifs (Free sans carte bancaire)</a>
+      </div>
     </div>
+
+    <h2>Pourquoi passer par Webhooky plutôt que coder l’intégration Mailjet ?</h2>
+    <ul>
+      <li><strong>Pas de clé API dans vos sites</strong> : les identifiants Mailjet restent côté serveur.</li>
+      <li><strong>Une URL pour plusieurs actions</strong> : e-mail Mailjet + notification Slack ou SMS sur le même webhook.</li>
+      <li><strong>Journaux d’exécution</strong> : statut, réponse Mailjet et MessageUUID / MessageID pour chaque envoi.</li>
+      <li><strong>Fournisseur remplaçable</strong> : changez la configuration sans toucher au formulaire.</li>
+      <li><strong>Multi-sites</strong> : idéal pour les agences qui gèrent plusieurs clients.</li>
+    </ul>
+
+    <h2>Comment fonctionne le webhook Mailjet</h2>
+    <ol>
+      <li>Votre formulaire envoie un POST vers l’URL de votre webhook Webhooky.</li>
+      <li>Webhooky associe les champs reçus aux variables de votre modèle.</li>
+      <li>L’e-mail part via l’API Mailjet (Send API v3.1, modèle + variables).</li>
+      <li>Le résultat est visible dans le journal d’exécution.</li>
+    </ol>
 
     <Alert variant="warning" title="Responsabilités :">
       Vous êtes responsable des destinataires contactés, des consentements, du contenu des messages et du respect du
@@ -35,36 +116,30 @@ const description =
       ou dans des exemples publics.
     </Alert>
 
-    <h2>1. Connecter les clés Mailjet</h2>
+    <h2>1. Connecter les clés API Mailjet</h2>
     <ol>
-      <li>Connectez-vous à <a href={BUILDER_REGISTER_URL}>webhooky.builders</a> et ouvrez votre organisation.</li>
+      <li>Connectez-vous à <a href={signupUrl('integration-mailjet-step')}>webhooky.builders</a> et ouvrez votre organisation.</li>
       <li>Ajoutez une connexion de type Mailjet.</li>
-      <li>Renseignez la clé API publique et la clé API privée fournies par Mailjet.</li>
+      <li>Renseignez la clé API publique et la clé API privée fournies par Mailjet (compte Mailjet → Paramètres → Clés API REST).</li>
       <li>Enregistrez : les identifiants restent côté serveur et sont masqués dans l’interface.</li>
     </ol>
 
-    <h2>2. Sélectionner un modèle</h2>
+    <h2>2. Sélectionner un modèle Mailjet</h2>
     <p>
-      Dans l’action du webhook, indiquez l’identifiant du modèle Mailjet (<code>TemplateID</code>) que vous souhaitez
-      utiliser. Le modèle doit exister dans votre compte Mailjet.
+      Dans l’action du webhook, indiquez l’identifiant du modèle Mailjet (<code>TemplateID</code>). Le modèle doit
+      exister dans votre compte Mailjet et utiliser le langage de modèle Mailjet pour les variables.
     </p>
+    <CodeExample label="Extrait de modèle Mailjet (exemple)" language="text" code={mailjetTemplate} />
 
     <h2>3. Mapper les variables</h2>
-    <p>
-      Associez les champs du payload reçu (nom, e-mail, message…) aux variables attendues par le modèle. Exemple de
-      payload fictif :
-    </p>
-    <pre><code>{`{
-  "name": "Jean Dupont",
-  "email": "jean.dupont@example.com",
-  "subject": "Demande de démonstration",
-  "message": "Je souhaite découvrir Webhooky."
-}`}</code></pre>
+    <p>Associez les champs du payload reçu aux variables attendues par le modèle. Exemple de payload fictif :</p>
+    <CodeExample label="JSON reçu" language="json" code={payload} />
 
-    <h2>4. Définir les destinataires</h2>
+    <h2>4. Définir les destinataires et la réponse</h2>
     <p>
-      Configurez destinataire, expéditeur et éventuellement copie selon les capacités du modèle / de l’action. Vérifiez
-      toujours que l’adresse destinataire provient d’une source légitime (soumission utilisateur, compte authentifié…).
+      Configurez le destinataire et, si besoin, l’adresse de réponse (Reply-To) à partir d’un champ du formulaire :
+      vous pourrez répondre directement au visiteur depuis votre messagerie. Vérifiez toujours que l’adresse provient
+      d’une source légitime.
     </p>
 
     <h2>5. Tester</h2>
@@ -76,9 +151,18 @@ const description =
 
     <h2>6. Consulter les erreurs</h2>
     <p>
-      En cas d’échec (identifiants invalides, modèle introuvable, rejet Mailjet…), consultez le journal d’exécution.
-      Les identifiants MessageUUID / MessageID peuvent être journalisés lorsqu’ils sont renvoyés par Mailjet.
+      En cas d’échec (identifiants invalides, modèle introuvable, rejet Mailjet…), consultez le journal d’exécution :
+      le code HTTP et le message d’erreur renvoyés par Mailjet y figurent. Les identifiants MessageUUID / MessageID
+      sont journalisés lorsqu’ils sont renvoyés.
     </p>
+
+    <h2>Cas d’usage Mailjet + webhook</h2>
+    <ul>
+      <li>Accusé de réception d’un formulaire de contact ou de devis</li>
+      <li>Notification interne d’un nouveau lead (avec copie Slack ou Teams)</li>
+      <li>E-mail transactionnel déclenché par une application <a href="/integrations/symfony/">Symfony</a> ou un site <a href="/integrations/wordpress/">WordPress</a></li>
+      <li>Remplacement d’un ancien script PHP mail() ou d’un SMTP fragile</li>
+    </ul>
 
     <h2>Bonnes pratiques</h2>
     <ul>
@@ -88,13 +172,19 @@ const description =
       <li>Surveillez les quotas Webhooky et les limites Mailjet.</li>
     </ul>
 
-    <div class="inline-actions">
-      <a class="btn btn--primary" href={BUILDER_REGISTER_URL}>Configurer Mailjet</a>
-      <a class="btn btn--secondary" href="/documentation/">Documentation de démarrage</a>
-    </div>
+    <h2>Questions fréquentes sur l’intégration Mailjet</h2>
+    <Faq items={faq} />
+
+    <h2>À lire aussi</h2>
+    <ul>
+      <li><a href="/blog/webhook-formulaire-html/">Envoyer un formulaire HTML vers un webhook</a></li>
+      <li><a href="/integrations/slack/">Ajouter une notification Slack</a></li>
+      <li><a href="/documentation/">Documentation de démarrage</a></li>
+      <li><a href="/tarifs/">Tarifs : dès 0 €, sans carte bancaire</a></li>
+    </ul>
 
     <div class="section">
-      <CallToAction />
+      <CallToAction title="Branchez Mailjet sur votre premier webhook" placement="integration-mailjet-bottom" />
     </div>
   </main>
 </SiteLayout>

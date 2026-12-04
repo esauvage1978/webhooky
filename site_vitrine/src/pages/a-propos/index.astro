@@ -4,9 +4,9 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CallToAction from '../../components/CallToAction.astro';
 import { BUILDER_URL, SITE_TAGLINE } from '../../config/site';
 
-const title = 'À propos — Webhooky';
+const title = 'À propos de Webhooky, plateforme française de webhooks';
 const description =
-  'Webhooky est une plateforme française de webhooks et d’automatisations : recevoir, orchestrer, connecter et superviser.';
+  'Webhooky est une plateforme française de webhooks et d’automatisations conçue par un développeur Symfony : recevoir, orchestrer, connecter et superviser.';
 ---
 
 <SiteLayout {title} {description}>
@@ -44,6 +44,6 @@ const description =
       <a href="/roadmap/">feuille de route</a> et les <a href="/fonctionnalites/">fonctionnalités</a>.
     </p>
 
-    <CallToAction />
+    <CallToAction placement="a-propos" />
   </main>
 </SiteLayout>

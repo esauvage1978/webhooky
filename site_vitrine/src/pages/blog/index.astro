@@ -1,66 +1,70 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Alert from '../../components/Alert.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import { blogPosts } from '../../config/blog';
 
-const title = 'Blog — Webhooky';
+const title = 'Blog webhooks : guides, tutoriels et comparatifs | Webhooky';
 const description =
-  'Architecture éditoriale du blog Webhooky : contenus piliers sur les webhooks, automatisations et intégrations.';
+  'Guides pratiques sur les webhooks : définition, formulaire HTML, WordPress, Symfony, comparatif avec Zapier. Exemples de code et bonnes pratiques.';
 
-/** Piliers prévus — pas d’articles faibles générés automatiquement. */
-const pillars = [
-  {
-    title: 'Comprendre les webhooks',
-    topics: ['Qu’est-ce qu’un webhook', 'Webhook vs API', 'Sécuriser un endpoint webhook', 'Signatures de webhook'],
-  },
-  {
-    title: 'Brancher des formulaires',
-    topics: ['Webhook formulaire HTML', 'Webhook WordPress', 'Webhook Symfony', 'Webhook React'],
-  },
-  {
-    title: 'Orchestrer les actions',
-    topics: [
-      'Envoyer un e-mail Mailjet après un formulaire',
-      'Centraliser les webhooks',
-      'Rejouer un webhook échoué',
-      'Bonnes pratiques de journalisation',
-    ],
-  },
-  {
-    title: 'Comparer et décider',
-    topics: ['Webhook vs Zapier', 'Construire un routeur de webhooks', 'Automatisation de formulaires'],
-  },
-];
+const pillars = [...new Set(blogPosts.map((p) => p.pillar))];
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog Webhooky',
+  url: 'https://webhooky.fr/blog/',
+  inLanguage: 'fr-FR',
+  blogPost: blogPosts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.title,
+    url: `https://webhooky.fr/blog/${p.slug}/`,
+    datePublished: p.datePublished,
+  })),
+};
 ---
 
-<SiteLayout {title} {description}>
+<SiteLayout {title} {description} jsonLd={blogJsonLd}>
   <main id="main-content" class="page-main container">
     <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Blog' }]} />
     <div class="page-hero">
-      <h1>Blog</h1>
+      <h1>Blog : guides pratiques sur les webhooks</h1>
       <p>
-        Espace éditorial dédié aux webhooks et automatisations. Nous publierons des guides utiles plutôt qu’une série
-        d’articles minces.
+        Comprendre les webhooks, brancher vos formulaires et choisir les bons outils. Des guides concrets, avec exemples
+        de code, plutôt qu’une avalanche d’articles creux.
       </p>
-      <Alert>
-        Aucun article n’est publié pour le moment. Ci-dessous : architecture de contenus piliers et sujets associés.
-        En attendant, consultez la <a href="/documentation/">documentation de démarrage</a>.
-      </Alert>
     </div>
 
-    <div class="card-grid card-grid--2">
-      {
-        pillars.map((pillar) => (
-          <article class="feature-card">
-            <h2 style="font-size: 1.15rem;">{pillar.title}</h2>
-            <ul>
-              {pillar.topics.map((topic) => (
-                <li>{topic}</li>
+    {
+      pillars.map((pillar) => (
+        <section class="section" aria-label={pillar}>
+          <h2>{pillar}</h2>
+          <div class="card-grid card-grid--2">
+            {blogPosts
+              .filter((p) => p.pillar === pillar)
+              .map((p) => (
+                <article class="feature-card">
+                  <h3 style="font-size: 1.15rem;">
+                    <a href={`/blog/${p.slug}/`}>{p.title}</a>
+                  </h3>
+                  <p>{p.description}</p>
+                  <a href={`/blog/${p.slug}/`}>Lire le guide →</a>
+                </article>
               ))}
-            </ul>
-          </article>
-        ))
-      }
-    </div>
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="section">
+      <h2>Comparatifs</h2>
+      <ul>
+        <li><a href="/comparatif/alternative-zapier/">Alternative à Zapier pour les webhooks</a></li>
+        <li><a href="/comparatif/alternative-make/">Alternative à Make pour les webhooks</a></li>
+        <li><a href="/comparatif/alternative-n8n/">Alternative à n8n pour les webhooks</a></li>
+      </ul>
+    </section>
+
+    <CallToAction placement="blog-index" />
   </main>
 </SiteLayout>

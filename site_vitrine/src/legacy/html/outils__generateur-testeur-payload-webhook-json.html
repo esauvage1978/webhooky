@@ -1,0 +1,24 @@
+<main id="main-content" class="page-main container container--narrow legal-prose" data-astro-cid-hagcspl3> <nav class="breadcrumbs" aria-label="Fil d’Ariane"> <ol> <li> <a href="/">Accueil</a> </li><li> <a href="/outils/">Outils</a> </li><li> <span aria-current="page">Outil webhook JSON</span> </li> </ol> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://webhooky.fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://webhooky.fr/outils/"},{"@type":"ListItem","position":3,"name":"Outil webhook JSON"}]}</script> <div class="page-hero" data-astro-cid-hagcspl3> <h1 data-astro-cid-hagcspl3>Générateur & testeur de payload webhook JSON</h1> <p data-astro-cid-hagcspl3>
+Outil <strong data-astro-cid-hagcspl3>100 % côté client</strong> : éditez un JSON, vérifiez la syntaxe, calculez une signature
+<strong data-astro-cid-hagcspl3>HMAC SHA-256</strong> (comme Stripe ou Shopify) et copiez la commande <code data-astro-cid-hagcspl3>curl</code> prête à lancer.
+</p> </div> <aside class="wh-cross-banner" data-variant="outil"> <p> <strong>Une panne ou un code erreur ?</strong> <a class="btn btn--secondary btn--small" href="/documentation/codes-erreurs-http-webhooks/">Ouvrir le diagnostic HTTP</a> </p> </aside> <div class="wh-tool" id="wh-tool" data-astro-cid-hagcspl3> <label data-astro-cid-hagcspl3>
+Modèle
+<select id="wh-preset" data-astro-cid-hagcspl3> <option value="form" data-astro-cid-hagcspl3>Formulaire (name, email, message)</option> <option value="stripe" data-astro-cid-hagcspl3>Stripe (payment_intent.succeeded)</option> <option value="shopify" data-astro-cid-hagcspl3>Shopify (orders/create)</option> <option value="github" data-astro-cid-hagcspl3>GitHub (push)</option> </select> </label> <label data-astro-cid-hagcspl3>
+URL du webhook
+<input type="url" id="wh-url" placeholder="https://webhooky.builders/webhook/ingress/VOTRE_JETON" data-astro-cid-hagcspl3> </label> <label data-astro-cid-hagcspl3>
+Secret HMAC (optionnel)
+<input type="text" id="wh-secret" placeholder="whsec_…" autocomplete="off" data-astro-cid-hagcspl3> </label> <label data-astro-cid-hagcspl3>
+Payload JSON
+<textarea id="wh-json" rows="14" spellcheck="false" data-astro-cid-hagcspl3></textarea> </label> <p id="wh-valid" role="status" aria-live="polite" data-astro-cid-hagcspl3></p> <p data-astro-cid-hagcspl3><strong data-astro-cid-hagcspl3>Signature :</strong> <code id="wh-sig" data-astro-cid-hagcspl3>—</code></p> <label data-astro-cid-hagcspl3>
+Commande curl
+<textarea id="wh-curl" rows="6" readonly data-astro-cid-hagcspl3></textarea> </label> <button type="button" class="btn btn--primary" id="wh-copy" data-astro-cid-hagcspl3>Copier curl</button> </div> <h2 data-astro-cid-hagcspl3>Conseils</h2> <p data-astro-cid-hagcspl3>
+Besoin d’exemples métier prêts à l’emploi ? Consultez la
+<a href="/outils/galerie-templates-webhooks-json-curl/" data-astro-cid-hagcspl3>galerie de templates webhooks</a>.
+      Pour un formulaire HTML complet (honeypot, redirection), voir le
+<a href="/outils/generateur-mapping-json-formulaire-webhook/" data-astro-cid-hagcspl3>générateur de mapping formulaire</a>.
+      Pour valider Stripe, GitHub ou Shopify, utilisez le
+<a href="/outils/comparateur-signature-webhook-hmac-en-ligne/" data-astro-cid-hagcspl3>comparateur de signature HMAC</a>
+ou le <a href="/outils/validateur-webhook-openapi-schema/" data-astro-cid-hagcspl3>validateur JSON Schema</a>.
+      Des exemples d’événements réels sont dans la
+<a href="/outils/galerie-payloads-test-stripe-shopify-webhook/" data-astro-cid-hagcspl3>galerie de payloads de test</a>.
+</p> <ul data-astro-cid-hagcspl3> <li data-astro-cid-hagcspl3>Stripe envoie l’en-tête <code data-astro-cid-hagcspl3>Stripe-Signature</code> ; ici vous obtenez le digest HMAC brut pour comparer avec votre code.</li> <li data-astro-cid-hagcspl3>Pour un formulaire Webhooky, laissez le secret vide et envoyez du JSON simple.</li> <li data-astro-cid-hagcspl3>Testez d’abord en mode brouillon dans le tableau de bord Webhooky.</li> </ul> <section class="cta-band" aria-labelledby="cta-final-title"> <h2 id="cta-final-title">Passez de l’idée au premier webhook en quelques minutes</h2> <p>Créez un compte gratuit, générez une URL et connectez votre première action.</p> <div class="cta-band__actions"> <a class="btn btn--primary btn--large" href="https://webhooky.builders/inscription?utm_source=webhooky.fr&amp;utm_medium=website&amp;utm_campaign=site_vitrine&amp;utm_content=outil-webhook-json" data-cta="outil-webhook-json">Créer mon premier webhook gratuitement</a> <a class="btn btn--secondary btn--large" href="/tarifs/">Voir les tarifs</a> </div> <p class="cta-band__note" style="margin-top: 0.75rem; font-size: var(--text-sm); opacity: 0.85;"> Forfait Free · sans carte bancaire · 100 événements inclus </p> </section> </main>

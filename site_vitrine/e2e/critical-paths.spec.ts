@@ -4,7 +4,7 @@ test.describe('parcours critiques vitrine', () => {
   test('accueil → création de compte', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/webhooks/i);
-    const cta = page.getByRole('link', { name: /Créer un compte/i }).first();
+    const cta = page.getByRole('link', { name: /Créer mon premier webhook/i }).first();
     await expect(cta).toHaveAttribute('href', /webhooky\.builders\/inscription/);
   });
 
@@ -52,7 +52,7 @@ test.describe('parcours critiques vitrine', () => {
   test('documentation → application', async ({ page }) => {
     await page.goto('/documentation/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/Documentation/i);
-    const register = page.getByRole('link', { name: /Créer un compte|inscription/i }).first();
+    const register = page.getByRole('link', { name: /Créer mon premier webhook/i }).first();
     await expect(register).toHaveAttribute('href', /webhooky\.builders/);
   });
 });

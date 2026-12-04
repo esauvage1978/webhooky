@@ -1,0 +1,14 @@
+/* Règles globales du build en ligne (hub « Accès rapide », bannière croisée, .btn--small), absentes de la copie locale. */
+.btn--small{min-height:36px;padding:.4rem .85rem;font-size:.8125rem}
+.wh-quick-search{position:relative;margin-top:var(--space-3)}
+.wh-quick-search--compact{margin-top:0}
+.wh-cross-banner{margin:var(--space-5) 0;padding:var(--space-4) var(--space-5);border-radius:var(--radius);border:1px solid var(--border);background:var(--coral-dim)}
+.wh-cross-banner p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;font-size:var(--text-sm)}
+.wh-quick-search__label{display:block;font-size:var(--text-sm);font-weight:650;margin-bottom:.35rem}
+.wh-quick-search__input{width:100%;min-height:44px;padding:.65rem 1rem;border:1px solid var(--border);border-radius:var(--radius-sm);font:inherit;background:var(--surface-elevated)}
+.wh-quick-search__input:focus{outline:2px solid var(--coral);outline-offset:1px}
+.wh-quick-search__results{position:absolute;z-index:30;left:0;right:0;top:calc(100% + .35rem);margin:0;padding:.35rem;list-style:none;max-height:16rem;overflow:auto;background:var(--surface-elevated);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-md)}
+.wh-quick-search__results a{display:flex;flex-direction:column;gap:.15rem;padding:.55rem .65rem;border-radius:var(--radius-sm);text-decoration:none;color:inherit}
+.wh-quick-search__results a:hover{background:var(--coral-dim);text-decoration:none}
+.wh-quick-search__kind{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
+.wh-quick-search__title{font-size:var(--text-sm);font-weight:600}

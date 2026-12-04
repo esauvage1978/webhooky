@@ -3,12 +3,12 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CallToAction from '../../../components/CallToAction.astro';
 
-const title = 'Webhooky pour les éditeurs SaaS';
+const title = 'Webhooks pour éditeurs SaaS : routez vos événements produit | Webhooky';
 const description =
-  'Routez les événements de votre produit vers e-mail, SMS, messagerie et HTTP tout en contrôlant quotas et journaux.';
+  'Routez les événements de votre SaaS vers e-mail, SMS, Slack, Teams ou HTTP avec quotas, organisations et journaux d’exécution.';
 ---
 
-<SiteLayout {title} {description}>
+<SiteLayout {title} {description} robots="noindex, follow">
   <main id="main-content" class="page-main container legal-prose">
     <Breadcrumbs
       items={[
@@ -31,6 +31,6 @@ const description =
       <li>Connexion de plusieurs services externes sans alourdir le monolithe</li>
       <li>Isolation par organisation pour environnements ou clients</li>
     </ul>
-    <CallToAction />
+    <CallToAction placement="solution-saas" />
   </main>
 </SiteLayout>

@@ -1,0 +1,142 @@
+<main id="main-content" class="page-main container container--narrow legal-prose" data-astro-cid-id55r4aw> <nav class="breadcrumbs" aria-label="Fil d’Ariane"> <ol> <li> <a href="/">Accueil</a> </li><li> <a href="/outils/">Outils</a> </li><li> <span aria-current="page">Galerie payloads de test</span> </li> </ol> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://webhooky.fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://webhooky.fr/outils/"},{"@type":"ListItem","position":3,"name":"Galerie payloads de test"}]}</script> <div class="page-hero" data-astro-cid-id55r4aw> <h1 data-astro-cid-id55r4aw>Galerie de payloads de test webhook</h1> <p data-astro-cid-id55r4aw>
+Bibliothèque <strong data-astro-cid-id55r4aw>interactive côté client</strong> : sélectionnez un fournisseur, copiez le JSON ou envoyez
+        une requête de test vers votre URL d’ingress. Idéal pour valider vos actions Mailjet, Slack ou vos filtres
+        Webhooky sans attendre un événement production.
+</p> </div> <aside class="wh-cross-banner" data-variant="outil"> <p> <strong>Une panne ou un code erreur ?</strong> <a class="btn btn--secondary btn--small" href="/documentation/codes-erreurs-http-webhooks/">Ouvrir le diagnostic HTTP</a> </p> </aside> <div class="wh-gallery" id="wh-payload-gallery" data-astro-cid-id55r4aw> <label data-astro-cid-id55r4aw>
+Filtrer par fournisseur
+<select id="wh-provider-filter" data-astro-cid-id55r4aw> <option value="" data-astro-cid-id55r4aw>Tous</option> <option value="Stripe" data-astro-cid-id55r4aw>Stripe</option> <option value="Shopify" data-astro-cid-id55r4aw>Shopify</option> <option value="Mailjet" data-astro-cid-id55r4aw>Mailjet</option> <option value="GitHub" data-astro-cid-id55r4aw>GitHub</option> </select> </label> <nav class="wh-gallery__tabs" aria-label="Événements webhook" data-astro-cid-id55r4aw> <button type="button" class="wh-gallery__tab is-active" data-id="stripe-payment-intent-succeeded" data-provider="Stripe" aria-pressed="true" data-astro-cid-id55r4aw> <span class="wh-gallery__tab-provider" data-astro-cid-id55r4aw>Stripe</span> <span class="wh-gallery__tab-event" data-astro-cid-id55r4aw>payment_intent.succeeded</span> </button><button type="button" class="wh-gallery__tab" data-id="stripe-invoice-payment-failed" data-provider="Stripe" aria-pressed="false" data-astro-cid-id55r4aw> <span class="wh-gallery__tab-provider" data-astro-cid-id55r4aw>Stripe</span> <span class="wh-gallery__tab-event" data-astro-cid-id55r4aw>invoice.payment_failed</span> </button><button type="button" class="wh-gallery__tab" data-id="shopify-orders-create" data-provider="Shopify" aria-pressed="false" data-astro-cid-id55r4aw> <span class="wh-gallery__tab-provider" data-astro-cid-id55r4aw>Shopify</span> <span class="wh-gallery__tab-event" data-astro-cid-id55r4aw>orders/create</span> </button><button type="button" class="wh-gallery__tab" data-id="mailjet-bounce" data-provider="Mailjet" aria-pressed="false" data-astro-cid-id55r4aw> <span class="wh-gallery__tab-provider" data-astro-cid-id55r4aw>Mailjet</span> <span class="wh-gallery__tab-event" data-astro-cid-id55r4aw>bounce</span> </button><button type="button" class="wh-gallery__tab" data-id="mailjet-sent" data-provider="Mailjet" aria-pressed="false" data-astro-cid-id55r4aw> <span class="wh-gallery__tab-provider" data-astro-cid-id55r4aw>Mailjet</span> <span class="wh-gallery__tab-event" data-astro-cid-id55r4aw>sent</span> </button><button type="button" class="wh-gallery__tab" data-id="github-push" data-provider="GitHub" aria-pressed="false" data-astro-cid-id55r4aw> <span class="wh-gallery__tab-provider" data-astro-cid-id55r4aw>GitHub</span> <span class="wh-gallery__tab-event" data-astro-cid-id55r4aw>push</span> </button> </nav> <div class="wh-gallery__panel" data-astro-cid-id55r4aw> <p id="wh-summary" class="wh-gallery__summary" data-astro-cid-id55r4aw></p> <p id="wh-sig-hint" class="muted" style="font-size: var(--text-sm);" data-astro-cid-id55r4aw></p> <label data-astro-cid-id55r4aw>
+URL de votre webhook (test POST)
+<input type="url" id="wh-url" placeholder="https://webhooky.builders/webhook/ingress/VOTRE_JETON" data-astro-cid-id55r4aw> </label> <label data-astro-cid-id55r4aw>
+Payload JSON
+<textarea id="wh-json" rows="18" spellcheck="false" readonly data-astro-cid-id55r4aw></textarea> </label> <div class="wh-gallery__btn-row" data-astro-cid-id55r4aw> <button type="button" class="btn btn--secondary" id="wh-copy-json" data-astro-cid-id55r4aw>Copier le JSON</button> <button type="button" class="btn btn--primary" id="wh-send" data-astro-cid-id55r4aw>Envoyer le test</button> </div> <p id="wh-send-status" role="status" aria-live="polite" data-astro-cid-id55r4aw></p> <label data-astro-cid-id55r4aw>
+Commande curl
+<textarea id="wh-curl" rows="7" readonly data-astro-cid-id55r4aw></textarea> </label> <button type="button" class="btn btn--secondary" id="wh-copy-curl" data-astro-cid-id55r4aw>Copier curl</button> </div> </div> <h2 data-astro-cid-id55r4aw>Aller plus loin</h2> <ul data-astro-cid-id55r4aw> <li data-astro-cid-id55r4aw> <a href="/outils/validateur-webhook-openapi-schema/" data-astro-cid-id55r4aw>Validateur JSON Schema / OpenAPI</a> pour contrôler la
+        structure du corps reçu.
+</li> <li data-astro-cid-id55r4aw> <a href="/outils/comparateur-signature-webhook-hmac-en-ligne/" data-astro-cid-id55r4aw>Vérificateur de signature HMAC</a> (Stripe,
+        Shopify, GitHub).
+</li> <li data-astro-cid-id55r4aw> <a href="/outils/galerie-templates-webhooks-json-curl/" data-astro-cid-id55r4aw>Templates webhook</a> avec pistes Mailjet, Slack et
+        Discord.
+</li> <li data-astro-cid-id55r4aw><a href="/integrations/mailjet/" data-astro-cid-id55r4aw>Intégration webhook Mailjet</a></li> </ul> <section class="cta-band" aria-labelledby="cta-final-title"> <h2 id="cta-final-title">Passez de l’idée au premier webhook en quelques minutes</h2> <p>Créez un compte gratuit, générez une URL et connectez votre première action.</p> <div class="cta-band__actions"> <a class="btn btn--primary btn--large" href="https://webhooky.builders/inscription?utm_source=webhooky.fr&amp;utm_medium=website&amp;utm_campaign=site_vitrine&amp;utm_content=outil-galerie-payloads-test" data-cta="outil-galerie-payloads-test">Créer mon premier webhook gratuitement</a> <a class="btn btn--secondary btn--large" href="/tarifs/">Voir les tarifs</a> </div> <p class="cta-band__note" style="margin-top: 0.75rem; font-size: var(--text-sm); opacity: 0.85;"> Forfait Free · sans carte bancaire · 100 événements inclus </p> </section> </main>
+<script>(function(){const payloadsJson = "[{\"id\":\"stripe-payment-intent-succeeded\",\"provider\":\"Stripe\",\"event\":\"payment_intent.succeeded\",\"summary\":\"Paiement confirmé : montant, devise, statut et métadonnées métier typiques d’un PaymentIntent Stripe.\",\"signatureHeader\":\"Stripe-Signature\",\"signatureHint\":\"HMAC SHA-256 sur le corps brut avec le secret du endpoint (préfixe whsec_).\",\"payload\":{\"id\":\"evt_1QExampleStripePI\",\"object\":\"event\",\"api_version\":\"2024-11-20.acacia\",\"created\":1730000000,\"type\":\"payment_intent.succeeded\",\"data\":{\"object\":{\"id\":\"pi_3QExampleSucceeded\",\"object\":\"payment_intent\",\"amount\":12500,\"amount_received\":12500,\"currency\":\"eur\",\"status\":\"succeeded\",\"customer\":\"cus_QExample\",\"metadata\":{\"order_id\":\"CMD-8842\",\"source\":\"checkout\"},\"payment_method\":\"pm_1QExample\",\"latest_charge\":\"ch_3QExample\"}},\"livemode\":false,\"pending_webhooks\":1}},{\"id\":\"stripe-invoice-payment-failed\",\"provider\":\"Stripe\",\"event\":\"invoice.payment_failed\",\"summary\":\"Échec de prélèvement sur une facture d’abonnement : tentative refusée, client et facture référencés.\",\"signatureHeader\":\"Stripe-Signature\",\"signatureHint\":\"Même mécanisme que les autres événements Stripe (corps brut + whsec_).\",\"payload\":{\"id\":\"evt_1QExampleStripeInv\",\"object\":\"event\",\"api_version\":\"2024-11-20.acacia\",\"created\":1730000100,\"type\":\"invoice.payment_failed\",\"data\":{\"object\":{\"id\":\"in_1QExampleFailed\",\"object\":\"invoice\",\"customer\":\"cus_QExample\",\"customer_email\":\"client@exemple.fr\",\"subscription\":\"sub_1QExample\",\"status\":\"open\",\"amount_due\":2900,\"currency\":\"eur\",\"attempt_count\":2,\"next_payment_attempt\":1730086400,\"billing_reason\":\"subscription_cycle\"}},\"livemode\":false,\"pending_webhooks\":1}},{\"id\":\"shopify-orders-create\",\"provider\":\"Shopify\",\"event\":\"orders/create\",\"summary\":\"Nouvelle commande boutique : lignes, totaux, e-mail acheteur et statut financier.\",\"signatureHeader\":\"X-Shopify-Hmac-SHA256\",\"signatureHint\":\"HMAC SHA-256 du corps brut, encodé en base64, avec le secret Admin API.\",\"payload\":{\"id\":5678901234567,\"admin_graphql_api_id\":\"gid://shopify/Order/5678901234567\",\"name\":\"#1042\",\"email\":\"acheteur@boutique.fr\",\"created_at\":\"2026-03-24T10:15:00+01:00\",\"currency\":\"EUR\",\"financial_status\":\"paid\",\"fulfillment_status\":null,\"total_price\":\"89.90\",\"subtotal_price\":\"79.90\",\"total_tax\":\"10.00\",\"line_items\":[{\"id\":12345678901234,\"title\":\"T-shirt coton bio\",\"quantity\":1,\"price\":\"59.90\",\"sku\":\"TSH-BIO-M\"},{\"id\":12345678901235,\"title\":\"Livraison express\",\"quantity\":1,\"price\":\"20.00\",\"sku\":\"SHIP-EXP\"}],\"shipping_address\":{\"first_name\":\"Léa\",\"last_name\":\"Martin\",\"city\":\"Lyon\",\"country\":\"France\",\"zip\":\"69001\"}}},{\"id\":\"mailjet-bounce\",\"provider\":\"Mailjet\",\"event\":\"bounce\",\"summary\":\"Événement de rebond (hard bounce) : message refusé par le serveur destinataire.\",\"signatureHeader\":\"X-MJ-Webhook-Secret\",\"signatureHint\":\"Mailjet peut valider via secret configuré sur le webhook ; le corps est un tableau d’événements.\",\"payload\":[{\"event\":\"bounce\",\"time\":1730000200,\"MessageID\":9876543210987655000,\"email\":\"invalide@domaine-inexistant.fr\",\"mj_campaign_id\":0,\"mj_contact_id\":0,\"customcampaign\":\"\",\"CustomID\":\"newsletter-mars\",\"Payload\":\"\",\"blocked\":true,\"hard_bounce\":true,\"error_related_to\":\"recipient\",\"error\":\"user unknown\"}]},{\"id\":\"mailjet-sent\",\"provider\":\"Mailjet\",\"event\":\"sent\",\"summary\":\"Accusé d’envoi : message accepté par Mailjet pour distribution.\",\"signatureHeader\":\"X-MJ-Webhook-Secret\",\"signatureHint\":\"Tableau JSON comme pour les autres callbacks Mailjet.\",\"payload\":[{\"event\":\"sent\",\"time\":1730000300,\"MessageID\":9876543210987655000,\"email\":\"client@exemple.fr\",\"mj_campaign_id\":11223344,\"mj_contact_id\":55667788,\"customcampaign\":\"transactionnel\",\"CustomID\":\"order-confirmation-8842\",\"Payload\":\"\",\"smtp_reply\":\"250 OK\"}]},{\"id\":\"github-push\",\"provider\":\"GitHub\",\"event\":\"push\",\"summary\":\"Push sur une branche : commits, auteur et dépôt (format webhook GitHub classique).\",\"signatureHeader\":\"X-Hub-Signature-256\",\"signatureHint\":\"Préfixe sha256= suivi du HMAC hex du corps brut avec le secret du webhook.\",\"payload\":{\"ref\":\"refs/heads/main\",\"before\":\"a1b2c3d4e5f6789012345678901234567890abcd\",\"after\":\"f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d\",\"repository\":{\"id\":123456789,\"name\":\"api-facturation\",\"full_name\":\"mon-org/api-facturation\",\"private\":true,\"html_url\":\"https://github.com/mon-org/api-facturation\",\"default_branch\":\"main\"},\"pusher\":{\"name\":\"camille-dev\",\"email\":\"camille@exemple.fr\"},\"commits\":[{\"id\":\"f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d\",\"message\":\"fix: corriger le calcul TVA sur les factures\",\"timestamp\":\"2026-03-24T09:45:00+01:00\",\"author\":{\"name\":\"Camille Dev\",\"email\":\"camille@exemple.fr\"},\"added\":[\"src/invoice/tax.ts\"],\"removed\":[],\"modified\":[\"src/invoice/tax.ts\",\"tests/invoice.test.ts\"]}],\"head_commit\":{\"id\":\"f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d\",\"message\":\"fix: corriger le calcul TVA sur les factures\",\"timestamp\":\"2026-03-24T09:45:00+01:00\",\"author\":{\"name\":\"Camille Dev\",\"email\":\"camille@exemple.fr\"}}}}]";
+
+  const payloads = JSON.parse(payloadsJson);
+  let activeId = payloads[0]?.id ?? '';
+
+  const filterEl = document.getElementById('wh-provider-filter');
+  const summaryEl = document.getElementById('wh-summary');
+  const sigHintEl = document.getElementById('wh-sig-hint');
+  const jsonEl = document.getElementById('wh-json');
+  const curlEl = document.getElementById('wh-curl');
+  const urlEl = document.getElementById('wh-url');
+  const sendStatusEl = document.getElementById('wh-send-status');
+
+  function current() {
+    return payloads.find((p) => p.id === activeId) ?? payloads[0];
+  }
+
+  function buildCurl(url, compact, signatureHeader) {
+    const headers = ["-H 'Content-Type: application/json'", "-H 'Accept: application/json'"];
+    if (signatureHeader) {
+      headers.push(`-H '${signatureHeader}: SIGNATURE_A_CALCULER_COTE_EMETTEUR'`);
+    }
+    return `curl -X POST '${url}' \\\n  ${headers.join(' \\\n  ')} \\\n  -d '${compact.replace(/'/g, "'\\''")}'`;
+  }
+
+  function applyFilter() {
+    const provider = filterEl?.value ?? '';
+    document.querySelectorAll('.wh-gallery__tab').forEach((btn) => {
+      const p = btn.getAttribute('data-provider') ?? '';
+      const show = !provider || p === provider;
+      btn.hidden = !show;
+    });
+    const visible = payloads.filter((p) => !provider || p.provider === provider);
+    if (visible.length && !visible.some((p) => p.id === activeId)) {
+      activeId = visible[0].id;
+      document.querySelectorAll('.wh-gallery__tab').forEach((b) => {
+        const on = b.getAttribute('data-id') === activeId;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    render();
+  }
+
+  function render() {
+    const p = current();
+    if (!p || !summaryEl || !jsonEl || !curlEl) return;
+    summaryEl.textContent = `${p.provider} — ${p.event} : ${p.summary}`;
+    if (sigHintEl) {
+      let hint = '';
+      if (p.signatureHeader) hint += `En-tête typique : ${p.signatureHeader}. `;
+      if (p.signatureHint) hint += p.signatureHint;
+      sigHintEl.textContent = hint;
+    }
+    const compact = JSON.stringify(p.payload);
+    jsonEl.value = JSON.stringify(p.payload, null, 2);
+    const url = urlEl?.value.trim() || 'https://webhooky.builders/webhook/ingress/VOTRE_JETON';
+    curlEl.value = buildCurl(url, compact, p.signatureHeader);
+    if (sendStatusEl) sendStatusEl.textContent = '';
+  }
+
+  document.querySelectorAll('.wh-gallery__tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeId = btn.getAttribute('data-id') ?? activeId;
+      document.querySelectorAll('.wh-gallery__tab').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  filterEl?.addEventListener('change', applyFilter);
+
+  urlEl?.addEventListener('input', render);
+
+  document.getElementById('wh-copy-json')?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(jsonEl?.value ?? '');
+  });
+  document.getElementById('wh-copy-curl')?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(curlEl?.value ?? '');
+  });
+
+  document.getElementById('wh-send')?.addEventListener('click', async () => {
+    const p = current();
+    const url = urlEl?.value.trim();
+    if (!url) {
+      if (sendStatusEl) {
+        sendStatusEl.textContent = 'Indiquez une URL de webhook avant d’envoyer.';
+        sendStatusEl.style.color = '#b42318';
+      }
+      return;
+    }
+    if (sendStatusEl) {
+      sendStatusEl.textContent = 'Envoi en cours…';
+      sendStatusEl.style.color = 'inherit';
+    }
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(p.payload),
+        mode: 'cors',
+      });
+      if (sendStatusEl) {
+        sendStatusEl.textContent = `Réponse HTTP ${res.status} ${res.statusText || ''}`.trim();
+        sendStatusEl.style.color = res.ok ? 'var(--color-success, #1a7f37)' : '#b42318';
+      }
+    } catch (e) {
+      if (sendStatusEl) {
+        sendStatusEl.textContent =
+          'Échec réseau (CORS ou URL inaccessible depuis le navigateur) : ' + (e?.message ?? e);
+        sendStatusEl.style.color = '#b42318';
+      }
+    }
+  });
+
+  render();
+})();</script>

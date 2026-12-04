@@ -4,11 +4,22 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import IntegrationCard from '../../components/IntegrationCard.astro';
 import Alert from '../../components/Alert.astro';
 import CallToAction from '../../components/CallToAction.astro';
+import Faq from '../../components/Faq.astro';
+import { integrationGuides } from '../../config/integrationGuides';
+import type { FaqItem } from '../../config/types';
+
+const sources = integrationGuides.filter((g) => g.kind === 'source');
+const integrationsFaq: FaqItem[] = [
+  { id: 'int-cost', question: 'Les intégrations sont-elles incluses dans tous les forfaits ?', answer: 'Oui. Tous les connecteurs disponibles sont utilisables dès le forfait Free (100 événements, sans carte bancaire). Les éventuels coûts d’envoi (SMS, e-mails) sont facturés par chaque fournisseur sur votre propre compte.' },
+  { id: 'int-missing', question: 'Mon outil n’est pas dans la liste, que faire ?', answer: 'Utilisez l’action HTTP pour appeler n’importe quelle API HTTPS (POST, PUT ou PATCH, en-têtes personnalisés), ou contactez-nous pour proposer un connecteur.' },
+  { id: 'int-multi', question: 'Puis-je déclencher plusieurs intégrations avec un seul webhook ?', answer: 'Oui. Un webhook peut exécuter plusieurs actions (par exemple Mailjet + Slack + SMS). Chaque action exécutée compte pour un événement.' },
+  { id: 'int-sources', question: 'Quelles sources peuvent envoyer des données à Webhooky ?', answer: 'Tout ce qui peut faire une requête HTTP POST : formulaire HTML, WordPress, application Symfony, Laravel, Node.js, outil no-code, autre SaaS…' },
+];
 import { INTEGRATION_DISCLAIMER, integrations } from '../../config/integrations';
 
-const title = 'Intégrations — Webhooky';
+const title = 'Intégrations webhook : Mailjet, Slack, Teams, Discord, SMS, HTTP | Webhooky';
 const description =
-  'Connecteurs disponibles : Mailjet, Slack, Teams, Discord, SMS (Twilio, Vonage, MessageBird), HTTP, Telegram, Pushover et plus.';
+  'Connectez vos webhooks à Mailjet, Slack, Microsoft Teams, Discord, Telegram, Twilio, Vonage, SMSFactor, Pushover ou n’importe quelle API HTTP.';
 
 const categories = [
   { id: 'email', label: 'E-mail' },
@@ -24,7 +35,7 @@ const categories = [
   <main id="main-content" class="page-main container">
     <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Intégrations' }]} />
     <div class="page-hero">
-      <h1>Intégrations</h1>
+      <h1>Intégrations webhook : e-mail, SMS, messagerie et API</h1>
       <p>
         Mailjet est le premier connecteur e-mail mis en avant, mais Webhooky orchestre déjà plusieurs familles de
         prestataires. Les marques citées appartiennent à leurs propriétaires.
@@ -52,7 +63,21 @@ const categories = [
       })
     }
 
+    <section class="section" aria-labelledby="int-sources">
+      <h2 id="int-sources">Sources : envoyez vos données vers Webhooky</h2>
+      <ul>
+        {sources.map((g) => (<li><a href={`/integrations/${g.slug}/`}>{g.h1}</a></li>))}
+        <li><a href="/blog/webhook-formulaire-html/">Formulaire HTML vers webhook</a></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Questions fréquentes sur les intégrations</h2>
+      <Faq items={integrationsFaq} />
+      <p>Toutes les intégrations sont incluses dans chaque forfait : <a href="/tarifs/">voir les tarifs</a>.</p>
+    </section>
+
     <p class="pricing-note">{INTEGRATION_DISCLAIMER}</p>
-    <CallToAction title="Connectez votre premier prestataire" />
+    <CallToAction title="Connectez votre premier prestataire" placement="integrations-bottom" />
   </main>
 </SiteLayout>

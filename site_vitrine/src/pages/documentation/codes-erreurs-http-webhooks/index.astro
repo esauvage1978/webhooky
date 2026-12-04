@@ -1,0 +1,18 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/documentation__codes-erreurs-http-webhooks.html?raw';
+import '../../../legacy/styles/documentation__codes-erreurs-http-webhooks.css';
+
+const title = "Codes erreurs HTTP webhooks : 400, 401, 403, 429, 5xx | Webhooky";
+const description =
+  "Codes erreurs HTTP des webhooks (400, 401, 403, 429, 5xx) : identifiez la cause d’une réponse de votre endpoint ou d’un fournisseur et corrigez-la vite.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>

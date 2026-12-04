@@ -26,13 +26,14 @@ export const plans: PricingPlan[] = [
     allowEventOverage: false,
     description: 'Pour découvrir le produit et tester vos premiers scénarios.',
     highlights: [
+      'Sans carte bancaire',
       '100 événements par période',
       '1 webhook',
       'Connecteurs disponibles',
       'Journaux d’exécution',
       'Pas de dépassement automatique',
     ],
-    ctaLabel: 'Créer un compte gratuit',
+    ctaLabel: 'Créer mon premier webhook gratuitement',
   },
   {
     id: 'starter',

@@ -1,0 +1,21 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/outils__generateur-mapping-json-formulaire-webhook.html?raw';
+import '../../../legacy/styles/outils__generateur-mapping-json-formulaire-webhook.css';
+
+const title = "Générateur de formulaire webhook : mapping JSON et code HTML | Webhooky";
+const description =
+  "Définissez les champs de votre formulaire, prévisualisez le JSON envoyé au webhook et copiez le code HTML/JS prêt à l’emploi, avec honeypot et redirection.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>
+<script>
+  import '../../../legacy/scripts/outils__generateur-mapping-json-formulaire-webhook.js';
+</script>

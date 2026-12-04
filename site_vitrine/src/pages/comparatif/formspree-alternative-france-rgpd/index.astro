@@ -1,0 +1,17 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/comparatif__formspree-alternative-france-rgpd.html?raw';
+
+const title = "Alternative française à Formspree, Getform et Basin (RGPD) | Webhooky";
+const description =
+  "Comparatif chiffré pour agences et freelances : Webhooky (hébergé en France, RGPD) face à Formspree, Getform et Basin pour les formulaires de sites statiques.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>

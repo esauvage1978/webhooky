@@ -1,0 +1,43 @@
+<main id="main-content" class="page-main container container--narrow legal-prose"> <nav class="breadcrumbs" aria-label="Fil d’Ariane"> <ol> <li> <a href="/">Accueil</a> </li><li> <a href="/cas-usage/">Cas d’usage</a> </li><li> <span aria-current="page">Formulaire site statique</span> </li> </ol> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://webhooky.fr/"},{"@type":"ListItem","position":2,"name":"Cas d’usage","item":"https://webhooky.fr/cas-usage/"},{"@type":"ListItem","position":3,"name":"Formulaire site statique"}]}</script> <div class="page-hero"> <h1>Formulaire de contact sur site statique, sans backend</h1> <p>
+Vous livrez un site <strong>Astro</strong>, <strong>Hugo</strong>, <strong>Next.js</strong> en export statique ou du
+<strong>HTML pur</strong> ? Voici comment recevoir les messages par e-mail (<a href="/integrations/mailjet/">Mailjet</a>)
+        ou dans <a href="/integrations/slack/">Slack</a> en environ <strong>3 minutes</strong>, avec un champ
+<strong>honeypot</strong> anti-spam.
+</p> <p> <a class="btn btn--primary" href="https://webhooky.builders/inscription?utm_source=webhooky.fr&amp;utm_medium=website&amp;utm_campaign=site_vitrine&amp;utm_content=cas-formulaire-statique" data-cta="cas-formulaire-statique">Créer mon premier webhook gratuitement</a> <a class="btn btn--secondary" href="/blog/webhook-formulaire-html/">Guide détaillé formulaire HTML</a> </p> </div> <h2>Étape 1 — Créer le webhook formulaire</h2> <ol> <li>Créez un compte Webhooky (gratuit, 100 événements/mois).</li> <li>Ajoutez un webhook de type <strong>formulaire</strong> : copiez l’URL <code>https://webhooky.builders/webhook/form/VOTRE_JETON</code>.</li> <li>Ajoutez une action : e-mail via Mailjet, message Slack, ou les deux.</li> </ol> <h2>Étape 2 — Coller le code (copie en 1 clic)</h2> <p>Le script envoie du JSON en <code>POST</code>, ignore le champ piège <code>website</code> et affiche un message de statut sans quitter la page.</p> <div class="code-block"> <div class="code-block__label"> <span>HTML + JavaScript — Astro / Next.js / HTML</span> <button type="button" class="code-block__copy" data-copy-target="code-html-javascript-astro-next-js-html">Copier</button> </div> <pre id="code-html-javascript-astro-next-js-html"><code class="language-html">&lt;form id=&quot;contact&quot;&gt;
+  &lt;label&gt;Nom &lt;input name=&quot;name&quot; required autocomplete=&quot;name&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;E-mail &lt;input type=&quot;email&quot; name=&quot;email&quot; required autocomplete=&quot;email&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Message &lt;textarea name=&quot;message&quot; required&gt;&lt;/textarea&gt;&lt;/label&gt;
+  &lt;input type=&quot;text&quot; name=&quot;website&quot; tabindex=&quot;-1&quot; autocomplete=&quot;off&quot; aria-hidden=&quot;true&quot; class=&quot;hp&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Envoyer&lt;/button&gt;
+  &lt;p id=&quot;contact-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;
+
+&lt;style&gt;.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}&lt;/style&gt;
+
+&lt;script&gt;
+  const form = document.getElementById(&#39;contact&#39;);
+  const status = document.getElementById(&#39;contact-status&#39;);
+  const WEBHOOK = &#39;https://webhooky.builders/webhook/form/VOTRE_JETON&#39;;
+  form.addEventListener(&#39;submit&#39;, async (e) =&gt; {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data.website) return;
+    delete data.website;
+    status.textContent = &#39;Envoi…&#39;;
+    try {
+      const res = await fetch(WEBHOOK, {
+        method: &#39;POST&#39;,
+        headers: { &#39;Content-Type&#39;: &#39;application/json&#39;, Accept: &#39;application/json&#39; },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(&#39;HTTP &#39; + res.status);
+      form.reset();
+      status.textContent = &#39;Merci, votre message a bien été envoyé.&#39;;
+    } catch {
+      status.textContent = &#39;Envoi impossible pour le moment.&#39;;
+    }
+  });
+&lt;/script&gt;</code></pre> </div> <script type="module">document.querySelectorAll("[data-copy-target]").forEach(t=>{t.addEventListener("click",async()=>{const e=t.getAttribute("data-copy-target"),o=e?document.getElementById(e):null;if(o)try{await navigator.clipboard.writeText(o.textContent||""),t.textContent="Copié",setTimeout(()=>{t.textContent="Copier"},1600)}catch{t.textContent="Échec"}})});</script> <h2>Étape 3 — Adapter à votre framework</h2> <ul> <li><strong>Astro</strong> : placez le bloc dans un composant <code>.astro</code> ; le <code>&lt;script&gt;</code> est traité côté client.</li> <li><strong>Next.js (static export)</strong> : même code dans un composant client ou une page sans SSR.</li> <li><strong>Hugo / Jekyll</strong> : incluez le fragment dans votre partial <code>contact.html</code>.</li> </ul> <h2>RGPD et hébergement en France</h2> <p>
+Pour des clients français, documentez le sous-traitant (Webhooky, UE) dans votre politique de confidentialité. Comparez avec
+<a href="/comparatif/formspree-alternative-france-rgpd/">Formspree et alternatives US</a>.
+</p> <h2>Questions fréquentes</h2> <div class="faq"> <details id="st-1"> <summary>Fonctionne-t-il avec Astro ou Next.js en export statique ?</summary> <p>Oui. Le JavaScript s’exécute côté navigateur et envoie les données à Webhooky ; aucun serveur Node ou PHP n’est requis en production.</p> </details><details id="st-2"> <summary>Comment brancher Mailjet ou Slack ?</summary> <p>Dans le tableau de bord Webhooky, ajoutez une action Mailjet (e-mail) ou Slack (notification) sur le même webhook formulaire.</p> </details><details id="st-3"> <summary>Le honeypot suffit-il contre le spam ?</summary> <p>Il filtre une grande partie des robots simples. Pour un site très exposé, ajoutez un captcha respectueux de la vie privée en complément.</p> </details> </div> <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Fonctionne-t-il avec Astro ou Next.js en export statique ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le JavaScript s’exécute côté navigateur et envoie les données à Webhooky ; aucun serveur Node ou PHP n’est requis en production."}},{"@type":"Question","name":"Comment brancher Mailjet ou Slack ?","acceptedAnswer":{"@type":"Answer","text":"Dans le tableau de bord Webhooky, ajoutez une action Mailjet (e-mail) ou Slack (notification) sur le même webhook formulaire."}},{"@type":"Question","name":"Le honeypot suffit-il contre le spam ?","acceptedAnswer":{"@type":"Answer","text":"Il filtre une grande partie des robots simples. Pour un site très exposé, ajoutez un captcha respectueux de la vie privée en complément."}}]}</script> <section class="cta-band" aria-labelledby="cta-final-title"> <h2 id="cta-final-title">Passez de l’idée au premier webhook en quelques minutes</h2> <p>Créez un compte gratuit, générez une URL et connectez votre première action.</p> <div class="cta-band__actions"> <a class="btn btn--primary btn--large" href="https://webhooky.builders/inscription?utm_source=webhooky.fr&amp;utm_medium=website&amp;utm_campaign=site_vitrine&amp;utm_content=cas-formulaire-statique-bottom" data-cta="cas-formulaire-statique-bottom">Créer mon premier webhook gratuitement</a> <a class="btn btn--secondary btn--large" href="/tarifs/">Voir les tarifs</a> </div> <p class="cta-band__note" style="margin-top: 0.75rem; font-size: var(--text-sm); opacity: 0.85;"> Forfait Free · sans carte bancaire · 100 événements inclus </p> </section> </main>

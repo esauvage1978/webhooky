@@ -32,41 +32,46 @@ import {
       }
     }
 
-    function loadGtag() {
+    // Consent Mode v2 avance : default denied, gtag charge immediatement (pings sans cookie).
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    window.gtag = gtag;
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500,
+    });
+    function grantAnalytics() {
       if (window.__webhookyGtagLoaded) return;
       window.__webhookyGtagLoaded = true;
-
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      window.gtag = gtag;
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        analytics_storage: 'granted',
-        wait_for_update: 0,
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+    if (analyticsAllowedFromStorage()) grantAnalytics();
+    gtag('js', new Date());
+    gtag('config', id, { anonymize_ip: true });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+    // Suivi des clics CTA d’inscription : n’émet rien tant que gtag n’est pas chargé (consentement « mesure d’audience »).
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('a[data-cta]') : null;
+      if (!el || typeof window.gtag !== 'function' || !window.__webhookyGtagLoaded) return;
+      window.gtag('event', 'sign_up_cta_click', {
+        cta_placement: el.getAttribute('data-cta') || 'unknown',
+        cta_text: (el.textContent || '').trim().slice(0, 100),
+        page_path: location.pathname,
+        link_url: el.href,
+        transport_type: 'beacon',
       });
-      gtag('js', new Date());
-      gtag('config', id, { anonymize_ip: true });
-
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-      document.head.appendChild(s);
-    }
-
-    function maybeLoad() {
-      if (analyticsAllowedFromStorage()) loadGtag();
-    }
-
-    window.addEventListener('webhooky:cookie-consent', function (e) {
-      if (e && e.detail && e.detail.analytics) loadGtag();
     });
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', maybeLoad);
-    } else {
-      maybeLoad();
-    }
+    window.addEventListener('webhooky:cookie-consent', function (e) {
+      if (e && e.detail && e.detail.analytics) grantAnalytics();
+    });
   })();
 </script>

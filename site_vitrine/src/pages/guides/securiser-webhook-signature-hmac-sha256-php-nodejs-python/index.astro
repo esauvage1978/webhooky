@@ -1,0 +1,21 @@
+---
+/**
+ * Route reconstruite depuis le HTML en ligne (archive du site en ligne du 04/12/2026).
+ * Contenu de <main> conservé tel quel dans src/legacy/html ; header, footer et <head> viennent de SiteLayout.
+ */
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../legacy/styles/shared.css';
+import mainHtml from '../../../legacy/html/guides__securiser-webhook-signature-hmac-sha256-php-nodejs-python.html?raw';
+import '../../../legacy/styles/guides__securiser-webhook-signature-hmac-sha256-php-nodejs-python.css';
+
+const title = "Vérifier la signature HMAC d’un webhook (PHP, Node, Python) | Webhooky";
+const description =
+  "Vérifiez la signature HMAC SHA-256 d’un webhook en PHP, Node.js, Python ou Symfony : lecture du corps brut, comparaison à temps constant et exemples de code.";
+---
+
+<SiteLayout {title} {description}>
+  <Fragment set:html={mainHtml} />
+</SiteLayout>
+<script>
+  import '../../../legacy/scripts/guides__securiser-webhook-signature-hmac-sha256-php-nodejs-python.js';
+</script>

@@ -1,0 +1,98 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import CodeExample from '../../../components/CodeExample.astro';
+import Faq from '../../../components/Faq.astro';
+import type { FaqItem } from '../../../config/types';
+
+const example = `POST /webhook/form/VOTRE_JETON HTTP/1.1
+Host: webhooky.builders
+Content-Type: application/json
+
+{
+  "event": "contact.submitted",
+  "name": "Jean Dupont",
+  "email": "jean.dupont@example.com",
+  "message": "Bonjour, je souhaite un devis."
+}`;
+
+const faq: FaqItem[] = [
+  { id: 'wh-def', question: 'Qu’est-ce qu’un webhook en une phrase ?', answer: 'Un webhook est un appel HTTP automatique qu’une application envoie vers une URL que vous lui avez fournie, au moment où un événement se produit.' },
+  { id: 'wh-api', question: 'Quelle différence entre un webhook et une API ?', answer: 'Avec une API, c’est vous qui interrogez le service quand vous en avez besoin. Avec un webhook, c’est le service qui vous prévient dès qu’un événement survient. On parle souvent d’« API inversée » ou de modèle push.' },
+  { id: 'wh-code', question: 'Faut-il savoir coder pour utiliser un webhook ?', answer: 'Pour recevoir un webhook, il faut une URL capable de traiter la requête : soit un script que vous développez, soit un service qui le fait pour vous, comme Webhooky.' },
+  { id: 'wh-secure', question: 'Un webhook est-il sécurisé ?', answer: 'Il peut l’être : HTTPS obligatoire, URL non devinable gardée secrète, vérification de signature quand l’émetteur en fournit une, validation des données et limitation du débit.' },
+];
+---
+
+<ArticleLayout slug="qu-est-ce-qu-un-webhook">
+  <p>
+    Formulaire de contact, paiement Stripe, nouvelle commande, commit GitHub… La plupart des outils web savent
+    <strong>prévenir une autre application</strong> lorsqu’un événement se produit. Le mécanisme qui rend cela
+    possible s’appelle un <strong>webhook</strong>. Voici une définition simple, son fonctionnement, des exemples et les
+    bonnes pratiques à connaître.
+  </p>
+
+  <h2>Définition : un webhook, c’est quoi ?</h2>
+  <p>
+    Un webhook est une <strong>requête HTTP envoyée automatiquement</strong> par une application vers une URL que vous
+    avez configurée, au moment précis où un événement survient. La requête contient les données de l’événement,
+    généralement au format JSON ou sous forme de champs de formulaire.
+  </p>
+  <p>
+    Autrement dit : au lieu de demander régulièrement « y a-t-il du nouveau ? », vous donnez une adresse à l’application
+    et c’est elle qui vous appelle quand il y a du nouveau.
+  </p>
+
+  <h2>Webhook vs API : la différence</h2>
+  <ul>
+    <li><strong>API (pull)</strong> : votre code interroge le service quand il en a besoin. Pour détecter un changement, il faut interroger régulièrement (polling), ce qui consomme des ressources et introduit un délai.</li>
+    <li><strong>Webhook (push)</strong> : le service envoie l’information dès que l’événement se produit. C’est plus réactif et plus économe.</li>
+  </ul>
+  <p>Les deux sont complémentaires : beaucoup d’intégrations reçoivent un webhook puis appellent une API pour agir.</p>
+
+  <h2>Comment fonctionne un webhook, étape par étape</h2>
+  <ol>
+    <li><strong>Vous fournissez une URL</strong> (l’« endpoint ») à l’application émettrice.</li>
+    <li><strong>Un événement se produit</strong> : formulaire envoyé, paiement validé, ticket créé…</li>
+    <li><strong>L’application envoie une requête HTTP</strong>, le plus souvent en <code>POST</code>, vers votre URL avec les données.</li>
+    <li><strong>Votre endpoint traite la requête</strong> : enregistrement, e-mail, notification, appel d’une autre API…</li>
+    <li><strong>Il répond rapidement</strong> avec un code HTTP 2xx pour confirmer la réception. Beaucoup d’émetteurs retentent l’envoi en cas d’erreur ou de délai dépassé.</li>
+  </ol>
+  <CodeExample label="Exemple de requête webhook (fictive)" language="http" code={example} />
+
+  <h2>Exemples concrets d’utilisation</h2>
+  <ul>
+    <li><strong>Formulaire de contact</strong> : à chaque envoi, un e-mail de confirmation part au visiteur et une alerte arrive sur Slack.</li>
+    <li><strong>Paiement</strong> : les prestataires de paiement envoient un webhook quand un paiement réussit ou échoue, pour activer un abonnement.</li>
+    <li><strong>Développement</strong> : les forges Git notifient votre CI à chaque push.</li>
+    <li><strong>Support</strong> : un nouveau ticket déclenche un SMS à la personne d’astreinte.</li>
+    <li><strong>SaaS</strong> : votre produit publie ses événements (inscription, résiliation) vers vos outils internes.</li>
+  </ul>
+
+  <h2>Recevoir un webhook : coder soi-même ou utiliser un service ?</h2>
+  <p>Pour recevoir un webhook, il faut une URL publique en HTTPS capable de traiter la requête. Deux options :</p>
+  <ul>
+    <li><strong>Développer l’endpoint</strong> dans votre application (contrôleur Symfony, route Express…). Vous maîtrisez tout, mais vous devez aussi gérer la sécurité, les erreurs, la journalisation et la maintenance de chaque intégration.</li>
+    <li><strong>Utiliser un service de webhooks</strong> comme Webhooky : vous obtenez une URL, puis vous configurez les actions à exécuter (e-mail <a href="/integrations/mailjet/">Mailjet</a>, <a href="/integrations/slack/">Slack</a>, <a href="/integrations/twilio-sms/">SMS</a>, <a href="/integrations/http/">appel HTTP</a>…) et consultez l’historique des exécutions.</li>
+  </ul>
+
+  <h2>Bonnes pratiques de sécurité</h2>
+  <ul>
+    <li><strong>HTTPS uniquement</strong> pour protéger les données en transit.</li>
+    <li><strong>URL secrète</strong> : un jeton long et aléatoire dans l’URL, jamais publié dans un dépôt public.</li>
+    <li><strong>Signature</strong> : quand l’émetteur signe ses requêtes (en-tête HMAC par exemple), vérifiez-la.</li>
+    <li><strong>Validation</strong> des données reçues : ne faites jamais confiance au contenu brut.</li>
+    <li><strong>Idempotence</strong> : un même webhook peut arriver deux fois ; votre traitement doit le supporter.</li>
+    <li><strong>Réponse rapide</strong> : accusez réception tout de suite et traitez en arrière-plan si c’est long.</li>
+    <li><strong>Journalisation</strong> : gardez une trace de chaque réception et de chaque action pour diagnostiquer.</li>
+  </ul>
+
+  <h2>Questions fréquentes</h2>
+  <Faq items={faq} />
+
+  <h2>Pour aller plus loin</h2>
+  <ul>
+    <li><a href="/blog/webhook-formulaire-html/">Envoyer un formulaire HTML vers un webhook</a></li>
+    <li><a href="/blog/webhook-vs-zapier/">Webhook ou Zapier : que choisir ?</a></li>
+    <li><a href="/documentation/">Documentation Webhooky : votre premier webhook</a></li>
+  </ul>
+</ArticleLayout>
