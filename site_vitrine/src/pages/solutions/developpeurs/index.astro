@@ -4,12 +4,12 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CallToAction from '../../../components/CallToAction.astro';
 import FlowDiagram from '../../../components/FlowDiagram.astro';
 
-const title = 'Webhooky pour les développeurs';
+const title = 'Webhooks pour développeurs : découplez vos intégrations | Webhooky';
 const description =
-  'Découplez votre application des fournisseurs externes : une URL de webhook, des actions configurables, des journaux et des secrets centralisés.';
+  'Une URL de webhook, des actions configurables (Mailjet, SMS, HTTP), des secrets centralisés et des journaux : sortez les intégrations de votre code.';
 ---
 
-<SiteLayout {title} {description}>
+<SiteLayout {title} {description} robots="noindex, follow">
   <main id="main-content" class="page-main container legal-prose">
     <Breadcrumbs
       items={[
@@ -33,6 +33,6 @@ const description =
       <li>Remplacement d’un prestataire sans redéployer tous les clients</li>
       <li>Exemples curl, fetch, Symfony et HTML dans la <a href="/documentation/">documentation</a></li>
     </ul>
-    <CallToAction primaryLabel="Créer un compte développeur" />
+    <CallToAction placement="solution-developpeurs" />
   </main>
 </SiteLayout>

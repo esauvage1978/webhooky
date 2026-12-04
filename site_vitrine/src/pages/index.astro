@@ -15,16 +15,18 @@ import { integrations, INTEGRATION_DISCLAIMER } from '../config/integrations';
 import { plans, PRICING_NOTE_FR } from '../config/pricing';
 import { homeFaq } from '../config/faq';
 import {
-  BUILDER_REGISTER_URL,
   BUILDER_URL,
   SITE_NAME,
   SITE_URL,
   VALUE_PROPOSITION,
+  PRIMARY_CTA_LABEL,
+  PRIMARY_CTA_REASSURANCE,
+  signupUrl,
 } from '../config/site';
 
-const title = 'Webhooky — Centralisez vos webhooks et automatisez vos actions';
+const title = 'Webhooky — Webhook builder français : recevez et routez vos webhooks';
 const description =
-  'Plateforme française pour recevoir des webhooks, orchestrer e-mails, SMS, notifications et appels HTTP, et superviser chaque exécution.';
+  'Créez une URL de webhook en 2 minutes et déclenchez e-mails Mailjet, SMS, Slack, Teams ou appels HTTP. Journaux d’exécution, sans carte bancaire. Plateforme française.';
 
 const highlightFeatures = features.filter((f) =>
   [
@@ -73,10 +75,11 @@ const softwareJsonLd = {
         <h1>{VALUE_PROPOSITION.headline}</h1>
         <p>{VALUE_PROPOSITION.subheadline}</p>
         <div class="home-hero__actions">
-          <a class="btn btn--primary btn--large" href={BUILDER_REGISTER_URL}>Créer un compte</a>
-          <a class="btn btn--secondary btn--large" href="/fonctionnalites/">Voir les fonctionnalités</a>
+          <a class="btn btn--primary btn--large" href={signupUrl('hero')} data-cta="hero">{PRIMARY_CTA_LABEL}</a>
+          <a class="btn btn--secondary btn--large" href="/tarifs/">Voir les tarifs (dès 0 €)</a>
         </div>
         <p class="muted" style="margin-top: 1rem; font-size: var(--text-sm);">
+          {PRIMARY_CTA_REASSURANCE}. <a href="/tarifs/">Comparer les forfaits Free, Starter et Pro</a>.<br />
           Déjà client ? <a href={BUILDER_URL}>Se connecter sur webhooky.builders</a>
         </p>
       </div>
@@ -304,7 +307,19 @@ const softwareJsonLd = {
 
     <section class="section">
       <div class="container">
-        <CallToAction />
+        <section class="section" aria-labelledby="home-guides">
+          <h2 id="home-guides">Guides et intégrations populaires</h2>
+          <ul class="card-grid card-grid--3" style="list-style: none; padding: 0;">
+            <li><a href="/integrations/mailjet/">Intégration Mailjet par webhook</a></li>
+            <li><a href="/integrations/slack/">Notifications Slack</a></li>
+            <li><a href="/integrations/wordpress/">Formulaires WordPress</a></li>
+            <li><a href="/blog/qu-est-ce-qu-un-webhook/">Qu’est-ce qu’un webhook ?</a></li>
+            <li><a href="/blog/webhook-formulaire-html/">Formulaire HTML vers webhook</a></li>
+            <li><a href="/comparatif/alternative-zapier/">Alternative à Zapier</a></li>
+          </ul>
+          <p><a href="/tarifs/">Voir les tarifs : gratuit jusqu’à 100 événements, puis dès 9 € HT/mois →</a></p>
+        </section>
+        <CallToAction placement="home-bottom" />
       </div>
     </section>
   </main>

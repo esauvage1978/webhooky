@@ -7,9 +7,9 @@ import CallToAction from '../../components/CallToAction.astro';
 import { featureCategories, features } from '../../config/features';
 import { STATUS_LABELS } from '../../config/status';
 
-const title = 'Fonctionnalités — Webhooky';
+const title = 'Fonctionnalités : réception de webhooks, multi-actions, journaux | Webhooky';
 const description =
-  'Collectez des webhooks, orchestrez des actions, connectez vos prestataires et supervisez les exécutions. Statuts disponibles, bêta et prochainement.';
+  'Recevez des webhooks, déclenchez plusieurs actions (e-mail, SMS, Slack, HTTP), centralisez les secrets et suivez chaque exécution dans des journaux détaillés.';
 ---
 
 <SiteLayout {title} {description}>
@@ -44,7 +44,7 @@ const description =
       })
     }
 
-    <CallToAction
+    <CallToAction placement="fonctionnalites"
       title="Testez les fonctionnalités disponibles"
       description="Créez un compte Free et configurez votre premier scénario en production ou en brouillon."
     />

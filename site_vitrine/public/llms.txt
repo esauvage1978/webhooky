@@ -1,0 +1,44 @@
+# Webhooky
+
+> Webhooky est un webhook builder français (SaaS, prix en euros HT) : il reçoit des formulaires HTML ou des appels JSON sur une URL dédiée, filtre le spam, puis enchaîne des actions vers 14 intégrations (e-mail Mailjet, Slack, Microsoft Teams, Discord, Google Chat, Mattermost, Telegram, SMS Twilio, Vonage, MessageBird, SMSFactor, Pushover, Pacflow, appel HTTP). Nouvelles tentatives automatiques (3 par défaut), historique de chaque envoi, étapes de condition et d'IA, travail en équipe. Application : https://webhooky.builders
+
+## Offres
+- Free : 0 €, sans carte bancaire, 1 webhook, 100 événements par mois.
+- Starter : 9 € HT/mois, webhooks illimités, 5 000 événements par mois.
+- Pro : 29 € HT/mois, webhooks illimités, 50 000 événements par mois.
+- Facturation mensuelle, sans engagement.
+
+## Pages clés
+- [Accueil](https://webhooky.fr/)
+- [Tarifs](https://webhooky.fr/tarifs/)
+- [Fonctionnalités](https://webhooky.fr/fonctionnalites/)
+- [Intégrations](https://webhooky.fr/integrations/)
+- [Sécurité](https://webhooky.fr/securite/)
+- [Documentation](https://webhooky.fr/documentation/)
+- [Cas d'usage](https://webhooky.fr/cas-usage/)
+
+## Intégrations
+- [Mailjet](https://webhooky.fr/integrations/mailjet/)
+- [Slack](https://webhooky.fr/integrations/slack/)
+- [Microsoft Teams](https://webhooky.fr/integrations/microsoft-teams/)
+- [Discord](https://webhooky.fr/integrations/discord/)
+- [Telegram](https://webhooky.fr/integrations/telegram/)
+- [Twilio SMS](https://webhooky.fr/integrations/twilio-sms/)
+- [Appel HTTP](https://webhooky.fr/integrations/http/)
+- [WordPress](https://webhooky.fr/integrations/wordpress/)
+- [Symfony](https://webhooky.fr/integrations/symfony/)
+
+## Guides
+- [Qu'est-ce qu'un webhook ?](https://webhooky.fr/blog/qu-est-ce-qu-un-webhook/)
+- [Webhook vs Zapier](https://webhooky.fr/blog/webhook-vs-zapier/)
+- [Webhook pour formulaire HTML](https://webhooky.fr/blog/webhook-formulaire-html/)
+- [Webhook WordPress](https://webhooky.fr/blog/webhook-wordpress/)
+- [Webhook Symfony](https://webhooky.fr/blog/webhook-symfony/)
+
+## Comparatifs
+- [Alternative à Zapier](https://webhooky.fr/comparatif/alternative-zapier/)
+- [Alternative à Make](https://webhooky.fr/comparatif/alternative-make/)
+- [Alternative à n8n](https://webhooky.fr/comparatif/alternative-n8n/)
+
+## Contact
+- [Contact](https://webhooky.fr/contact/) - Éditeur : Emmanuel Sauvage, développeur freelance (Erquinghem-Lys, France).

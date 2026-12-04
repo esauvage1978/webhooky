@@ -41,7 +41,7 @@ export const homeFaq: FaqItem[] = [
     id: 'action-fails',
     question: 'Que se passe-t-il si une action échoue ?',
     answer:
-      'L’échec est journalisé avec les informations utiles au diagnostic. Vous pouvez corriger la configuration puis renvoyer un test. Le rejeu automatique depuis l’historique est prévu mais pas encore disponible.',
+      'Webhooky fait automatiquement jusqu’à 3 tentatives au total : l’envoi initial, puis deux nouvelles tentatives après environ 5 et 10 secondes. Si l’échec persiste, il est journalisé avec les informations utiles au diagnostic ; corrigez la configuration puis renvoyez un test.',
   },
   {
     id: 'replay',
@@ -89,6 +89,30 @@ export const homeFaq: FaqItem[] = [
 
 export const pricingFaq: FaqItem[] = [
   {
+    id: 'credit-card',
+    question: 'Faut-il une carte bancaire pour commencer ?',
+    answer:
+      'Non. L’inscription ne demande qu’une adresse e-mail et un mot de passe. Le forfait Free (100 événements, 1 webhook) est utilisable sans moyen de paiement ; la carte n’est demandée que si vous passez à Starter ou Pro.',
+  },
+  {
+    id: 'free-limit',
+    question: 'Que se passe-t-il quand j’atteins la limite du forfait Free ?',
+    answer:
+      'Les nouvelles exécutions sont refusées (HTTP 402) jusqu’à la période suivante ou jusqu’au passage à un forfait payant. Vous n’êtes jamais facturé automatiquement.',
+  },
+  {
+    id: 'which-plan',
+    question: 'Quel forfait choisir ?',
+    answer:
+      'Free pour tester un scénario. Starter (5 000 événements, webhooks non plafonnés) convient à la plupart des sites, freelances et petites équipes. Pro (50 000 événements) vise les volumes élevés et les usages multi-projets ou multi-organisations.',
+  },
+  {
+    id: 'commitment',
+    question: 'Y a-t-il un engagement ?',
+    answer:
+      'Non. Les forfaits sont mensuels. Vous pouvez changer de forfait depuis l’espace facturation de l’application ; les conditions de résiliation figurent dans les CGV.',
+  },
+  {
     id: 'what-is-event',
     question: 'Qu’est-ce qu’un événement facturé ?',
     answer:
@@ -104,7 +128,7 @@ export const pricingFaq: FaqItem[] = [
     id: 'annual',
     question: 'Existe-t-il une facturation annuelle ?',
     answer:
-      'La grille commerciale actuelle est mensuelle. Aucun commutateur annuel n’est proposé tant qu’une offre annuelle n’est pas commercialisée.',
+      'Non. Les forfaits sont mensuels et sans engagement. Pour tester, utilisez le forfait Free (sans carte bancaire).',
   },
   {
     id: 'packs',

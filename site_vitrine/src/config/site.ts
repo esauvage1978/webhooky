@@ -35,3 +35,21 @@ export const VALUE_PROPOSITION = {
 } as const;
 
 export const SOCIAL_OG_IMAGE = '/og-default.png';
+
+/** CTA principal unique de la vitrine. */
+export const PRIMARY_CTA_LABEL = 'Créer mon premier webhook gratuitement';
+/** Réassurance vérifiée : l’inscription (builder ApiRegistrationController) ne demande qu’un e-mail et un mot de passe. */
+export const PRIMARY_CTA_REASSURANCE = 'Forfait Free · sans carte bancaire · 100 événements inclus';
+
+/**
+ * URL d’inscription avec UTM pour mesurer la provenance des inscriptions.
+ * @param placement emplacement du bouton (header, hero, cta-band, pricing-free, integration-slack…)
+ */
+export function signupUrl(placement: string, campaign = 'site_vitrine'): string {
+  const u = new URL(BUILDER_REGISTER_URL);
+  u.searchParams.set('utm_source', 'webhooky.fr');
+  u.searchParams.set('utm_medium', 'website');
+  u.searchParams.set('utm_campaign', campaign);
+  u.searchParams.set('utm_content', placement);
+  return u.toString();
+}

@@ -1,0 +1,93 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import CodeExample from '../../../components/CodeExample.astro';
+import Faq from '../../../components/Faq.astro';
+import type { FaqItem } from '../../../config/types';
+
+const cf7 = `<?php
+// Extension maison ou functions.php du thème enfant.
+// Envoie chaque formulaire Contact Form 7 vers un webhook après l'envoi.
+add_action('wpcf7_mail_sent', function (WPCF7_ContactForm $form) {
+    $submission = WPCF7_Submission::get_instance();
+    if (!$submission) {
+        return;
+    }
+    $data = $submission->get_posted_data();
+
+    wp_remote_post(WEBHOOKY_URL, [ // constante définie dans wp-config.php
+        'headers'  => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
+        'body'     => wp_json_encode([
+            'form'    => $form->title(),
+            'name'    => sanitize_text_field($data['your-name'] ?? ''),
+            'email'   => sanitize_email($data['your-email'] ?? ''),
+            'message' => sanitize_textarea_field($data['your-message'] ?? ''),
+        ]),
+        'timeout'  => 10,
+        'blocking' => false, // ne ralentit pas la réponse au visiteur
+    ]);
+});`;
+
+const config = `// wp-config.php
+define('WEBHOOKY_URL', 'https://webhooky.builders/webhook/form/VOTRE_JETON');`;
+
+const faq: FaqItem[] = [
+  { id: 'wp-ext', question: 'Quelles extensions de formulaires gèrent les webhooks ?', answer: 'Plusieurs extensions populaires proposent un envoi par webhook, soit nativement, soit via un module complémentaire parfois payant. Consultez la documentation de votre extension ; à défaut, le hook PHP présenté ici fonctionne avec Contact Form 7.' },
+  { id: 'wp-perf', question: 'Le webhook ralentit-il mon site ?', answer: 'Avec l’option non bloquante de wp_remote_post, l’appel part sans attendre la réponse. Le visiteur ne voit pas de différence.' },
+  { id: 'wp-mail', question: 'Puis-je désactiver les e-mails WordPress du formulaire ?', answer: 'Oui, si Webhooky envoie déjà l’e-mail via Mailjet. Gardez-les le temps de valider le nouveau circuit, puis désactivez-les dans votre extension.' },
+];
+---
+
+<ArticleLayout slug="webhook-wordpress">
+  <p>
+    Les e-mails de formulaires WordPress finissent trop souvent en spam ou ne partent pas du tout. Envoyer les
+    soumissions vers un <strong>webhook</strong> permet de fiabiliser l’envoi (via un service comme Mailjet), de
+    prévenir votre équipe sur Slack ou par SMS, et de garder un historique de chaque envoi.
+  </p>
+
+  <h2>Principe</h2>
+  <ol>
+    <li>Le visiteur envoie le formulaire WordPress.</li>
+    <li>WordPress transmet les données en <code>POST</code> à l’URL de votre webhook.</li>
+    <li>Le service de webhooks exécute les actions : e-mail, notification, SMS, appel d’API.</li>
+  </ol>
+
+  <h2>Option 1 : la fonction webhook de votre extension</h2>
+  <p>
+    Si votre extension de formulaires propose une option ou un module « Webhook », indiquez l’URL de votre webhook
+    Webhooky, la méthode <code>POST</code> et, si possible, le format JSON. Faites correspondre les noms de champs
+    (<code>name</code>, <code>email</code>, <code>message</code>) à ceux attendus par vos actions.
+  </p>
+
+  <h2>Option 2 : un hook PHP (exemple Contact Form 7)</h2>
+  <p>
+    Pas de module webhook ? Quelques lignes de PHP suffisent. Stockez d’abord l’URL dans <code>wp-config.php</code>
+    pour ne pas l’exposer dans le thème :
+  </p>
+  <CodeExample label="wp-config.php" language="php" code={config} />
+  <p>Puis branchez-vous sur l’action <code>wpcf7_mail_sent</code> :</p>
+  <CodeExample label="PHP — Contact Form 7 vers webhook" language="php" code={cf7} />
+  <p>
+    Adaptez les clés (<code>your-name</code>, <code>your-email</code>…) aux noms de champs de votre formulaire. Pour
+    tester, passez temporairement <code>blocking</code> à <code>true</code> et inspectez la réponse.
+  </p>
+
+  <h2>Configurer les actions dans Webhooky</h2>
+  <ul>
+    <li><a href="/integrations/mailjet/">E-mail Mailjet</a> : accusé de réception au visiteur et copie interne, avec Reply-To vers le visiteur.</li>
+    <li><a href="/integrations/slack/">Slack</a> ou <a href="/integrations/microsoft-teams/">Teams</a> : alerte instantanée à l’équipe.</li>
+    <li><a href="/integrations/twilio-sms/">SMS</a> : pour les demandes urgentes.</li>
+    <li><a href="/integrations/http/">HTTP</a> : création du contact dans votre CRM.</li>
+  </ul>
+
+  <h2>Agences : un circuit pour tous vos sites clients</h2>
+  <p>
+    Chaque site client peut avoir son webhook, rattaché à une organisation distincte, avec ses propres connecteurs et
+    journaux. Vous diagnostiquez un e-mail non reçu sans vous connecter au back-office de chaque site. Voir
+    <a href="/solutions/agences/">Webhooky pour les agences</a>.
+  </p>
+
+  <h2>Questions fréquentes</h2>
+  <Faq items={faq} />
+
+  <p>Guide détaillé : <a href="/integrations/wordpress/">intégration WordPress + Webhooky</a>.</p>
+</ArticleLayout>

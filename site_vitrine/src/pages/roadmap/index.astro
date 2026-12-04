@@ -4,9 +4,9 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { features } from '../../config/features';
 
-const title = 'Feuille de route — Webhooky';
+const title = 'Feuille de route Webhooky : disponible, bêta et à venir';
 const description =
-  'Ce qui est disponible aujourd’hui, en bêta, ou prévu prochainement sur la plateforme Webhooky.';
+  'Ce qui est disponible aujourd’hui dans Webhooky, ce qui est en bêta et ce qui est en préparation (rejeu, API publique…).';
 
 const available = features.filter((f) => f.status === 'available');
 const beta = features.filter((f) => f.status === 'beta');

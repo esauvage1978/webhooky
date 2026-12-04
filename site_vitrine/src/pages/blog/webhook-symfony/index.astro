@@ -1,0 +1,131 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import CodeExample from '../../../components/CodeExample.astro';
+import Faq from '../../../components/Faq.astro';
+import type { FaqItem } from '../../../config/types';
+
+const send = `// src/Webhook/WebhookySender.php
+namespace App\\Webhook;
+
+use Symfony\\Component\\DependencyInjection\\Attribute\\Autowire;
+use Symfony\\Contracts\\HttpClient\\HttpClientInterface;
+
+final class WebhookySender
+{
+    public function __construct(
+        private HttpClientInterface $client,
+        #[Autowire(env: 'WEBHOOKY_URL')] private string $url,
+    ) {}
+
+    public function send(array $payload): void
+    {
+        $response = $this->client->request('POST', $this->url, [
+            'headers' => ['Accept' => 'application/json'],
+            'json' => $payload,
+            'timeout' => 10,
+        ]);
+
+        if ($response->getStatusCode() >= 400) {
+            throw new \\RuntimeException('Webhook refusé : HTTP '.$response->getStatusCode());
+        }
+    }
+}`;
+
+const messenger = `// src/Message/ContactSubmitted.php
+final class ContactSubmitted
+{
+    public function __construct(public readonly array $payload) {}
+}
+
+// src/MessageHandler/ContactSubmittedHandler.php
+#[AsMessageHandler]
+final class ContactSubmittedHandler
+{
+    public function __construct(private WebhookySender $sender) {}
+
+    public function __invoke(ContactSubmitted $message): void
+    {
+        $this->sender->send($message->payload);
+    }
+}
+
+// Dans le contrôleur
+$bus->dispatch(new ContactSubmitted([
+    'name' => $form->get('name')->getData(),
+    'email' => $form->get('email')->getData(),
+    'message' => $form->get('message')->getData(),
+]));`;
+
+const receive = `#[Route('/webhook/partner', methods: ['POST'])]
+public function __invoke(Request $request): Response
+{
+    $secret = $_ENV['PARTNER_WEBHOOK_SECRET'];
+    $signature = (string) $request->headers->get('X-Signature');
+    $expected = hash_hmac('sha256', $request->getContent(), $secret);
+
+    if (!hash_equals($expected, $signature)) {
+        return new Response('Signature invalide', Response::HTTP_UNAUTHORIZED);
+    }
+
+    $data = $request->toArray();
+    // Traitement rapide ou dispatch Messenger, puis accusé de réception
+    return new Response('', Response::HTTP_NO_CONTENT);
+}`;
+
+const faq: FaqItem[] = [
+  { id: 'sf-component', question: 'Symfony a-t-il un composant Webhook ?', answer: 'Oui. Depuis Symfony 6.3, les composants Webhook et RemoteEvent aident à recevoir et à parser des webhooks (avec des parsers fournis pour certains services) et à en envoyer. Pour un besoin simple, un contrôleur et HttpClient suffisent.' },
+  { id: 'sf-async', question: 'Faut-il envoyer les webhooks en asynchrone ?', answer: 'C’est recommandé : avec Messenger et un transport asynchrone, la requête utilisateur n’attend pas le service distant et les échecs réseau peuvent être retentés.' },
+  { id: 'sf-test', question: 'Comment tester l’envoi ?', answer: 'Utilisez MockHttpClient dans vos tests unitaires, et un webhook Webhooky en mode brouillon pour vérifier le payload réellement reçu.' },
+];
+---
+
+<ArticleLayout slug="webhook-symfony">
+  <p>
+    Dans une application Symfony, les webhooks interviennent dans deux sens : <strong>envoyer</strong> un événement à
+    un service externe (notification, e-mail, CRM) et <strong>recevoir</strong> les événements d’un partenaire
+    (paiement, signature électronique…). Voici des exemples prêts à adapter, et les bonnes pratiques qui évitent les
+    mauvaises surprises en production.
+  </p>
+
+  <h2>Envoyer un webhook avec HttpClient</h2>
+  <p>Stockez l’URL dans <code>.env.local</code> (<code>WEBHOOKY_URL=…</code>), jamais en dur dans le code ni dans le dépôt.</p>
+  <CodeExample label="PHP — service d’envoi" language="php" code={send} />
+
+  <h2>Passer en asynchrone avec Messenger</h2>
+  <p>
+    Un appel HTTP synchrone ralentit la réponse et échoue si le service distant est indisponible. Avec Messenger, le
+    contrôleur publie un message, et un worker effectue l’appel avec nouvelles tentatives automatiques.
+  </p>
+  <CodeExample label="PHP — Messenger" language="php" code={messenger} />
+
+  <h2>Recevoir un webhook et vérifier sa signature</h2>
+  <p>
+    Pour un webhook entrant, vérifiez toujours son authenticité. Beaucoup d’émetteurs signent le corps de la requête
+    avec un secret partagé (HMAC). Le nom de l’en-tête et l’algorithme dépendent du service : reportez-vous à sa
+    documentation.
+  </p>
+  <CodeExample label="PHP — contrôleur de réception (exemple générique)" language="php" code={receive} />
+  <p>
+    Pour les services courants, regardez aussi le composant <code>symfony/webhook</code>, qui fournit une structure
+    standard (RequestParser, RemoteEvent, consumers).
+  </p>
+
+  <h2>Bonnes pratiques</h2>
+  <ul>
+    <li><strong>Idempotence</strong> : stockez l’identifiant de l’événement reçu pour ignorer les doublons.</li>
+    <li><strong>Réponse rapide</strong> : répondez 2xx immédiatement, traitez en arrière-plan.</li>
+    <li><strong>Timeouts</strong> courts côté envoi, et journalisation des erreurs.</li>
+    <li><strong>Secrets</strong> dans les variables d’environnement ou le coffre de secrets Symfony.</li>
+  </ul>
+
+  <h2>Déléguer les intégrations à Webhooky</h2>
+  <p>
+    Plutôt que d’installer un SDK par fournisseur (e-mail, SMS, Slack…), votre application envoie un seul événement à
+    Webhooky, qui exécute les actions configurées et journalise chaque exécution. Changer de fournisseur SMS devient une
+    modification de configuration, pas un déploiement. Voir l’<a href="/integrations/symfony/">intégration Symfony</a>
+    et la page <a href="/solutions/developpeurs/">Webhooky pour les développeurs</a>.
+  </p>
+
+  <h2>Questions fréquentes</h2>
+  <Faq items={faq} />
+</ArticleLayout>

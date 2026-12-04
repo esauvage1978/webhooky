@@ -1,0 +1,32 @@
+---
+interface Props {
+  answer: string;
+  updatedIso?: string;
+  updatedLabel?: string;
+}
+const { answer, updatedIso, updatedLabel } = Astro.props;
+---
+
+<p class="direct-answer" data-direct-answer>
+  <strong>En bref :</strong> {answer}
+</p>
+{
+  updatedIso && updatedLabel ? (
+    <p class="muted direct-answer__updated">
+      Mis à jour le <time datetime={updatedIso}>{updatedLabel}</time>
+    </p>
+  ) : null
+}
+
+<style>
+  .direct-answer {
+    border-left: 4px solid var(--color-primary, #4f46e5);
+    background: var(--color-surface-muted, rgba(79, 70, 229, 0.06));
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+  }
+  .direct-answer__updated {
+    font-size: var(--text-sm, 0.875rem);
+    margin-top: 0.25rem;
+  }
+</style>

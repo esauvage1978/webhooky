@@ -6,9 +6,9 @@ import Alert from '../../components/Alert.astro';
 import CallToAction from '../../components/CallToAction.astro';
 import { BUILDER_REGISTER_URL, BUILDER_URL } from '../../config/site';
 
-const title = 'Documentation — Démarrer avec Webhooky';
+const title = 'Documentation webhook : démarrer avec Webhooky (curl, PHP, HTML)';
 const description =
-  'Guide de démarrage : webhooks, organisation, payload JSON, action Mailjet, tests, journaux et bonnes pratiques.';
+  'Guide de démarrage : créer un webhook, exemples curl, fetch, Symfony HttpClient et formulaire HTML, action Mailjet, tests et lecture des journaux.';
 
 const samplePayload = `{
   "name": "Jean Dupont",
@@ -159,6 +159,6 @@ const htmlExample = `<form action="https://webhooky.builders/webhook/form/VOTRE_
       <li>Préférez HTTPS pour toutes les destinations HTTP sortantes.</li>
     </ul>
 
-    <CallToAction title="Passez à la pratique" primaryLabel="Créer un compte" />
+    <CallToAction title="Passez à la pratique" placement="documentation" />
   </main>
 </SiteLayout>

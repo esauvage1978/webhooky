@@ -3,12 +3,12 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CallToAction from '../../../components/CallToAction.astro';
 
-const title = 'Webhooky pour les agences web';
+const title = 'Webhooks pour agences web : automatisez les formulaires clients | Webhooky';
 const description =
-  'Gérez les automatisations de plusieurs sites clients : formulaires, e-mails, notifications et supervision centralisée.';
+  'Agences web : centralisez les formulaires et automatisations de tous vos sites clients, séparez-les par organisation et supervisez chaque envoi.';
 ---
 
-<SiteLayout {title} {description}>
+<SiteLayout {title} {description} robots="noindex, follow">
   <main id="main-content" class="page-main container legal-prose">
     <Breadcrumbs
       items={[
@@ -32,6 +32,6 @@ const description =
       <li>Supervision des échecs sans fouiller chaque hébergement</li>
       <li>Parcours adapté : <a href="/cas-usage/">cas d’usage agence multi-sites</a></li>
     </ul>
-    <CallToAction />
+    <CallToAction placement="solution-agences" />
   </main>
 </SiteLayout>

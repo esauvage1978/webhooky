@@ -14,6 +14,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      // Pages en noindex (audit qualité du 21/10/2026) : exclues du sitemap.
+      filter: (page) => !page.includes('/solutions/'),
       changefreq: 'weekly',
       priority: 0.65,
       serialize(item) {
@@ -21,6 +23,11 @@ export default defineConfig({
         if (item.url === 'https://webhooky.fr/' || u === 'https://webhooky.fr') {
           item.priority = 1.0;
           item.changefreq = 'daily';
+          return item;
+        }
+        if (u.endsWith('/tarifs')) {
+          item.priority = 0.95;
+          item.changefreq = 'weekly';
           return item;
         }
         if (
@@ -40,6 +47,11 @@ export default defineConfig({
           u.endsWith('/cgv')
         ) {
           item.priority = 0.4;
+          item.changefreq = 'monthly';
+          return item;
+        }
+        if (u.includes('/integrations/') || u.includes('/blog/') || u.includes('/comparatif/')) {
+          item.priority = 0.75;
           item.changefreq = 'monthly';
           return item;
         }

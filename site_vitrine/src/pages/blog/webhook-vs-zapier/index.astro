@@ -1,0 +1,77 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import Faq from '../../../components/Faq.astro';
+import type { FaqItem } from '../../../config/types';
+
+const faq: FaqItem[] = [
+  { id: 'wz-same', question: 'Zapier utilise-t-il des webhooks ?', answer: 'Oui. Zapier propose notamment un module « Webhooks by Zapier » qui permet de recevoir ou d’envoyer des requêtes HTTP dans un scénario (Zap). Il n’est disponible qu’à partir de l’offre Professional (dès 19,99 $ par mois en annuel au 21/10/2026) : l’offre Free ne l’inclut pas.' },
+  { id: 'wz-cheaper', question: 'Un webhook est-il gratuit ?', answer: 'Le mécanisme est gratuit, mais il faut un endpoint pour le recevoir : du code hébergé chez vous ou un service. Le coût réel est surtout le temps de développement et de maintenance.' },
+  { id: 'wz-both', question: 'Peut-on combiner Webhooky et Zapier ?', answer: 'Oui. L’action HTTP de Webhooky peut transmettre un événement à n’importe quelle URL HTTPS, y compris l’URL d’un scénario d’automatisation tiers.' },
+];
+---
+
+<ArticleLayout slug="webhook-vs-zapier">
+  <p>
+    Vous voulez qu’un formulaire envoie un e-mail, prévienne votre équipe sur Slack ou alimente un CRM. Faut-il coder
+    un <strong>webhook</strong>, passer par <strong>Zapier</strong>, ou utiliser un service de webhooks dédié ? La
+    réponse dépend de votre profil, de vos volumes et du nombre d’outils à relier. Ce comparatif reste factuel : chaque
+    approche a sa place.
+  </p>
+
+  <h2>Les trois approches en bref</h2>
+  <ul>
+    <li><strong>Webhook « fait maison »</strong> : vous écrivez le code qui reçoit la requête et exécute les actions.</li>
+    <li><strong>Zapier</strong> : plateforme no-code généraliste qui relie un très grand nombre d’applications via des scénarios déclencheur → actions (Zaps).</li>
+    <li><strong>Service de webhooks spécialisé</strong> (comme Webhooky) : une URL de webhook prête à l’emploi, des actions configurables (e-mail, SMS, messagerie, HTTP) et des journaux d’exécution.</li>
+  </ul>
+
+  <h2>Tableau comparatif</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Comparatif des approches">
+    <table class="pricing-table">
+      <thead><tr><th scope="col">Critère</th><th scope="col">Code maison</th><th scope="col">Zapier</th><th scope="col">Webhooky</th></tr></thead>
+      <tbody>
+        <tr><td>Mise en place</td><td>Développement nécessaire</td><td>Sans code, éditeur visuel</td><td>Sans code, configuration d’actions</td></tr>
+        <tr><td>Nombre d’applications</td><td>Illimité (tout se code)</td><td>Très large catalogue</td><td>Connecteurs ciblés : Mailjet, Slack, Teams, Discord, Telegram, SMS, HTTP…</td></tr>
+        <tr><td>Logique complexe</td><td>Totale</td><td>Filtres, chemins, étapes multiples</td><td>Plusieurs actions par webhook, variables</td></tr>
+        <tr><td>Maintenance</td><td>À votre charge</td><td>Assurée par la plateforme</td><td>Assurée par la plateforme</td></tr>
+        <tr><td>Recevoir un webhook</td><td>Oui, à coder</td><td>À partir de l’offre Professional (pas sur Free)</td><td>Dès l’offre Free</td></tr>
+        <tr><td>Prix pour 1 000 formulaires × 2 actions / mois</td><td>Hébergement + temps de développement</td><td>49 $ / mois en annuel, 73,50 $ en mensuel (Professional, 2 000 tâches)</td><td>9 € HT / mois (Starter, 5 000 événements)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Quand coder son propre webhook ?</h2>
+  <ul>
+    <li>Vous avez une équipe de développement et un besoin très spécifique.</li>
+    <li>Le traitement est intimement lié à votre base de données ou à votre logique métier.</li>
+    <li>Vous acceptez de gérer sécurité, erreurs, nouvelles tentatives et journalisation.</li>
+  </ul>
+
+  <h2>Quand choisir Zapier ?</h2>
+  <ul>
+    <li>Vous devez relier de nombreuses applications SaaS différentes, sans développeur.</li>
+    <li>Vos scénarios comportent beaucoup d’étapes, de conditions et de transformations.</li>
+    <li>L’interface en anglais et une tarification à la tâche vous conviennent.</li>
+  </ul>
+
+  <h2>Quand choisir un service de webhooks comme Webhooky ?</h2>
+  <ul>
+    <li>Votre besoin principal : <strong>« un événement arrive → envoyer un e-mail, un SMS, une notification ou appeler une API »</strong>.</li>
+    <li>Vous gérez plusieurs sites ou clients (agence, freelance) et voulez centraliser secrets et journaux.</li>
+    <li>Vous êtes développeur et voulez sortir les SDK de prestataires de votre code.</li>
+    <li>Vous préférez un outil français, une tarification simple et un forfait gratuit pour tester.</li>
+  </ul>
+
+  <h2>Notre avis</h2>
+  <p>
+    Zapier est excellent pour orchestrer de nombreux outils sans code. Pour un besoin centré sur les webhooks
+    (formulaires, notifications, e-mails transactionnels), un service spécialisé est souvent plus simple à configurer et
+    plus prévisible côté coût : pour 1 000 formulaires à 2 actions par mois, 9 € HT chez Webhooky contre 49 $ par mois (annuel) chez Zapier. Et si vous avez besoin des deux, l’<a href="/integrations/http/">action HTTP</a> de
+    Webhooky permet de transmettre un événement à n’importe quelle URL.
+  </p>
+  <p class="muted" style="font-size: var(--text-sm);">Prix Zapier relevés le 21/10/2026 sur <a href="https://zapier.com/pricing" rel="noopener nofollow">zapier.com/pricing</a> : une tâche correspond à une étape d’action réussie, le déclencheur n’est pas compté. Prix Webhooky : <a href="/tarifs/">page Tarifs</a>, identique au code de l’application.</p>
+  <p>Voir aussi notre page <a href="/comparatif/alternative-zapier/">alternative à Zapier pour les webhooks</a>.</p>
+
+  <h2>Questions fréquentes</h2>
+  <Faq items={faq} />
+</ArticleLayout>
