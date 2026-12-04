@@ -59,6 +59,7 @@ export default function FormWebhooks({ user, route, onWebhooksNavigate, onAppNav
   const [selectedLogId, setSelectedLogId] = useState(null);
   const [logDetailLoading, setLogDetailLoading] = useState(false);
   const [logDetailError, setLogDetailError] = useState('');
+  const [markSpamLoading, setMarkSpamLoading] = useState(false);
   /** Fiche lecture seule /workflows/:id */
   const [detailWebhook, setDetailWebhook] = useState(null);
   const [detailTab, setDetailTab] = useState('overview');
@@ -672,6 +673,36 @@ export default function FormWebhooks({ user, route, onWebhooksNavigate, onAppNav
 
   const openLogs = (webhookId) => {
     onWebhooksNavigate?.({ kind: 'logs', id: webhookId });
+  };
+
+  const markSelectedLogAsSpam = async () => {
+    if (logDetail?.id == null || markSpamLoading) return;
+    if (
+      !window.confirm(
+        'Marquer cette exécution comme spam et ajouter l’expéditeur à la liste noire de l’organisation ?',
+      )
+    ) {
+      return;
+    }
+    setMarkSpamLoading(true);
+    setLogDetailError('');
+    try {
+      const res = await fetch(`/api/form-webhooks/logs/${logDetail.id}/mark-spam`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await parseJson(res);
+      if (res.ok) {
+        await openLogDetail(logDetail.id);
+      } else {
+        setLogDetailError(data?.error ?? 'Impossible de marquer comme spam');
+      }
+    } catch {
+      setLogDetailError('Erreur réseau');
+    } finally {
+      setMarkSpamLoading(false);
+    }
   };
 
   const openLogDetail = async (logId) => {
@@ -2143,6 +2174,7 @@ export default function FormWebhooks({ user, route, onWebhooksNavigate, onAppNav
                   <option value="skipped">Ignoré</option>
                   <option value="parsed">Parsé</option>
                   <option value="received">Reçu</option>
+                  <option value="spam">Spam</option>
                 </select>
               </label>
             </div>
@@ -2231,9 +2263,11 @@ export default function FormWebhooks({ user, route, onWebhooksNavigate, onAppNav
                           ? 'ok'
                           : l.status === 'error'
                             ? 'danger'
-                            : l.status === 'skipped'
-                              ? 'neutral'
-                              : 'warn'
+                            : l.status === 'spam'
+                              ? 'danger'
+                              : l.status === 'skipped'
+                                ? 'neutral'
+                                : 'warn'
                       }`}
                     >
                       {l.status}
@@ -2277,6 +2311,18 @@ export default function FormWebhooks({ user, route, onWebhooksNavigate, onAppNav
                   {logDetail.errorDetail ? (
                     <p className="error" style={{ margin: '0 0 0.75rem' }}>
                       {logDetail.errorDetail}
+                    </p>
+                  ) : null}
+                  {logDetail.status !== 'spam' ? (
+                    <p style={{ margin: '0 0 1rem' }}>
+                      <button
+                        type="button"
+                        className="btn secondary small"
+                        disabled={markSpamLoading}
+                        onClick={() => void markSelectedLogAsSpam()}
+                      >
+                        {markSpamLoading ? 'Traitement…' : 'Marquer comme spam'}
+                      </button>
                     </p>
                   ) : null}
 

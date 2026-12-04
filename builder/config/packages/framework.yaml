@@ -16,6 +16,10 @@ framework:
             policy: sliding_window
             limit: 300
             interval: '1 minute'
+        webhook_spam_per_ip:
+            policy: sliding_window
+            limit: 5
+            interval: '10 minutes'
         gsc_organization:
             policy: fixed_window
             limit: 2000

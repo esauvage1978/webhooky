@@ -35,6 +35,10 @@ services:
         arguments:
             $appSecret: '%kernel.secret%'
 
+    App\FormWebhook\FormWebhookReportSpamTokenService:
+        arguments:
+            $appSecret: '%kernel.secret%'
+
     App\Service\AI\AIActionService:
         arguments:
             $defaultOllamaBaseUrl: '%env(string:OLLAMA_BASE_URL)%'
