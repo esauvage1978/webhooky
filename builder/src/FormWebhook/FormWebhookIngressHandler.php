@@ -53,6 +53,9 @@ final class FormWebhookIngressHandler implements FormWebhookIngressHandlerInterf
         private readonly ServiceConnectionSecretHelper $secretHelper,
         private readonly MonitoringMetricBuffer $metricBuffer,
         private readonly FormWebhookRetryService $retryService,
+        private readonly FormWebhookSpamDetector $spamDetector,
+        private readonly FormWebhookSpamEnforcementService $spamEnforcement,
+        private readonly FormWebhookReportSpamTokenService $reportSpamTokenService,
     ) {
     }
 
@@ -128,29 +131,6 @@ final class FormWebhookIngressHandler implements FormWebhookIngressHandlerInterf
             );
         }
 
-        $eventCount = \count($actions);
-        if ($org !== null && !$this->subscriptionEntitlement->tryConsumeEvents($org, $eventCount)) {
-            $snap = $this->subscriptionEntitlement->buildSnapshot($org);
-            $logId = $this->persistIngressRejectionLog(
-                $webhook,
-                $request,
-                (string) ($snap['blockReason'] ?? 'Quota d’événements épuisé.'),
-                $correlationId,
-            );
-
-            return new JsonResponse(
-                [
-                    'ok' => false,
-                    'error' => $snap['blockReason'] ?? 'Quota d’événements épuisé. Augmentez votre forfait ou achetez un pack.',
-                    'code' => 'events_quota_exceeded',
-                    'subscription' => $snap,
-                    'logId' => $logId,
-                    'correlationId' => $correlationId,
-                ],
-                Response::HTTP_PAYMENT_REQUIRED,
-            );
-        }
-
         $log = new FormWebhookLog();
         $log->setFormWebhook($webhook);
         $log->setClientIp($request->getClientIp());
@@ -159,7 +139,6 @@ final class FormWebhookIngressHandler implements FormWebhookIngressHandlerInterf
         $log->setRawBody($this->truncateRaw($request->getContent()));
         $log->setStatus(FormWebhookLogStatus::RECEIVED);
         $log->setCorrelationId($correlationId);
-        $log->setQuotaUnitsConsumed($eventCount);
 
         $orgId = $org instanceof Organization ? (int) $org->getId() : null;
         $this->safeMetric(MonitoringMetricKeys::WEBHOOK_RECEIVED, 1, $orgId);
@@ -195,6 +174,57 @@ final class FormWebhookIngressHandler implements FormWebhookIngressHandlerInterf
                 Response::HTTP_BAD_REQUEST,
             );
         }
+
+        $spamResult = $this->spamDetector->analyze(
+            $org,
+            $webhook,
+            $parsed,
+            $request->getClientIp(),
+            (int) ($webhook->getId() ?? 0),
+        );
+        if ($spamResult->isSpam()) {
+            $log->setStatus(FormWebhookLogStatus::SPAM);
+            $log->setErrorDetail($this->spamEnforcement->encodeReasons($spamResult->getReasons()));
+            $log->setQuotaUnitsConsumed(0);
+            $this->persistLog($log, $t0);
+            $this->safeFlushMetrics();
+
+            return new JsonResponse(
+                [
+                    'ok' => true,
+                    'logId' => $log->getId(),
+                    'correlationId' => $correlationId,
+                    'actions' => [],
+                ],
+                Response::HTTP_OK,
+            );
+        }
+
+        $eventCount = \count($actions);
+        if ($org !== null && !$this->subscriptionEntitlement->tryConsumeEvents($org, $eventCount)) {
+            $snap = $this->subscriptionEntitlement->buildSnapshot($org);
+            $log->setStatus(FormWebhookLogStatus::ERROR);
+            $log->setErrorDetail((string) ($snap['blockReason'] ?? 'Quota d’événements épuisé.'));
+            $log->setQuotaUnitsConsumed(0);
+            $this->persistLog($log, $t0);
+            $this->safeMetric(MonitoringMetricKeys::WEBHOOK_RUN_ERROR, 1, $orgId);
+            $this->safeFlushMetrics();
+
+            return new JsonResponse(
+                [
+                    'ok' => false,
+                    'error' => $snap['blockReason'] ?? 'Quota d’événements épuisé. Augmentez votre forfait ou achetez un pack.',
+                    'code' => 'events_quota_exceeded',
+                    'subscription' => $snap,
+                    'logId' => $log->getId(),
+                    'correlationId' => $correlationId,
+                ],
+                Response::HTTP_PAYMENT_REQUIRED,
+            );
+        }
+        $log->setQuotaUnitsConsumed($eventCount);
+        $this->entityManager->persist($log);
+        $this->entityManager->flush();
 
         $actionPayloads = [];
         $allOk = true;
@@ -258,6 +288,13 @@ final class FormWebhookIngressHandler implements FormWebhookIngressHandlerInterf
                     $aLog->setRecipient($toEmail);
 
                     $variables = $this->variableMapBuilder->build($parsed, $action->getVariableMapping());
+                    if ($org instanceof Organization && $org->getId() !== null && $log->getId() !== null) {
+                        $variables['report_spam_url'] = $this->reportSpamTokenService->buildReportUrl(
+                            (int) $log->getId(),
+                            (int) $org->getId(),
+                        );
+                        $variables['log_id'] = (string) $log->getId();
+                    }
                     $aLog->setVariablesSent($variables);
 
                     $mailjetAuth = $this->resolveMailjetAuth($action);

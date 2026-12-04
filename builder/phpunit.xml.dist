@@ -8,6 +8,7 @@
         <testsuite name="Security">
             <directory>tests/Security</directory>
             <directory>tests/ServiceIntegration</directory>
+            <directory>tests/FormWebhook</directory>
         </testsuite>
     </testsuites>
 </phpunit>

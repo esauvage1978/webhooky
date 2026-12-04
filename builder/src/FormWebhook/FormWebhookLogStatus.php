@@ -26,6 +26,9 @@ final class FormWebhookLogStatus
     /** Échecs définitifs après épuisement des tentatives. */
     public const DEAD_LETTER = 'dead_letter';
 
+    /** Contenu filtré anti-spam : aucune action, pas d’échec technique. */
+    public const SPAM = 'spam';
+
     /**
      * @return list<string>
      */
@@ -39,6 +42,7 @@ final class FormWebhookLogStatus
             self::SKIPPED,
             self::RETRY_SCHEDULED,
             self::DEAD_LETTER,
+            self::SPAM,
         ];
     }
 

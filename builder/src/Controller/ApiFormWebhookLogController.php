@@ -9,6 +9,7 @@ use App\Entity\FormWebhookActionLog;
 use App\Entity\FormWebhookLog;
 use App\Entity\User;
 use App\FormWebhook\FormWebhookLogStatus;
+use App\FormWebhook\FormWebhookSpamEnforcementService;
 use App\Repository\FormWebhookLogRepository;
 use App\Repository\FormWebhookRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -24,6 +25,7 @@ final class ApiFormWebhookLogController extends AbstractController
     public function __construct(
         private readonly FormWebhookRepository $formWebhookRepository,
         private readonly FormWebhookLogRepository $formWebhookLogRepository,
+        private readonly FormWebhookSpamEnforcementService $spamEnforcement,
     ) {
     }
 
@@ -90,6 +92,30 @@ final class ApiFormWebhookLogController extends AbstractController
         }
 
         return new JsonResponse($this->serializeFull($log));
+    }
+
+    #[Route('/logs/{logId}/mark-spam', name: 'api_form_webhook_logs_mark_spam', methods: ['POST'], requirements: ['logId' => '\d+'], priority: 10)]
+    #[IsGranted('ROLE_USER')]
+    public function markSpam(int $logId): JsonResponse
+    {
+        $log = $this->formWebhookLogRepository->findOneWithActionLogs($logId);
+        if (!$log instanceof FormWebhookLog) {
+            return new JsonResponse(['error' => 'Journal introuvable'], Response::HTTP_NOT_FOUND);
+        }
+
+        $user = $this->currentUser();
+        $webhook = $log->getFormWebhook();
+        if ($webhook === null || !$this->canAccessWebhook($user, $webhook)) {
+            return new JsonResponse(['error' => 'Accès refusé'], Response::HTTP_FORBIDDEN);
+        }
+
+        $this->spamEnforcement->markLogAsSpam($log, ['signalement_ui']);
+
+        return new JsonResponse([
+            'ok' => true,
+            'id' => $log->getId(),
+            'status' => $log->getStatus(),
+        ]);
     }
 
     private function currentUser(): User
