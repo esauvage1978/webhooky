@@ -17,7 +17,8 @@ jobs:
         with:
           php-version: '8.3'
           extensions: sodium
-      - run: composer install --no-interaction --prefer-dist
+      - name: Install PHP dependencies (no post-install scripts — no .env in CI)
+        run: composer install --no-interaction --prefer-dist --no-scripts
       - name: Composer audit (blocking on high/critical)
         run: composer audit --abandoned=ignore
       - name: PHPUnit security suite
