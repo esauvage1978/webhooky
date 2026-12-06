@@ -1,6 +1,7 @@
 ---
 import CookieConsent from '../components/CookieConsent.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import { SAUVTEK_URL, legalOrganizationJsonLd } from '../config/legal';
 import {
   BUILDER_URL,
   CONTACT_EMAIL,
@@ -54,13 +55,12 @@ const jsonLdWebsite = {
   url: `${SITE_URL}/`,
   inLanguage: 'fr-FR',
   description: SITE_TAGLINE,
-  publisher: {
-    '@type': 'Organization',
+  publisher: legalOrganizationJsonLd({
     name: SITE_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,
-    sameAs: [BUILDER_URL],
-  },
+    sameAs: [BUILDER_URL, SAUVTEK_URL],
+  }),
 };
 
 const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];

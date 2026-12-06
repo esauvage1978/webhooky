@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import { SAUVTEK_URL, legalOrganizationJsonLd } from '../../config/legal';
 import { CONTACT_EMAIL, SITE_URL } from '../../config/site';
 
 const title = 'Contact — Webhooky, plateforme de webhooks';
@@ -13,12 +14,12 @@ const jsonLd = {
   '@type': 'ContactPage',
   name: title,
   url: `${SITE_URL}/contact/`,
-  mainEntity: {
-    '@type': 'Organization',
+  mainEntity: legalOrganizationJsonLd({
     name: 'Webhooky',
     email: CONTACT_EMAIL,
     url: SITE_URL,
-  },
+    sameAs: [SAUVTEK_URL],
+  }),
 };
 ---
 
