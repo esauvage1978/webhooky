@@ -1,8 +1,7 @@
 /**
- * Identité légale — alignée sur https://emmanuelsauvage.fr/mentions-legales/
+ * Identité légale de l’éditeur SAUVTEK EURL.
  * (override possible via PUBLIC_LEGAL_*).
  *
- * Ne pas inventer rue, capital, RCS ou TVA s’ils ne sont pas connus.
  * Validation juridique externe recommandée avant commercialisation.
  */
 export interface LegalConfig {
@@ -13,6 +12,7 @@ export interface LegalConfig {
   siren: string;
   siret: string;
   rcs: string;
+  ape: string;
   vatNumber: string;
   phone: string;
   publicationDirector: string;
@@ -36,17 +36,21 @@ function envOr(key: string, fallback: string): string {
   return env(key) || fallback;
 }
 
+/** Site de l’éditeur, utilisé dans le pied de page et le JSON-LD. */
+export const SAUVTEK_URL = 'https://sauvtek.com';
+
 export const legalConfig: LegalConfig = {
-  publisherName: envOr('PUBLIC_LEGAL_PUBLISHER_NAME', 'Emmanuel SAUVAGE'),
-  legalForm: envOr('PUBLIC_LEGAL_FORM', 'Consultant indépendant'),
+  publisherName: envOr('PUBLIC_LEGAL_PUBLISHER_NAME', 'SAUVTEK EURL'),
+  legalForm: envOr('PUBLIC_LEGAL_FORM', 'EURL'),
   capital: env('PUBLIC_LEGAL_CAPITAL'),
-  address: envOr('PUBLIC_LEGAL_ADDRESS', 'Erquinghem-lys'),
-  siren: envOr('PUBLIC_LEGAL_SIREN', '887 814 168'),
-  siret: envOr('PUBLIC_LEGAL_SIRET', '887 814 168 00019'),
-  rcs: env('PUBLIC_LEGAL_RCS'),
-  vatNumber: env('PUBLIC_LEGAL_VAT'),
+  address: envOr('PUBLIC_LEGAL_ADDRESS', '10 rue des acacias, 59193 Erquinghem-Lys'),
+  siren: envOr('PUBLIC_LEGAL_SIREN', '133 473 710'),
+  siret: envOr('PUBLIC_LEGAL_SIRET', '133 473 710 00019'),
+  rcs: envOr('PUBLIC_LEGAL_RCS', 'Lille Métropole'),
+  ape: envOr('PUBLIC_LEGAL_APE', '6201Z'),
+  vatNumber: envOr('PUBLIC_LEGAL_VAT', 'FR01133473710'),
   phone: envOr('PUBLIC_LEGAL_PHONE', '06 09 92 49 45'),
-  publicationDirector: envOr('PUBLIC_LEGAL_PUBLICATION_DIRECTOR', 'Emmanuel SAUVAGE'),
+  publicationDirector: envOr('PUBLIC_LEGAL_PUBLICATION_DIRECTOR', 'Emmanuel Sauvage'),
   hostName: envOr('PUBLIC_LEGAL_HOST_NAME', 'o2switch'),
   hostAddress: envOr(
     'PUBLIC_LEGAL_HOST_ADDRESS',
@@ -54,9 +58,9 @@ export const legalConfig: LegalConfig = {
   ),
   hostPhone: envOr('PUBLIC_LEGAL_HOST_PHONE', '04 44 44 60 40'),
   hostWebsite: envOr('PUBLIC_LEGAL_HOST_WEBSITE', 'https://www.o2switch.fr'),
-  contactEmail: envOr('PUBLIC_LEGAL_CONTACT_EMAIL', 'contact@emmanuelsauvage.fr'),
-  securityEmail: envOr('PUBLIC_LEGAL_SECURITY_EMAIL', 'contact@emmanuelsauvage.fr'),
-  lastUpdated: envOr('PUBLIC_LEGAL_LAST_UPDATED', '21/07/2026'),
+  contactEmail: envOr('PUBLIC_LEGAL_CONTACT_EMAIL', 'contact@sauvtek.com'),
+  securityEmail: envOr('PUBLIC_LEGAL_SECURITY_EMAIL', 'contact@sauvtek.com'),
+  lastUpdated: envOr('PUBLIC_LEGAL_LAST_UPDATED', '06/12/2026'),
   governingLaw: envOr('PUBLIC_LEGAL_GOVERNING_LAW', 'Droit français'),
   jurisdiction: env('PUBLIC_LEGAL_JURISDICTION'),
 };
@@ -77,6 +81,27 @@ export function missingLegalFields(config: LegalConfig = legalConfig): (keyof Le
 
 export function isLegalIdentityComplete(config: LegalConfig = legalConfig): boolean {
   return missingLegalFields(config).length === 0;
+}
+
+export function legalPhoneHref(phone: string = legalConfig.phone): string {
+  return `+33${phone.replace(/\s/g, '').replace(/^0/, '')}`;
+}
+
+/**
+ * Organisation schema.org de l’éditeur, à fusionner dans les blocs WebSite / Article / ContactPage.
+ */
+export function legalOrganizationJsonLd(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  const org: Record<string, unknown> = {
+    '@type': 'Organization',
+    legalName: legalConfig.publisherName,
+    address: legalConfig.address,
+    vatID: legalConfig.vatNumber,
+    taxID: legalConfig.siret.replace(/\s/g, ''),
+    email: legalConfig.contactEmail,
+    telephone: legalPhoneHref(),
+    sameAs: [SAUVTEK_URL],
+  };
+  return { ...org, ...overrides };
 }
 
 export const LEGAL_DISCLAIMER =

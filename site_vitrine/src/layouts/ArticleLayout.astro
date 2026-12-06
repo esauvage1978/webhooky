@@ -3,6 +3,7 @@ import SiteLayout from './SiteLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { blogPosts, BLOG_AUTHOR } from '../config/blog';
+import { SAUVTEK_URL, legalOrganizationJsonLd } from '../config/legal';
 import { PRIMARY_CTA_LABEL, SITE_NAME, SITE_URL, SOCIAL_OG_IMAGE, signupUrl } from '../config/site';
 
 interface Props {
@@ -27,7 +28,11 @@ const articleJsonLd = {
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   image: new URL(SOCIAL_OG_IMAGE, SITE_URL).href,
   author: { '@type': 'Person', name: BLOG_AUTHOR },
-  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  publisher: legalOrganizationJsonLd({
+    name: SITE_NAME,
+    url: SITE_URL,
+    sameAs: [SAUVTEK_URL],
+  }),
 };
 ---
 

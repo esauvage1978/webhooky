@@ -7,6 +7,7 @@ import {
   LEGAL_DISCLAIMER,
   isLegalIdentityComplete,
   legalConfig,
+  legalPhoneHref,
 } from '../../config/legal';
 import { BUILDER_URL, CONTACT_EMAIL, SITE_URL } from '../../config/site';
 
@@ -48,7 +49,7 @@ const hostWebsiteLabel = legalConfig.hostWebsite.replace(/^https?:\/\//, '');
       legalConfig.phone ? (
         <p>
           <strong>Téléphone :</strong>
-          <a href={`tel:+33${legalConfig.phone.replace(/\s/g, '').replace(/^0/, '')}`}>{legalConfig.phone}</a>
+          <a href={`tel:${legalPhoneHref()}`}>{legalConfig.phone}</a>
         </p>
       ) : null
     }
@@ -56,6 +57,7 @@ const hostWebsiteLabel = legalConfig.hostWebsite.replace(/^https?:\/\//, '');
     <LegalField label="SIREN" value={legalConfig.siren} />
     <LegalField label="Capital social" value={legalConfig.capital} />
     <LegalField label="RCS" value={legalConfig.rcs} />
+    <LegalField label="APE" value={legalConfig.ape} />
     <LegalField label="N° TVA" value={legalConfig.vatNumber} />
 
     <h2>Directeur de la publication</h2>

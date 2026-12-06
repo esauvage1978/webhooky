@@ -1,5 +1,6 @@
 ---
 import { footerNav } from '../config/navigation';
+import { SAUVTEK_URL } from '../config/legal';
 import { BUILDER_URL, CONTACT_EMAIL, SITE_NAME, SITE_TAGLINE, SITE_URL } from '../config/site';
 
 const year = new Date().getFullYear();
@@ -61,7 +62,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer-bottom">
-      <p>© {year} {SITE_NAME} — <a href={SITE_URL}>webhooky.fr</a></p>
+      <p>© {year} {SITE_NAME} — <a href={SITE_URL}>webhooky.fr</a> — Édité par <a href={SAUVTEK_URL} target="_blank" rel="noopener">SAUVTEK</a></p>
       <p>Plateforme française de webhooks et d’automatisations.</p>
     </div>
   </div>
