@@ -56,6 +56,9 @@ export const footerNav = {
   ],
   resources: [
     { href: '/documentation/', label: 'Documentation' },
+    { href: '/guides/', label: 'Guides' },
+    { href: '/outils/', label: 'Outils gratuits' },
+    { href: '/comparatif/', label: 'Comparatifs' },
     { href: '/solutions/developpeurs/', label: 'Développeurs' },
     { href: '/solutions/agences/', label: 'Agences' },
     { href: '/solutions/saas/', label: 'SaaS' },
