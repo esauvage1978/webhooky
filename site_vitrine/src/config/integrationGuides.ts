@@ -403,9 +403,9 @@ function simpleGuide(g: {
 export const extraGuides: IntegrationGuide[] = [
   simpleGuide({
     slug: 'google-chat', integrationId: 'google_chat', name: 'Google Chat',
-    title: 'Webhook Google Chat : notifier un espace automatiquement | Webhooky',
-    description: 'Postez automatiquement un message dans un espace Google Chat à chaque formulaire ou événement, via un webhook entrant Google Chat et Webhooky.',
-    h1: 'Intégration Google Chat : vos événements dans un espace',
+    title: 'Webhook Google Chat : envoyer un message dans un espace | Webhooky',
+    description: 'Webhook Google Chat : envoyez automatiquement un message dans un espace à chaque formulaire ou événement, depuis l’URL de webhook entrant, sans code.',
+    h1: 'Webhook Google Chat : vos événements dans un espace',
     intro: 'Pour les équipes Google Workspace : chaque webhook reçu par Webhooky peut publier un message dans un espace Google Chat.',
     setup: 'Dans l’espace Google Chat, ouvrez Applications et intégrations → Webhooks, créez un webhook et copiez son URL HTTPS.',
     fields: [{ name: 'webhookUrl', help: 'URL HTTPS du webhook Google Chat.' }],

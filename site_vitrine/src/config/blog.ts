@@ -16,7 +16,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'qu-est-ce-qu-un-webhook',
     title: 'Qu’est-ce qu’un webhook ? Définition, fonctionnement et exemples',
-    seoTitle: 'Qu’est-ce qu’un webhook ? Définition simple et exemples | Webhooky',
+    seoTitle: 'Webhook : définition, fonctionnement et exemples | Webhooky',
     description:
       'Définition d’un webhook, différence avec une API, fonctionnement pas à pas, exemples (formulaire, paiement, notification) et bonnes pratiques de sécurité.',
     datePublished: '2026-10-12',
@@ -54,7 +54,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Webhook Symfony : envoyer et recevoir des webhooks proprement',
     seoTitle: 'Webhooks Symfony : HttpClient, contrôleur et signature | Webhooky',
     description:
-      'Guide Symfony : envoyer un webhook avec HttpClient et Messenger, recevoir et vérifier un webhook entrant, composant Webhook/RemoteEvent, et bonnes pratiques.',
+      'Symfony webhook : envoyer un webhook avec HttpClient et Messenger, le recevoir dans un contrôleur et vérifier sa signature, composant Webhook et bonnes pratiques.',
     datePublished: '2026-10-12',
     pillar: 'Brancher des formulaires',
   },
